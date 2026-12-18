@@ -463,12 +463,12 @@ button.seat::after{content:"";position:absolute;inset:-3px}
  <div class="stage" id="stage"><div class="float" id="float">
   <div class="rig" id="rig">
    <div style="position:absolute;inset:0;transform-style:preserve-3d">
-    <div class="face front nR"><div class="tc"><div class="th"><span>A/W 2027</span><b>No. 004912</b></div><div><h2 class="tt">MAISON<br>LUMIÈRE</h2><p class="ts">Exclusive preview &amp; gala</p></div><div class="tf"><span><small>Date</small>Feb 24</span><span><small>Time</small>21:00</span><span><small>Admit</small>Two</span></div></div></div>
+    <div class="face front nR"><div class="tc"><div class="th"><span id="hC">ASAX EVENTS</span><b id="hH">HOT</b></div><div><h2 class="tt" id="hT">ASAX<br>EVENTS</h2><p class="ts" id="hS">Finding what's hot…</p></div><div class="tf"><span><small>Date</small><i id="hD" style="font-style:normal">—</i></span><span><small>Time</small><i id="hTm" style="font-style:normal">—</i></span><span><small>From</small><i id="hP" style="font-style:normal">—</i></span></div></div></div>
     <div class="face back nL"><div class="bk"><h4>ASAX EVENTS</h4><span>Keep this ticket flat and unfolded at the gate. One scan per ticket.</span><span>The stub is yours to keep.</span><div class="bar" style="margin:12px 0 0 0;width:120px;height:46px"></div></div></div>
    </div>
   </div>
   <div class="wrap" id="wrap"><div class="stubi" id="stubi">
-   <div class="face front nL"><div class="sc"><div class="seal"></div><div class="bar" style="margin:0"></div><p class="vt">VIP access</p></div></div>
+   <div class="face front nL"><div class="sc"><div class="seal"></div><div class="bar" style="margin:0"></div><p class="vt" id="hV">HOT NOW</p></div></div>
    <div class="face back nR"><div class="sb">ASAX</div></div>
   </div></div>
  </div></div>
@@ -1074,12 +1074,17 @@ addEventListener("resize",()=>{if(isM&&$("co").style.display==="block"&&$("s0")&
 mytb();
 rvBind(".evh h2,#vseg,#nearb,footer .pb,footer h2,footer p"+(isM?",#mfb":",.fb"));
 try{if(localStorage.getItem("asxnear")==="1"&&navigator.permissions)navigator.permissions.query({name:"geolocation"}).then(r=>{if(r.state==="granted")startNear()}).catch(()=>{})}catch(_){}
+function heroTicket(){
+ const e=E.filter(x=>x.hot).sort((a,b)=>when(a)-when(b))[0]||E[0];if(!e)return;
+ $("hC").innerHTML=e.cat;$("hH").style.display=e.hot?"":"none";$("hT").innerHTML=e.n.join("<br>");$("hS").innerHTML=e.sub;
+ $("hD").textContent=e.rd||String(e.d).replace(/&amp;/g,"&");$("hTm").textContent=e.t;$("hP").textContent="$"+e.p;$("hV").innerHTML=e.tier;
+}
 let loadErr=false;
 async function loadEvents(){
  const r=await fetch(API_URL+"?action=events"),j=await r.json();
  if(!j.ok)throw new Error(j.error||"Could not load events");
  if(j.meta)Object.assign(META,j.meta);
- E=(j.events||[]).map(norm);buildOpts();
+ E=(j.events||[]).map(norm);buildOpts();heroTicket();
 }
 async function init(){
  const n=$("none"),h=n.querySelector("h3"),p=n.querySelector("p"),b=$("fclr2");loadErr=false;
