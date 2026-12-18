@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<title>ASAX EVENTS · Admin</title>
+<style>
+:root{--or:#ff5a1f;--ink:#f5f5f7;--mut:#86868b;--ok:#30d158;--bad:#ff453a;--glbg:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));--glsh:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.12),0 10px 34px rgba(0,0,0,.4)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#000;-webkit-text-size-adjust:100%}
+body{font-family:Inter,-apple-system,"SF Pro Display",system-ui,sans-serif;color:var(--ink);background:#000;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60vmax 60vmax at 8% 0%,rgba(255,90,31,.25),transparent 60%),radial-gradient(55vmax 55vmax at 100% 40%,rgba(58,107,255,.22),transparent 60%),radial-gradient(50vmax 50vmax at 15% 100%,rgba(180,76,255,.2),transparent 60%)}
+button,input,select,textarea{font:inherit;color:inherit;border:0;background:none;outline:0}
+button{cursor:pointer}
+a{color:inherit}
+.glass{background:var(--glbg);-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);box-shadow:var(--glsh);border-radius:20px}
+#app{position:relative;z-index:1;display:none;min-height:100vh}
+.side{position:fixed;left:16px;top:16px;bottom:16px;width:220px;padding:18px 12px;display:flex;flex-direction:column;gap:4px;z-index:20}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;padding:4px 10px 18px}
+.brand i{width:26px;height:26px;border-radius:8px;background:#fff;color:#000;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:14px}
+.brand em{font-style:normal;font-weight:500;opacity:.6;letter-spacing:.16em;font-size:10px}
+.nv{display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:14px;font-size:15px;font-weight:600;color:#a1a1a6;text-align:left;transition:background .25s,color .25s}
+.nv:hover{background:rgba(255,255,255,.07);color:#fff}
+.nv.on{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.nv svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sp{flex:1}
+.main{margin-left:252px;padding:28px 28px 60px;max-width:1280px}
+h1{font-size:clamp(30px,4vw,44px);letter-spacing:-.045em;font-weight:600;line-height:1.05}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.sub{color:var(--mut);margin-top:6px;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:99px;font-weight:600;font-size:15px;background:#f5f5f7;color:#000;transition:transform .2s,opacity .2s;white-space:nowrap}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.5}
+.btn.g{background:var(--glbg);color:#fff;box-shadow:var(--glsh);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.btn.sm{height:36px;padding:0 14px;font-size:13.5px}
+.btn.red{color:#ff6a60}
+.grid{display:grid;gap:14px}
+.stats{grid-template-columns:repeat(4,1fr);margin-bottom:18px}
+.st{padding:18px 20px}
+.st small{display:block;color:var(--mut);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.st b{display:block;font-size:34px;letter-spacing:-.05em;margin-top:6px;font-weight:600}
+.two{grid-template-columns:1.4fr 1fr}
+.card{padding:20px}
+.card h3{font-size:17px;letter-spacing:-.02em;margin-bottom:14px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:150px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%}
+.bars i{display:block;width:100%;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--or),#ff8f5e);min-height:3px;transition:height .8s cubic-bezier(.16,1,.3,1)}
+.bars span{font-size:10px;color:var(--mut)}
+.pr{display:flex;flex-direction:column;gap:12px}
+.pr .r{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:14px}
+.pr .r span{color:var(--mut)}
+.bar{grid-column:1/-1;height:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:#f5f5f7}
+.hot{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.08em;padding:4px 9px;border-radius:99px;background:linear-gradient(135deg,#ff5a1f,#ff2d55);color:#fff;vertical-align:middle;margin-left:6px}
+.hot svg{width:11px;height:11px;fill:#fff}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.12);color:#d2d2d7;text-transform:uppercase}
+.tag.ok{background:rgba(48,209,88,.18);color:#5ee07f}.tag.bad{background:rgba(255,69,58,.18);color:#ff8078}.tag.warn{background:rgba(255,179,64,.18);color:#ffb340}
+.evs{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.ev{overflow:hidden;display:flex;flex-direction:column}
+.ev .im{height:150px;background-size:cover;background-position:center;position:relative;display:flex;align-items:flex-end;padding:12px}
+.ev .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.65))}
+.ev .im b{position:relative;z-index:1;font-size:24px;letter-spacing:-.04em;line-height:1}
+.ev .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ev .meta{color:#a1a1a6;font-size:13.5px;line-height:1.5}
+.ev .ac{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.tb{width:100%;border-collapse:collapse;font-size:14px}
+.tb th{text-align:left;color:var(--mut);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:10px 12px}
+.tb td{padding:12px;border-top:1px solid rgba(255,255,255,.08);vertical-align:top}
+.tb tr.x td{background:rgba(255,255,255,.04)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.in{height:46px;border-radius:14px;padding:0 14px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);width:100%}
+textarea.in{height:auto;padding:12px 14px;min-height:96px;resize:vertical}
+select.in{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a1a1a6' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+select.in option{color:#000}
+.in:focus{box-shadow:inset 0 0 0 1.5px #fff}
+.filters .in{width:auto;flex:1 1 200px}
+.empty{text-align:center;color:var(--mut);padding:50px 10px}
+/* drawer */
+.ov{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:none;overflow-y:auto}
+.dr{position:relative;max-width:1080px;margin:30px auto;padding:22px;border-radius:26px;background:linear-gradient(160deg,rgba(60,60,66,.8),rgba(24,24,26,.92));box-shadow:var(--glsh)}
+.dr .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.dr h2{font-size:26px;letter-spacing:-.04em;font-weight:600}
+.fm{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:start}
+.fs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fs .w{grid-column:1/-1}
+.fl{display:flex;flex-direction:column;gap:6px}
+.fl label{font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.04em}
+.sec{grid-column:1/-1;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#a1a1a6;margin-top:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
+.sec:first-child{margin-top:0;border:0;padding:0}
+.drop{border:1.5px dashed rgba(255,255,255,.3);border-radius:16px;min-height:130px;display:grid;place-items:center;text-align:center;color:#a1a1a6;font-size:14px;padding:16px;cursor:pointer;transition:border-color .2s,background .2s;background-size:cover;background-position:center;position:relative;overflow:hidden}
+.drop.over{border-color:#fff;background-color:rgba(255,255,255,.08)}
+.drop.has{min-height:170px;color:#fff;text-shadow:0 1px 8px #000}
+.drop .ld{position:absolute;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;color:#fff}
+.drop.busy .ld{display:grid}
+.cols{display:flex;gap:10px;flex-wrap:wrap}
+.cl{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.cl input[type=color]{width:56px;height:40px;border-radius:12px;padding:0;background:none;border:1px solid rgba(255,255,255,.2);cursor:pointer}
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.sw button{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.tg b{font-size:15px;font-weight:600;display:block}.tg small{color:var(--mut);font-size:12.5px}
+.sw2{width:50px;height:30px;border-radius:99px;background:rgba(255,255,255,.2);position:relative;flex:none;transition:background .25s}
+.sw2::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.sw2.on{background:var(--ok)}.sw2.on::after{transform:translateX(20px)}
+.pv{position:sticky;top:16px}
+.pvc{border-radius:26px;min-height:360px;padding:22px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;background-size:cover;background-position:center}
+.pvc .ov2{position:absolute;inset:0;pointer-events:none}
+.pvc>*{position:relative}
+.pvc .m{font-size:22px;font-weight:600;letter-spacing:-.04em;line-height:1.1}
+.pvc .m span{display:block;font-size:.62em;font-weight:500;opacity:.8;margin-top:4px;letter-spacing:-.01em}
+.pvc .big{font-size:46px;font-weight:800;letter-spacing:-.06em;line-height:.9;margin-top:auto;word-break:break-word}
+.pvc .ds{font-size:13.5px;line-height:1.5;opacity:.88;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.pvc .go{align-self:flex-start;padding:11px 20px;border-radius:99px;font-weight:600;font-size:14px;margin-top:6px}
+.fx{display:flex;gap:10px;margin-top:16px;justify-content:flex-end;flex-wrap:wrap}
+.err{color:var(--bad);font-size:14px;margin-top:10px;min-height:18px;text-align:right}
+/* login */
+#login{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:20px}
+#login .box{width:min(420px,100%);padding:30px}
+#login h1{font-size:34px;margin-bottom:6px}
+/* toast */
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;z-index:99;padding:13px 20px;border-radius:99px;font-size:14.5px;font-weight:600;background:rgba(40,40,44,.9);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:var(--glsh);transition:.4s cubic-bezier(.16,1,.3,1);pointer-events:none;max-width:90vw}
+#toast.on{transform:translate(-50%,0);opacity:1}
+#toast.bad{color:#ff8078}
+/* checkin */
+.ck{max-width:560px}
+.res{padding:22px;border-radius:20px;margin-top:16px;display:none}
+.res.on{display:block}
+.res h3{font-size:28px;letter-spacing:-.04em}
+.res.valid,.res.admitted{background:rgba(48,209,88,.16);box-shadow:inset 0 0 0 1.5px rgba(48,209,88,.6)}
+.res.used,.res.cancelled,.res.invalid{background:rgba(255,69,58,.14);box-shadow:inset 0 0 0 1.5px rgba(255,69,58,.6)}
+video{width:100%;border-radius:18px;margin-top:14px;display:none;background:#000}
+@media(max-width:900px){
+ .side{left:0;right:0;top:auto;bottom:0;width:auto;flex-direction:row;padding:8px 8px calc(8px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;gap:2px;justify-content:space-around}
+ .brand,.sp,.side .out{display:none}
+ .nv{flex-direction:column;gap:3px;font-size:10.5px;padding:8px 6px;flex:1;align-items:center;text-align:center}
+ .main{margin:0;padding:18px 14px 110px}
+ .stats{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}
+ .fm{grid-template-columns:1fr}.pv{position:static;order:-1}
+ .dr{margin:0;border-radius:0;min-height:100vh;padding:16px 14px 40px}
+ .tb thead{display:none}.tb,.tb tbody,.tb tr,.tb td{display:block;width:100%}
+ .tb tr{border-top:1px solid rgba(255,255,255,.1);padding:10px 0}.tb td{border:0;padding:3px 4px}
+ .tb td[data-l]::before{content:attr(data-l) ": ";color:var(--mut);font-size:12px}
+}
+</style>
+</head>
+<body>
+<div id="login"><div class="box glass"><h1>ASAX EVENTS</h1><p class="sub" style="margin-bottom:20px">Admin sign in. Your admin key was emailed to you when you ran setup().</p>
+<div class="fl" style="margin-bottom:12px"><label>Admin key</label><input class="in" id="lk" type="password" autocomplete="current-password" placeholder="Paste your admin key"></div>
+<div class="fl" id="lurl" style="display:none;margin-bottom:12px"><label>Apps Script web app URL</label><input class="in" id="lu" placeholder="https://script.google.com/macros/s/.../exec"></div>
+<button class="btn" id="lgo" style="width:100%">Sign in</button><div class="err" id="lerr" style="text-align:left"></div></div></div>
+
+<div id="app">
+<aside class="side glass">
+ <div class="brand"><i>A</i>ASAX<em>ADMIN</em></div>
+ <button class="nv on" data-t="dash"><svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8M5 10v10h14V10"/></svg>Dashboard</button>
+ <button class="nv" data-t="events"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Events</button>
+ <button class="nv" data-t="orders"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 012-2h14a2 2 0 012 2v2a2 2 0 000 4v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2a2 2 0 000-4z"/></svg>Orders</button>
+ <button class="nv" data-t="check"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M8 12l3 3 5-6"/></svg>Check-in</button>
+ <button class="nv" data-t="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.2l2-1.5-2-3.5-2.3 1a7 7 0 00-2-1.2L14 3h-4l-.6 2.6a7 7 0 00-2 1.2l-2.3-1-2 3.5 2 1.5A7 7 0 005 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.5 2.3-1a7 7 0 002 1.2L10 21h4l.6-2.6a7 7 0 002-1.2l2.3 1 2-3.5-2-1.5c.1-.4.1-.8.1-1.2z"/></svg>Settings</button>
+ <div class="sp"></div>
+ <button class="nv out" id="out"><svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 17l5-5-5-5M15 12H4"/></svg>Sign out</button>
+</aside>
+<main class="main" id="main"></main>
+</div>
+
+<div class="ov" id="ov"><div class="dr" id="dr"></div></div>
+<div id="toast"></div>
+
+<script>
+/* ===== paste your Apps Script web app URL here (ends with /exec) ===== */
+const API_URL="PASTE_YOUR_APPS_SCRIPT_URL_HERE";
+/* ===================================================================== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const FLAME='<svg viewBox="0 0 24 24"><path d="M12 2c1 3.5-1 5-2.5 7C8 11 7 12.5 7 15a5 5 0 0010 0c0-2-.8-3.4-1.8-4.6.1 1.2-.4 2.100-1.200 2.600C14.400 9.400 14 5 12 2z"/></svg>';
+const API=()=>{let u=API_URL;if(!/^https:/.test(u))u=localStorage.getItem("asxapi")||"";return u};
+const KEY=()=>sessionStorage.getItem("asxkey")||localStorage.getItem("asxkey")||"";
+let S={events:[],orders:[],stats:null,settings:{},meta:{}},tab="dash",edit=null;
+
+async function api(action,data){
+ const u=API();if(!u)throw new Error("Add your Apps Script URL first");
+ const r=await fetch(u,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({action,key:KEY()},data||{}))});
+ const j=await r.json();
+ if(!j.ok){if(j.auth===false){signOut(true)}throw new Error(j.error||"Request failed")}
+ return j;
+}
+let tt;function toast(m,bad){const t=$("toast");t.textContent=m;t.className="on"+(bad?" bad":"");clearTimeout(tt);tt=setTimeout(()=>t.className="",3200)}
+const money=n=>"$"+(Number(n)||0).toLocaleString();
+const fdate=(d,t)=>{if(!d)return"";const[y,m,dd]=d.split("-");return["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m-1]+" "+(+dd)+", "+y+(t?" · "+t:"")};
+
+/* ---------- auth ---------- */
+async function boot(){
+ if(!/^https:/.test(API_URL)){$("lurl").style.display="flex";$("lu").value=localStorage.getItem("asxapi")||""}
+ if(KEY()&&API()){try{await enter();return}catch(e){}}
+}
+async function enter(){const r=await api("login");S.settings=r.settings;S.links={db:r.db,folder:r.folder};S.quota=r.quota;$("login").style.display="none";$("app").style.display="block";show("dash")}
+$("lgo").onclick=async()=>{
+ const k=$("lk").value.trim(),u=$("lu").value.trim();$("lerr").textContent="";
+ if(u)localStorage.setItem("asxapi",u);
+ if(!k){$("lerr").textContent="Enter your admin key";return}
+ sessionStorage.setItem("asxkey",k);localStorage.setItem("asxkey",k);
+ $("lgo").disabled=true;$("lgo").textContent="Signing in…";
+ try{await enter()}catch(e){$("lerr").textContent=e.message;sessionStorage.removeItem("asxkey");localStorage.removeItem("asxkey")}
+ $("lgo").disabled=false;$("lgo").textContent="Sign in";
+};
+$("lk").addEventListener("keydown",e=>{if(e.key==="Enter")$("lgo").click()});
+function signOut(silent){sessionStorage.removeItem("asxkey");localStorage.removeItem("asxkey");$("app").style.display="none";$("login").style.display="grid";if(!silent)toast("Signed out")}
+$("out").onclick=()=>signOut();
+document.querySelectorAll(".nv[data-t]").forEach(b=>b.onclick=()=>show(b.dataset.t));
+function show(t){tab=t;document.querySelectorAll(".nv[data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===t));({dash:vDash,events:vEvents,orders:vOrders,check:vCheck,set:vSet})[t]();scrollTo(0,0)}
+
+/* ---------- dashboard ---------- */
+async function vDash(){
+ $("main").innerHTML='<div class="hd"><div><h1>Dashboard</h1><p class="sub">Sales across your events, live from your sheet.</p></div><button class="btn g" id="rf">Refresh</button></div><div id="dc" class="empty">Loading…</div>';
+ $("rf").onclick=vDash;
+ try{const[st,ev,od]=await Promise.all([api("stats"),api("events"),api("orders",{limit:6})]);S.stats=st.stats;S.events=ev.events;
+  const s=S.stats,mx=Math.max(1,...s.daily.map(d=>d.tickets)),hot=S.events.filter(e=>e.hot&&e.status==="published");
+  $("dc").className="";$("dc").innerHTML=`<div class="grid stats">
+  <div class="st glass"><small>Revenue</small><b>${money(s.revenue)}</b></div>
+  <div class="st glass"><small>Tickets sold</small><b>${s.tickets.toLocaleString()}</b></div>
+  <div class="st glass"><small>Orders</small><b>${s.orders.toLocaleString()}</b></div>
+  <div class="st glass"><small>Live events</small><b>${s.published}<span style="font-size:16px;color:var(--mut);font-weight:500"> / ${s.events}</span></b></div></div>
+  <div class="grid two"><div class="card glass"><h3>Tickets, last 14 days</h3><div class="bars">${s.daily.map(d=>`<div title="${d.tickets} tickets, ${money(d.revenue)}"><i style="height:${Math.round(d.tickets/mx*100)}%"></i><span>${d.day.slice(8)}</span></div>`).join("")}</div></div>
+  <div class="card glass"><h3>Hot right now ${hot.length?`<span class="hot">${FLAME}${hot.length}</span>`:""}</h3>${hot.length?`<div class="pr">${hot.map(e=>`<div class="r"><b>${esc(e.title)}</b><span>${esc(e.pinned?"pinned":e.hotWhy)}</span><div class="bar"><i style="width:${pct(e)}%"></i></div></div>`).join("")}</div>`:'<p class="sub">Nothing is hot yet. Pin an event as hot, or it will heat up on its own as it sells.</p>'}</div></div>
+  <div class="grid two" style="margin-top:14px"><div class="card glass"><h3>Sales by event</h3><div class="pr">${s.perEvent.length?s.perEvent.map(e=>`<div class="r"><b>${esc(e.title)}${e.hot?`<span class="hot">${FLAME}HOT</span>`:""}</b><span>${e.sold}/${e.capacity} · ${money(e.revenue)}</span><div class="bar"><i style="width:${e.capacity?Math.min(100,Math.round(e.sold/e.capacity*100)):0}%"></i></div></div>`).join(""):'<p class="sub">No events yet.</p>'}</div></div>
+  <div class="card glass"><h3>Latest orders</h3>${od.orders.length?`<div class="pr">${od.orders.map(o=>`<div class="r"><div><b>${esc(o.name)}</b><div class="sub" style="margin:2px 0 0;font-size:13px">${esc(o.event)} · ${o.qty} tkt</div></div><b>${money(o.total)}</b></div>`).join("")}</div>`:'<p class="sub">Orders will appear here.</p>'}</div></div>`;
+ }catch(e){$("dc").className="empty";$("dc").textContent=e.message}
+}
+const pct=e=>e.capacity?Math.min(100,Math.round(e.sold/e.capacity*100)):0;
+
+/* ---------- events ---------- */
+async function vEvents(){
+ $("main").innerHTML='<div class="hd"><div><h1>Events</h1><p class="sub">Create an event and it appears on the site automatically.</p></div><button class="btn" id="ne">+ New event</button></div><div class="filters"><input class="in" id="eq" placeholder="Search events"><select class="in" id="es"><option value="">All statuses</option><option value="published">Published</option><option value="draft">Draft</option><option value="hot">Hot</option></select></div><div id="el" class="empty">Loading…</div>';
+ $("ne").onclick=()=>openEditor();$("eq").oninput=drawEvents;$("es").onchange=drawEvents;
+ try{S.events=(await api("events")).events;drawEvents()}catch(e){$("el").textContent=e.message}
+}
+function drawEvents(){
+ const q=$("eq").value.toLowerCase(),f=$("es").value;
+ const l=S.events.filter(e=>(!q||(e.title+e.city+e.venue+e.category).toLowerCase().includes(q))&&(!f||(f==="hot"?e.hot:e.status===f)));
+ $("el").className=l.length?"grid evs":"empty";
+ if(!l.length){$("el").textContent=S.events.length?"No events match.":"No events yet. Tap New event to create your first one.";return}
+ $("el").innerHTML=l.map(e=>`<article class="ev glass" data-id="${e.id}"><div class="im" style="background-color:${esc(e.bg)};${e.img?`background-image:url('${esc(e.img)}')`:""};color:${esc(e.fg)}"><b>${esc(e.title)}</b></div>
+ <div class="bd"><div><span class="tag ${e.status==="published"?"ok":"warn"}">${e.status}</span>${e.hot?`<span class="hot">${FLAME}HOT${e.pinned?"":" · auto"}</span>`:""}</div>
+ <div class="meta">${esc(fdate(e.date,e.time))}<br>${esc(e.venue)}${e.city?", "+esc(e.city):""}<br>${e.seating==="GA"?"General admission":e.seating==="stage"?"Seats, stage":"Seats, runway"} · from ${money(e.price)}</div>
+ <div class="pr"><div class="r"><span>${e.sold}/${e.capacity} sold</span><span>${money(e.revenue)}</span><div class="bar"><i style="width:${pct(e)}%"></i></div></div></div>
+ <div class="ac"><button class="btn sm g" data-a="edit">Edit</button><button class="btn sm g" data-a="hot">${e.pinned?"Unpin hot":"Pin hot"}</button><button class="btn sm g" data-a="pub">${e.status==="published"?"Unpublish":"Publish"}</button><button class="btn sm g" data-a="dup">Duplicate</button><button class="btn sm g red" data-a="del">Delete</button></div></div></article>`).join("");
+}
+document.addEventListener("click",async ev=>{
+ const b=ev.target.closest("[data-a]");if(!b||!b.closest(".ev"))return;
+ const id=b.closest(".ev").dataset.id,e=S.events.find(x=>x.id===id),a=b.dataset.a;
+ try{
+  if(a==="edit")openEditor(e);
+  else if(a==="hot"){await api("setFlag",{id,field:"hot",value:!e.pinned});toast(e.pinned?"Unpinned":"Pinned as hot");vEvents()}
+  else if(a==="pub"){await api("setFlag",{id,field:"status",value:e.status==="published"?"draft":"published"});toast(e.status==="published"?"Unpublished":"Published");vEvents()}
+  else if(a==="dup"){await api("duplicateEvent",{id});toast("Duplicated as a draft");vEvents()}
+  else if(a==="del"){
+   if(!confirm("Delete "+e.title+"?"+(e.sold?"\n\nIt has "+e.sold+" tickets sold, so it will be unpublished instead.":"")))return;
+   const r=await api("deleteEvent",{id});toast(r.archived?"Has sales, moved to drafts":"Deleted");vEvents()}
+ }catch(err){toast(err.message,1)}
+});
+
+/* ---------- editor ---------- */
+const THEMES=[["#1d1d1f","#f5f5f7","#ff5a1f"],["#e9e4d9","#1d1d1f","#1d1d1f"],["#ff7a3d","#1a0a00","#1a0a00"],["#7a2cff","#ffffff","#7a2cff"],["#12306b","#eaf1ff","#12306b"],["#0c3b38","#e4fffb","#0c3b38"],["#c8f031","#0a0a0a","#0a0a0a"],["#f4b73a","#1d1d1f","#1d1d1f"],["#00a6a6","#00201f","#00201f"]];
+const BLANK={id:"",title:"",subtitle:"",category:"Music",city:"",venue:"",address:"",lat:"",lng:"",date:"",time:"19:00",price:20,tier:"General entry",seating:"GA",cap:200,rows:6,cols:10,fill:0,bg:"#1d1d1f",fg:"#f5f5f7",ac:"#ff5a1f",desc:"",imageId:"",img:"",pinned:false,status:"published"};
+function openEditor(e){
+ edit=Object.assign({},BLANK,e||{});const n=!edit.id;
+ $("dr").innerHTML=`<div class="top"><h2>${n?"New event":"Edit event"}</h2><button class="btn sm g" id="xc">Close</button></div>
+ <div class="fm"><div class="fs">
+  <div class="sec">Basics</div>
+  <div class="fl w"><label>Title *</label><input class="in" id="f_title" value="${esc(edit.title)}" placeholder="Sunset Sessions"></div>
+  <div class="fl w"><label>Tagline</label><input class="in" id="f_subtitle" value="${esc(edit.subtitle)}" placeholder="Afrobeats and amapiano on the rooftop"></div>
+  <div class="fl"><label>Category</label><input class="in" id="f_category" list="cats" value="${esc(edit.category)}"><datalist id="cats"><option>Music</option><option>Nightlife</option><option>Comedy</option><option>Tech</option><option>Fashion</option><option>Sports</option><option>Arts</option><option>Food</option><option>Conference</option></datalist></div>
+  <div class="fl"><label>Ticket name</label><input class="in" id="f_tier" value="${esc(edit.tier)}" placeholder="General entry"></div>
+  <div class="fl w"><label>Description (shown on the site and in the email)</label><textarea class="in" id="f_desc" maxlength="1500" placeholder="Tell people what the night is about…">${esc(edit.desc)}</textarea></div>
+  <div class="sec">When and where</div>
+  <div class="fl"><label>Date *</label><input class="in" type="date" id="f_date" value="${esc(edit.date)}"></div>
+  <div class="fl"><label>Time *</label><input class="in" type="time" id="f_time" value="${esc(edit.time)}"></div>
+  <div class="fl"><label>Venue</label><input class="in" id="f_venue" value="${esc(edit.venue)}"></div>
+  <div class="fl"><label>City</label><input class="in" id="f_city" value="${esc(edit.city)}"></div>
+  <div class="fl w"><label>Address</label><input class="in" id="f_address" value="${esc(edit.address)}"></div>
+  <div class="fl"><label>Latitude</label><input class="in" id="f_lat" inputmode="decimal" value="${esc(edit.lat)}"></div>
+  <div class="fl"><label>Longitude</label><input class="in" id="f_lng" inputmode="decimal" value="${esc(edit.lng)}"></div>
+  <div class="w cols"><button class="btn sm g" id="geo">Find venue on map</button><button class="btn sm g" id="geo2">Use my location</button></div>
+  <div class="sec">Tickets</div>
+  <div class="fl"><label>Price ($) *</label><input class="in" type="number" min="0" step="0.5" id="f_price" value="${esc(edit.price)}"></div>
+  <div class="fl"><label>Seating</label><select class="in" id="f_seating"><option value="GA">General admission</option><option value="stage">Assigned seats, stage</option><option value="runway">Assigned seats, runway</option></select></div>
+  <div class="fl ga"><label>Capacity</label><input class="in" type="number" min="1" id="f_cap" value="${esc(edit.cap)}"></div>
+  <div class="fl se"><label>Rows (A, B, C…)</label><input class="in" type="number" min="1" max="30" id="f_rows" value="${esc(edit.rows)}"></div>
+  <div class="fl se"><label>Seats per row</label><input class="in" type="number" min="2" max="40" id="f_cols" value="${esc(edit.cols)}"></div>
+  <div class="fl se"><label>Pre-sold look (0 to 0.9)</label><input class="in" type="number" min="0" max="0.9" step="0.05" id="f_fill" value="${esc(edit.fill||0)}"></div>
+  <div class="sec">Look</div>
+  <div class="w"><div class="cols"><div class="cl"><label class="sub" style="margin:0;font-size:12px">Background</label><input type="color" id="f_bg" value="${esc(edit.bg)}"></div><div class="cl"><label class="sub" style="margin:0;font-size:12px">Text</label><input type="color" id="f_fg" value="${esc(edit.fg)}"></div><div class="cl"><label class="sub" style="margin:0;font-size:12px">Accent</label><input type="color" id="f_ac" value="${esc(edit.ac)}"></div></div>
+  <div class="sw">${THEMES.map((t,i)=>`<button type="button" data-th="${i}" style="background:linear-gradient(135deg,${t[0]} 50%,${t[2]} 50%)" aria-label="Theme ${i+1}"></button>`).join("")}</div></div>
+  <div class="fl w"><label>Cover image (saved to your Google Drive)</label><div class="drop${edit.img?" has":""}" id="drop" style="${edit.img?`background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url('${esc(edit.img)}')`:""}"><span id="dtx">${edit.img?"Tap to replace the image":"Drop an image here or tap to choose"}</span><div class="ld">Uploading…</div></div><input type="file" id="f_file" accept="image/*" hidden>
+  ${edit.img?'<button class="btn sm g" id="rmi" style="margin-top:8px;align-self:flex-start">Remove image</button>':""}</div>
+  <div class="sec">Visibility</div>
+  <div class="w tg" id="tg_hot"><div><b>Pin as hot</b><small>Shows at the top of the site with a HOT label. Events also turn hot on their own when they sell fast.</small></div><span class="sw2${edit.pinned?" on":""}"></span></div>
+  <div class="w tg" id="tg_pub"><div><b>Published</b><small>Off keeps it as a draft, hidden from the site.</small></div><span class="sw2${edit.status==="published"?" on":""}"></span></div>
+ </div>
+ <div class="pv"><div class="pvc" id="pvc"><div class="ov2" id="pvo"></div><div class="m" id="pvm"></div><div class="big" id="pvb"></div><div class="ds" id="pvd"></div><div class="go" id="pvg">Get tickets</div></div><p class="sub" style="font-size:13px;margin-top:10px">Live preview of the card on the site.</p></div></div>
+ <div class="err" id="ferr"></div><div class="fx"><button class="btn g" id="xc2">Cancel</button><button class="btn" id="sv">${n?"Create event":"Save changes"}</button></div>`;
+ $("ov").style.display="block";document.body.style.overflow="hidden";$("ov").scrollTop=0;
+ $("f_seating").value=edit.seating;
+ const close=()=>{$("ov").style.display="none";document.body.style.overflow=""};
+ $("xc").onclick=$("xc2").onclick=close;
+ $("dr").querySelectorAll("input,select,textarea").forEach(i=>i.addEventListener("input",()=>{pull();pv()}));
+ $("dr").querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{const t=THEMES[+b.dataset.th];$("f_bg").value=t[0];$("f_fg").value=t[1];$("f_ac").value=t[2];pull();pv()});
+ $("tg_hot").onclick=()=>{edit.pinned=!edit.pinned;$("tg_hot").querySelector(".sw2").classList.toggle("on",edit.pinned)};
+ $("tg_pub").onclick=()=>{edit.status=edit.status==="published"?"draft":"published";$("tg_pub").querySelector(".sw2").classList.toggle("on",edit.status==="published")};
+ $("f_seating").onchange=()=>{pull();seatUi();pv()};seatUi();pv();
+ const drop=$("drop"),file=$("f_file");
+ drop.onclick=()=>file.click();file.onchange=()=>file.files[0]&&upload(file.files[0]);
+ ["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("over")}));
+ ["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("over")}));
+ drop.addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(f)upload(f)});
+ if($("rmi"))$("rmi").onclick=()=>{edit.imageId="";edit.img="";openEditorKeep()};
+ $("geo").onclick=async()=>{pull();const q=[edit.venue,edit.address,edit.city].filter(Boolean).join(", ");if(!q){toast("Add a venue or city first",1);return}
+  try{const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+encodeURIComponent(q));const j=await r.json();if(!j[0])throw new Error("Place not found, enter coordinates by hand");$("f_lat").value=(+j[0].lat).toFixed(5);$("f_lng").value=(+j[0].lon).toFixed(5);pull();toast("Location found")}catch(er){toast(er.message,1)}};
+ $("geo2").onclick=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{$("f_lat").value=p.coords.latitude.toFixed(5);$("f_lng").value=p.coords.longitude.toFixed(5);pull()},()=>toast("Location is blocked",1)):toast("Not supported",1);
+ $("sv").onclick=save;
+}
+function openEditorKeep(){pull();const e=edit;openEditor(e)}
+function seatUi(){const ga=$("f_seating").value==="GA";$("dr").querySelectorAll(".ga").forEach(x=>x.style.display=ga?"":"none");$("dr").querySelectorAll(".se").forEach(x=>x.style.display=ga?"none":"")}
+function pull(){["title","subtitle","category","tier","desc","date","time","venue","city","address","lat","lng","price","seating","cap","rows","cols","fill","bg","fg","ac"].forEach(k=>{const el=$("f_"+k);if(el)edit[k]=el.value})}
+function pv(){
+ const e=edit,c=$("pvc"),w=String(e.title||"Your event").trim().split(/\s+/);
+ c.style.background=e.bg;c.style.color=e.fg;
+ if(e.img){c.style.backgroundImage=`url('${e.img}')`;$("pvo").style.background=`linear-gradient(180deg,${e.bg}cc,${e.bg}66 45%,${e.bg}ee)`}else{c.style.backgroundImage="none";$("pvo").style.background="none"}
+ $("pvm").innerHTML=`${e.pinned?`<span class="hot" style="margin:0 0 8px;display:inline-flex">${FLAME}HOT</span><br>`:""}${esc(fdate(e.date,e.time)||"Pick a date")}<span>${esc([e.city,e.category].filter(Boolean).join(", "))}</span><span>${esc(e.venue)}</span>`;
+ $("pvb").textContent=(e.title||"YOUR EVENT").toUpperCase();
+ $("pvd").textContent=e.desc||"Your description appears here.";
+ const g=$("pvg");g.style.background=e.fg;g.style.color=e.bg;
+}
+async function shrink(file){
+ return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);
+  img.onload=()=>{const m=1600,s=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+   const x=c.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);
+   res(c.toDataURL("image/jpeg",.86).split(",")[1])};img.onerror=()=>rej(new Error("That file is not an image"));img.src=u})
+}
+async function upload(f){
+ const d=$("drop");d.classList.add("busy");
+ try{const data=await shrink(f),r=await api("uploadImage",{data,mime:"image/jpeg",name:(edit.title||"event")+".jpg"});
+  pull();if(edit.imageId&&edit.imageId!==r.id){/* old image is trashed on save */}
+  edit.imageId=r.id;edit.img=r.url;toast("Image saved to Drive");openEditor(edit)}
+ catch(e){toast(e.message,1);d.classList.remove("busy")}
+}
+async function save(){
+ pull();$("ferr").textContent="";
+ if(!edit.title.trim()){$("ferr").textContent="Add a title";return}
+ if(!edit.date){$("ferr").textContent="Pick a date";return}
+ const b=$("sv");b.disabled=true;b.textContent="Saving…";
+ try{await api("saveEvent",{event:Object.assign({},edit,{hot:edit.pinned})});toast("Saved. It is live on the site");$("ov").style.display="none";document.body.style.overflow="";vEvents()}
+ catch(e){$("ferr").textContent=e.message}
+ b.disabled=false;b.textContent=edit.id?"Save changes":"Create event";
+}
+
+/* ---------- orders ---------- */
+async function vOrders(){
+ $("main").innerHTML='<div class="hd"><div><h1>Orders</h1><p class="sub">Every booking, with its tickets.</p></div><button class="btn g" id="csv">Export CSV</button></div><div class="filters"><input class="in" id="oq" placeholder="Search name, email, ref"><select class="in" id="oe"><option value="">All events</option></select></div><div id="ol" class="empty">Loading…</div>';
+ try{if(!S.events.length)S.events=(await api("events")).events;$("oe").innerHTML+=S.events.map(e=>`<option value="${e.id}">${esc(e.title)}</option>`).join("")}catch(e){}
+ let t;const go=()=>loadOrders();$("oq").oninput=()=>{clearTimeout(t);t=setTimeout(go,350)};$("oe").onchange=go;$("csv").onclick=csv;go();
+}
+async function loadOrders(){
+ try{S.orders=(await api("orders",{q:$("oq").value,eventId:$("oe").value})).orders;
+ $("ol").className=S.orders.length?"card glass":"empty";
+ if(!S.orders.length){$("ol").textContent="No orders found.";return}
+ $("ol").innerHTML=`<table class="tb"><thead><tr><th>Order</th><th>Customer</th><th>Event</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody>${S.orders.map(o=>`<tr data-r="${esc(o.ref)}"><td data-l="Order"><b>${esc(o.ref)}</b><div class="sub" style="font-size:12px;margin:2px 0 0">${esc(String(o.created).replace("T"," ").slice(0,16))}</div></td><td data-l="Customer">${esc(o.name)}<div class="sub" style="font-size:12.5px;margin:2px 0 0">${esc(o.email)}${o.phone?" · "+esc(o.phone):""}</div></td><td data-l="Event">${esc(o.event)}<div class="sub" style="font-size:12.5px;margin:2px 0 0">${o.tickets.map(t=>esc(t.seat||"GA")+(t.status!=="valid"?" ("+t.status+")":"")).join(", ")}</div></td><td data-l="Total">${money(o.total)}</td><td data-l="Status"><span class="tag ${o.status==="paid"?"ok":"bad"}">${o.status}</span> <span class="tag ${o.emailSent==="yes"?"ok":"warn"}">mail ${esc(o.emailSent)}</span></td><td><button class="btn sm g" data-o="mail">Resend</button> ${o.status==="paid"?'<button class="btn sm g red" data-o="cx">Cancel</button>':""}</td></tr>`).join("")}</tbody></table>`}
+ catch(e){$("ol").className="empty";$("ol").textContent=e.message}
+}
+document.addEventListener("click",async ev=>{
+ const b=ev.target.closest("[data-o]");if(!b)return;const ref=b.closest("tr").dataset.r;
+ try{
+  if(b.dataset.o==="mail"){b.disabled=true;b.textContent="Sending…";await api("resendEmail",{ref});toast("Tickets sent again")}
+  else if(confirm("Cancel order "+ref+"? Its seats are released.")){await api("cancelOrder",{ref});toast("Order cancelled")}
+  loadOrders();
+ }catch(e){toast(e.message,1);loadOrders()}
+});
+function csv(){
+ const r=[["Order","Created","Event","Name","Email","Phone","Qty","Subtotal","Discount","Fee","Total","Promo","Status","Seats"]].concat(S.orders.map(o=>[o.ref,o.created,o.event,o.name,o.email,o.phone,o.qty,o.subtotal,o.discount,o.fee,o.total,o.promo,o.status,o.tickets.map(t=>t.seat||"GA").join(" ")]));
+ const t=r.map(x=>x.map(v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"').join(",")).join("\n"),a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="asax-orders.csv";a.click();
+}
+
+/* ---------- check-in ---------- */
+let cam=null,camT=0;
+function vCheck(){
+ $("main").innerHTML=`<div class="hd"><div><h1>Check-in</h1><p class="sub">Scan or type the ticket code at the gate.</p></div></div><div class="ck"><div class="card glass"><div class="fl"><label>Ticket code</label><input class="in" id="cc" placeholder="ASX-AB12CD-1" autocapitalize="characters" autocomplete="off"></div>
+ <div class="cols" style="margin-top:12px"><button class="btn" id="cv">Check</button><button class="btn g" id="cs">Scan with camera</button></div><video id="vid" playsinline muted></video></div><div class="res" id="rs"></div></div>`;
+ $("cv").onclick=()=>chk($("cc").value,false);$("cc").addEventListener("keydown",e=>{if(e.key==="Enter")chk($("cc").value,false)});$("cs").onclick=scan;
+}
+async function chk(code,admit){
+ if(!code.trim())return;const r=$("rs");
+ try{const t=(await api("verify",{code,checkIn:admit})).ticket;r.className="res on "+(t.found?t.state:"invalid");
+  if(!t.found){r.innerHTML=`<h3>Not found</h3><p class="sub">${esc(t.code)} is not a ticket.</p>`;return}
+  const msg={valid:"Valid ticket",admitted:"Admitted",used:"Already used",cancelled:"Cancelled"}[t.state]||t.state;
+  r.innerHTML=`<h3>${msg}</h3><p style="margin-top:8px;font-size:16px;line-height:1.6"><b>${esc(t.holder)}</b><br>${esc(t.event)}<br>${esc(t.tier)}${t.seat?" · Seat "+esc(t.seat):""}<br><span class="sub">${esc(t.code)}${t.usedAt?" · used "+esc(String(t.usedAt).replace("T"," ").slice(0,16)):""}</span></p>${t.state==="valid"?'<button class="btn" id="ad" style="margin-top:14px;width:100%">Admit now</button>':""}`;
+  if($("ad"))$("ad").onclick=()=>chk(t.code,true);
+ }catch(e){toast(e.message,1)}
+}
+async function scan(){
+ const v=$("vid");
+ if(cam){stopCam();return}
+ if(!("BarcodeDetector" in window)){toast("Camera scanning is not supported here. Type the code instead.",1);return}
+ try{cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});v.srcObject=cam;v.style.display="block";await v.play();
+  const bd=new BarcodeDetector({formats:["qr_code"]});$("cs").textContent="Stop camera";
+  const tick=async()=>{if(!cam)return;try{const c=await bd.detect(v);if(c[0]&&Date.now()-camT>2500){camT=Date.now();$("cc").value=c[0].rawValue;navigator.vibrate&&navigator.vibrate(30);chk(c[0].rawValue,false)}}catch(e){}requestAnimationFrame(tick)};tick();
+ }catch(e){toast("Could not open the camera",1)}
+}
+function stopCam(){if(cam)cam.getTracks().forEach(t=>t.stop());cam=null;const v=$("vid");if(v)v.style.display="none";if($("cs"))$("cs").textContent="Scan with camera"}
+
+/* ---------- settings ---------- */
+async function vSet(){
+ stopCam();const s=S.settings,f=(k,l,t,h)=>`<div class="fl"><label>${l}</label><input class="in" id="s_${k}" type="${t||"text"}" value="${esc(s[k])}" ${h?`placeholder="${h}"`:""}></div>`;
+ $("main").innerHTML=`<div class="hd"><div><h1>Settings</h1><p class="sub">Emails send from your Google account. Remaining today: ${S.quota!=null?S.quota:"?"}.</p></div></div>
+ <div class="grid two"><div class="card glass"><h3>Brand and email</h3><div class="fs">${f("brand","Brand name")}${f("senderName","Email sender name")}${f("replyTo","Reply-to email","email")}${f("supportEmail","Support email shown in tickets","email")}<div class="w">${f("siteUrl","Website link used in emails","url","https://events.example.com")}</div></div></div>
+ <div class="card glass"><h3>Pricing and hot rules</h3><div class="fs">${f("feePercent","Service fee %","number")}${f("promoCode","Promo code")}${f("promoPercent","Promo discount %","number")}${f("frontMultiplier","Front row price multiplier","number")}${f("hotPercent","Auto hot when sold %","number")}${f("hotTickets","Auto hot: tickets in 48h","number")}</div></div></div>
+ <div class="fx" style="justify-content:flex-start;margin-top:16px"><button class="btn" id="ss">Save settings</button><button class="btn g" id="te">Send test email</button>${S.links?`<a class="btn g" href="${esc(S.links.db)}" target="_blank" rel="noopener">Open spreadsheet</a><a class="btn g" href="${esc(S.links.folder)}" target="_blank" rel="noopener">Open image folder</a>`:""}</div>`;
+ $("ss").onclick=async()=>{const o={};Object.keys(s).forEach(k=>{const el=$("s_"+k);if(el)o[k]=el.value});try{S.settings=(await api("saveSettings",{settings:o})).settings;toast("Settings saved")}catch(e){toast(e.message,1)}};
+ $("te").onclick=async()=>{const b=$("te");b.disabled=true;try{const r=await api("testEmail",{});toast("Test email sent to "+r.to)}catch(e){toast(e.message,1)}b.disabled=false};
+}
+boot();
+</script>
+</body>
+</html>
