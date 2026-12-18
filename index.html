@@ -830,6 +830,54 @@ document.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",e=>
  scrollTo({top:el.getBoundingClientRect().top+scrollY-48,behavior:"smooth"});
 }));
 
+/* ---------- ASAX PAY (sign in with ASAX ACCOUNT, pay from the Kian account) ---------- */
+const FIN_URL="https://script.google.com/macros/s/AKfycbxYUAqclRg8QeqmK1OWlKwoJEbHD-mVjE8y96vsopIU55yJXwHXbrUHfwjGFsuyfny7Zw/exec",ACC_URL="https://accounts.asax.co.ke";
+let AX=null;try{AX=JSON.parse(sessionStorage.getItem("asax_ev_sess")||"null")}catch(_){}
+const axSave=()=>{try{AX?sessionStorage.setItem("asax_ev_sess",JSON.stringify(AX)):sessionStorage.removeItem("asax_ev_sess")}catch(_){}};
+const axPost=(a,b)=>fetch(FIN_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({action:a,token:AX&&AX.token},b||{}))}).then(r=>r.json());
+const axKes=()=>Math.ceil(tot()*(Number(META.rate)||129));
+const axFmt=n=>Number(n).toLocaleString("en-US",{maximumFractionDigits:2});
+function payTxt(){return META.till?"Pay KES "+axFmt(axKes())+" with ASAX PAY":payTxt()}
+function axAmt(){const a=$("axk");if(a)a.textContent="KES "+axFmt(axKes())}
+function axStash(){const v={};["fn","ln","em","ph"].forEach(k=>{const el=$(k);if(el)v[k]=el.value});for(let k=2;k<=C.q;k++){const el=$("g"+k);if(el)v["g"+k]=el.value}
+ try{sessionStorage.setItem("asax_ev_state",JSON.stringify({id:C.ev.id,seats:C.seats,q:C.q,t:C.t,pc:C.promo?C.pc:"",v:v}))}catch(_){}}
+async function axPanel(){
+ const box=$("axp2"),old=$("oldpay");if(!box)return;
+ if(!META.till){box.style.display="none";old.style.display="";return}
+ box.style.display="";old.style.display="none";
+ const card="border:1px solid rgba(128,128,128,.35);border-radius:18px;padding:18px;margin:6px 0 14px";
+ if(!AX){
+  box.innerHTML=`<div style="${card}"><p class="note" style="margin:0 0 6px"><b>Total <span id="axk">KES ${axFmt(axKes())}</span></b> ($${tot()} at $1 = KES ${Number(META.rate)||129})</p><p class="note" style="margin:0 0 14px">Pay in one tap from your Kian account. Sign in with your ASAX ACCOUNT first, we'll bring you straight back here with your tickets and details saved.</p><button type="button" id="axsi" style="display:inline-flex;align-items:center;gap:12px;padding:11px 20px 11px 12px;border-radius:14px;background:#14161b;border:1px solid rgba(255,255,255,.18);color:#fff;font:600 14.5px -apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer"><img src="${ACC_URL}/asax-account.jpeg" alt="" style="width:28px;height:28px;border-radius:9px;object-fit:cover;display:block">Sign in with ASAX ACCOUNT</button></div>`;
+  $("axsi").onclick=()=>{axStash();location.href=ACC_URL+"/?service=finance&return="+encodeURIComponent(location.origin+location.pathname)};return}
+ box.innerHTML='<p class="note">Loading your ASAX PAY account…</p>';
+ let h;try{h=await axPost("payHome")}catch(_){box.innerHTML='<p class="note">Could not reach ASAX PAY. Check your connection and reopen this step.</p>';return}
+ if(!h.ok){if(h.code==="AUTH"){AX=null;axSave();return axPanel()}box.innerHTML='<p class="note" style="color:#ff453a">'+esc(h.error||"ASAX PAY is unavailable.")+'</p>';return}
+ AX.needsPin=!!h.needsPin;AX.bal=(h.kian&&h.kian.bal)||0;AX.name=(h.user&&h.user.name)||"";axSave();
+ box.innerHTML=`<div style="${card}"><p class="note" style="margin:0 0 4px">Signed in as <b>${esc(AX.name)}</b> · <a href="#" id="axso">switch</a></p><p class="note" style="margin:0 0 12px">Kian balance <b>KES ${axFmt(AX.bal)}</b> · This order <b id="axk">KES ${axFmt(axKes())}</b></p>
+ <div class="fg"><div class="f w"><input id="axpin" type="password" inputmode="numeric" maxlength="4" placeholder=" " autocomplete="off" data-msg="Enter your 4-digit ASAX PAY PIN."><label for="axpin">${AX.needsPin?"Create a 4-digit ASAX PAY PIN":"ASAX PAY PIN"}</label><em></em></div>${AX.needsPin?'<div class="f w"><input id="axpin2" type="password" inputmode="numeric" maxlength="4" placeholder=" " autocomplete="off" data-msg="The two PINs do not match."><label for="axpin2">Repeat PIN</label><em></em></div>':""}</div></div>`;
+ $("axso").onclick=e=>{e.preventDefault();AX=null;axSave();axPanel()};
+}
+function axReady(){
+ if(!AX){setPerr("Sign in with ASAX ACCOUNT to pay.");return false}
+ const ok=[chk("axpin",v=>/^\d{4}$/.test(v))];if(AX.needsPin)ok.push(chk("axpin2",v=>v===$("axpin").value));
+ if(!ok.every(Boolean))return false;
+ if((AX.bal||0)<axKes()){setPerr("Your Kian balance (KES "+axFmt(AX.bal||0)+") is less than KES "+axFmt(axKes())+". Top up in ASAX PAY and try again.");return false}
+ return true;
+}
+async function axBoot(){
+ const m=/asax_ticket=([a-f0-9]+)/.exec(location.hash),er=/asax_error=(\w+)/.exec(location.hash);let msg="";
+ if(m||er)history.replaceState(null,"",location.pathname+location.search);
+ if(m){try{const r=await fetch(FIN_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"payAsaxLogin",ticket:m[1]})}).then(r=>r.json());if(r.ok){AX={token:r.token,needsPin:!!r.needsPin};axSave()}else msg=r.error||"ASAX ACCOUNT sign-in failed."}catch(_){msg="Could not reach ASAX ACCOUNT. Try again."}}
+ else if(er)msg="ASAX ACCOUNT sign-in was cancelled.";
+ let st=null;try{st=JSON.parse(sessionStorage.getItem("asax_ev_state")||"null");sessionStorage.removeItem("asax_ev_state")}catch(_){}
+ if(!st)return;
+ const i=E.findIndex(x=>x.id===st.id);if(i<0)return;
+ open(i);const e=E[i];C.t=st.t||0;
+ if(e.seating){C.seats=(st.seats||[]).filter(k=>!e.tkn.has(k));C.q=C.seats.length;if(!C.q){return}}else C.q=Math.max(1,Math.min(st.q||1,left(e)));
+ if(st.pc){$("pr").value=st.pc;$("pa").click()}
+ r0();sum();go(1);Object.keys(st.v||{}).forEach(k=>{const el=$(k);if(el)el.value=st.v[k]});
+ go(2);if(msg)setPerr(msg);
+}
 /* ---------- checkout ---------- */
 const C={i:0,q:2,t:0,s:0,pay:"card",ref:"",seats:[],promo:false};
 const TI=[{n:null,m:1,d:"Standard entry"},{n:"Priority entry and lounge",m:1.6,d:"Skip the line, lounge access, one free drink"}];
@@ -846,11 +894,11 @@ function build(){
  <div class="stp" id="s1"><h2>Your details</h2><p class="lead">Where should we send your tickets? It takes about 30 seconds.</p>
   <div class="fg">${fld("fn","First name","text","","What should we call you?")}${fld("ln","Last name","text","","Add your last name so the ticket is yours.")}${fld("em","Email","email","w","That email doesn't look quite right.")}${fld("ph","Phone number","tel","w","Add a number we can reach you on.")}</div>
   <h3 class="sh" id="gh">Who's coming?</h3><p class="note" id="gn" style="margin:0 0 4px">Ticket 1 is yours. Add who's joining you so every ticket has a name on it.</p><div class="fg" id="gst"></div></div>
- <div class="stp" id="s2"><h2>Payment</h2><p class="lead">Last step. Pick how you'd like to pay.</p>
+ <div class="stp" id="s2"><h2>Payment</h2><p class="lead">Last step. Pick how you'd like to pay.</p><div id="axp2"></div><div id="oldpay">
   <div class="seg" id="payseg"><i></i><button class="on" data-p="card">Card</button><button data-p="mm">Mobile money</button></div>
   <div id="pc" class="fg">${fld("cname","Name on card","text","w","Add the name as it appears on your card.")}${fld("cnum","Card number","text","w","That card number looks off. Give it another look.")}${fld("exp","MM/YY","text","","Check the expiry date. It should look like 08/28.")}${fld("cvc","CVC","text","","The security code is the 3 or 4 digits on your card.")}</div>
   <div id="pm" class="fg" style="display:none">${fld("mp","Mobile money number","tel","w","Add the number your mobile money is on.")}<p class="note" style="grid-column:1/-1;margin:0">You'll get a prompt on your phone to approve the payment.</p></div>
-  <p class="note">This is a demo checkout. No payment is taken.</p><p class="note" id="perr" style="color:#ff453a;display:none"></p></div>
+  <p class="note">This is a demo checkout. No payment is taken.</p></div><p class="note" id="perr" style="color:#ff453a;display:none"></p></div>
  <div class="stp" id="s3"><h2 id="dH"></h2><p class="lead" id="dP"></p><div class="tws" id="dT"></div><div class="acts3"><button class="ghost" id="ics">Add to calendar</button><button class="ghost" id="prt">Print or save as PDF</button><a class="ghost" id="dir" target="_blank" rel="noopener">Get directions</a></div><p class="note">Tip: arrive a little early so the gate never feels like a rush. Your tickets are saved on this device under My tickets.</p></div>`;
 }
 function seatMap(e){
@@ -925,9 +973,9 @@ function go(n){
  C.s=n;
  document.querySelectorAll("#cSteps .stp").forEach((s,k)=>s.style.display=k===n?"block":"none");
  document.querySelectorAll(".steps span").forEach((s,k)=>{s.classList.toggle("on",k===n);s.classList.toggle("dn",k<n)});
- if(n===0)r0();if(n===1){syncGuests();prefill()}if(n===2){mv($("payseg"));setPerr("")}
+ if(n===0)r0();if(n===1){syncGuests();prefill()}if(n===2){axPanel();if(!META.till)mv($("payseg"));setPerr("")}
  $("cb").style.visibility=n===0||n===3?"hidden":"visible";
- $("cn").textContent=["Continue","Continue to payment","Confirm and pay $"+tot(),"Back to events"][n];
+ $("cn").textContent=["Continue","Continue to payment",payTxt(),"Back to events"][n];
  $("pgl").textContent=n<3?"Step "+(n+1)+" of 3 · "+["Choose","Your details","Payment"][n]:"All set";
  if(n===0)cta();
  gsap.fromTo("#s"+n,{y:34,opacity:0},{y:0,opacity:1,duration:.7,ease:"expo.out"});
@@ -970,7 +1018,7 @@ $("pa").onclick=()=>{
  const pc=String(META.promo||"").toUpperCase();
  if(pc&&v===pc){C.promo=true;C.pc=pc;$("pn").textContent=pc+" applied. "+META.promoPercent+"% off your tickets."}
  else{C.promo=false;$("pn").textContent=v?"That code isn't valid.":"Enter a code first."}
- sum();if(C.s===2)$("cn").textContent="Confirm and pay $"+tot();
+ sum();if(C.s===2){$("cn").textContent=payTxt();axAmt()}
 };
 const chk=(id,fn)=>{const el=$(id),ok=fn(el.value.trim());el.parentNode.classList.toggle("er",!ok);el.parentNode.querySelector("em").textContent=el.dataset.msg;return ok};
 const digits=v=>v.replace(/\D/g,""),shake=()=>gsap.fromTo("#cn",{x:-8},{x:0,duration:.5,ease:"elastic.out(1,.3)"});
@@ -992,7 +1040,7 @@ $("cn").onclick=()=>{
  if(C.s===0&&C.ev.seating&&!C.seats.length){selMsg("Pick at least one seat first. Tap any open seat on the map.");shake();return}
  if(C.s===1&&!v1()){shake();return}
  if(C.s===2){
-  if(!v2()){shake();return}
+  if(META.till?!axReady():!v2()){shake();return}
   placeOrder();return;
  }
  go(C.s+1);
@@ -1040,11 +1088,23 @@ async function placeOrder(){
   tickets:names.map((n,k)=>e.seating?{name:n,seat:ks[k]}:{name:n})};
  const b=$("cn");b.disabled=true;b.textContent="Securing your tickets…";setPerr("");
  try{
+  if(META.till){
+   if(!AX)throw new Error("Sign in with ASAX ACCOUNT to pay.");
+   const q=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({},body,{action:"quote",cid:""}))}).then(r=>r.json());
+   if(!q.ok)throw new Error(q.error||"Could not price your order.");
+   const pin=$("axpin").value;b.textContent="Paying with ASAX PAY…";
+   if(AX.needsPin){const pp=await axPost("payPin",{newPin:pin,oldPin:""});if(!pp.ok)throw new Error(pp.error||"Could not save your PIN.");AX.needsPin=false;axSave()}
+   const ref="EV"+C.cid.replace(/[^A-Za-z0-9]/g,"").slice(0,40);
+   const pay=await axPost("merchantPay",{till:q.till,amount:q.kes,pin:pin,ref:ref,note:"Tickets: "+String(q.event).slice(0,50)});
+   if(!pay.ok){if(pay.code==="AUTH"){AX=null;axSave();axPanel()}throw new Error(pay.error||"Payment failed.")}
+   body.payRef=ref;b.textContent="Issuing your tickets…";
+  }
   const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}),j=await r.json();
-  if(!j.ok)throw new Error(j.error||"Something went wrong. Please try again.");
+  if(!j.ok)throw new Error((j.error||"Something went wrong. Please try again.")+(body.payRef?" If KES was taken it is refunded automatically.":""));
+  if(AX){AX.bal=Math.max(0,(AX.bal||0)-(Number(j.total)?axKes():0));axSave()}
   C.res=j;b.disabled=false;go(3);
  }catch(er){
-  b.disabled=false;b.textContent="Confirm and pay $"+tot();shake();
+  b.disabled=false;b.textContent=payTxt();shake();
   if(er instanceof TypeError||er instanceof SyntaxError){setPerr("We couldn't reach the box office. Check your connection and try again. You won't be charged twice.");return}
   setPerr(er.message);C.cid=newCid();
   if(/taken|sold out|left|available|exist/i.test(er.message))recover();
@@ -1215,7 +1275,7 @@ async function init(){
  catch(e){loadErr=true;h.textContent="Can't load events.";p.textContent="Check your connection and try again.";b.textContent="Try again";b.style.display=""}
  renderEvents();
 }
-init();
+init().then(axBoot);
 addEventListener("load",()=>{mv($("vseg"));ScrollTrigger.refresh()});
 </script>
 </body>
