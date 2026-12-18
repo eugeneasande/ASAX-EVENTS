@@ -957,14 +957,14 @@ const prefill=()=>["fn","ln","em","ph"].forEach(k=>{const el=$(k);if(me[k]&&!el.
 let orders=[];try{orders=JSON.parse(localStorage.getItem("asxorders")||"[]").filter(o=>o&&o.ev&&o.eid&&Array.isArray(o.t))}catch(_){}
 const mytb=()=>{const b=$("mytn"),v=String(orders.reduce((a,o)=>a+o.t.length,0)||"");if(b.textContent!==v){b.textContent=v;b.classList.remove("pop");void b.offsetWidth;if(v)b.classList.add("pop")}};
 const saveOrders=()=>{try{localStorage.setItem("asxorders",JSON.stringify(orders.slice(0,30)))}catch(_){}mytb()};
-const qr=t=>{const q=qrcode(0,"M");q.addData(t);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="Ticket QR code"><path d="${d}"/></svg>`};
+const qr=t=>{const q=qrcode(0,"L");q.addData(t);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="Ticket QR code"><path d="${d}"/></svg>`};
 function tixHTML(o){
  const e=o.ev,S=x=>esc(String(x));
  return o.t.map((t,k)=>`<article class="tx" style="--bg:${e.bg};--fg:${e.fg}">
   <div class="tx-h"><span>${e.cat} · ${S(t.tr)}</span><b>${e.bn}</b><em>${e.sub}</em></div>
   <div class="tx-g"><div><small>Date</small>${e.d}, ${e.yr}</div><div><small>Time</small>${e.t}</div><div class="w"><small>Venue</small>${e.venue}, ${e.loc}</div><div class="w"><small>${t.s?"Seat":"Entry"}</small>${t.s?S(t.s):"General admission"}</div><div class="w"><small>Ticket holder</small>${S(t.n)}</div></div>
   <div class="tx-c"></div>
-  <div class="tx-q"><div class="qr">${qr("ASAX:"+t.c+":"+o.eid+":"+(t.s||"GA"))}</div><p>${S(t.c)}</p><span>Show this code at the gate. If it's dark, turn your screen brightness up.</span></div>
+  <div class="tx-q"><div class="qr">${qr(t.q||("ASAX:"+t.c))}</div><p>${S(t.c)}</p><span>Scan to verify. Show this code at the gate and turn your screen brightness up if it's dark.</span></div>
   <div class="tx-f">Ticket ${k+1} of ${o.t.length} · Order ${S(o.ref)}<br>Powered by ASAX CLOUD</div></article>`).join("");
 }
 function tixFx(w){
@@ -1009,7 +1009,7 @@ function finish(){
  const e=C.ev,res=C.res,fn=$("fn").value.trim(),ln=$("ln").value.trim(),em=$("em").value.trim();
  C.ref=res.ref;
  const o={ref:res.ref,eid:e.id,em,total:res.total,ev:{bn:e.bn,rbn:e.rbn,sub:e.sub,cat:e.cat,venue:e.venue,rvenue:e.rvenue,loc:e.loc,rloc:e.rloc,d:e.d,t:e.t,yr:e.yr,bg:e.bg,fg:e.fg},
-  t:res.tickets.map(t=>({n:t.holder,s:t.seat,tr:t.tier,c:t.code}))};
+  t:res.tickets.map(t=>({n:t.holder,s:t.seat,tr:t.tier,c:t.code,q:t.qr}))};
  orders=orders.filter(x=>x.ref!==o.ref);orders.unshift(o);saveOrders();
  Object.assign(me,{fn,ln,em,ph:$("ph").value.trim()});try{localStorage.setItem("asxme",JSON.stringify(me))}catch(_){}
  $("dH").textContent="You're in, "+fn+".";
