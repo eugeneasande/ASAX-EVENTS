@@ -387,15 +387,16 @@ let cam=null,camT=0;
 function vCheck(){
  $("main").innerHTML=`<div class="hd"><div><h1>Check-in</h1><p class="sub">Scan or type the ticket code at the gate.</p></div></div><div class="ck"><div class="card glass"><div class="fl"><label>Ticket code</label><input class="in" id="cc" placeholder="ASX-AB12CD-1" autocapitalize="characters" autocomplete="off"></div>
  <div class="cols" style="margin-top:12px"><button class="btn" id="cv">Check</button><button class="btn g" id="cs">Scan with camera</button></div><video id="vid" playsinline muted></video></div><div class="res" id="rs"></div></div>`;
- $("cv").onclick=()=>chk($("cc").value,false);$("cc").addEventListener("keydown",e=>{if(e.key==="Enter")chk($("cc").value,false)});$("cs").onclick=scan;
+ $("cv").onclick=()=>chk($("cc").value,false,true);$("cc").addEventListener("keydown",e=>{if(e.key==="Enter")chk($("cc").value,false,true)});$("cs").onclick=scan;
 }
-async function chk(code,admit){
+async function chk(code,admit,manual){
  if(!code.trim())return;const r=$("rs");
- try{const t=(await api("verify",{code,checkIn:admit})).ticket;r.className="res on "+(t.found?t.state:"invalid");
+ try{const t=(await api("verify",{code,checkIn:admit,manual:!!manual})).ticket;r.className="res on "+(t.found?t.state:"invalid");
+  if(t.state==="tampered"){r.innerHTML=`<h3>Invalid ticket</h3><p class="sub" style="margin-top:8px">This QR was not issued by us or has been altered. Do not admit.</p>`;return}
   if(!t.found){r.innerHTML=`<h3>Not found</h3><p class="sub">${esc(t.code)} is not a ticket.</p>`;return}
   const msg={valid:"Valid ticket",admitted:"Admitted",used:"Already used",cancelled:"Cancelled"}[t.state]||t.state;
   r.innerHTML=`<h3>${msg}</h3><p style="margin-top:8px;font-size:16px;line-height:1.6"><b>${esc(t.holder)}</b><br>${esc(t.event)}<br>${esc(t.tier)}${t.seat?" · Seat "+esc(t.seat):""}<br><span class="sub">${esc(t.code)}${t.usedAt?" · used "+esc(String(t.usedAt).replace("T"," ").slice(0,16)):""}</span></p>${t.state==="valid"?'<button class="btn" id="ad" style="margin-top:14px;width:100%">Admit now</button>':""}`;
-  if($("ad"))$("ad").onclick=()=>chk(t.code,true);
+  if($("ad"))$("ad").onclick=()=>chk(t.code,true,true);
  }catch(e){toast(e.message,1)}
 }
 const loadJsQR=()=>window.jsQR?Promise.resolve():new Promise((ok,no)=>{const t=document.createElement("script");t.src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js";t.onload=ok;t.onerror=()=>no(new Error("Could not load the scanner"));document.head.appendChild(t)});
