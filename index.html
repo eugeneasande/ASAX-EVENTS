@@ -308,6 +308,7 @@ footer h2{font-size:clamp(46px,11.5vw,190px)}
  .opt{padding:18px;font-size:17px}
  .mt{margin:10px 0;min-height:160px}
  html,body,.co{overflow-x:hidden;max-width:100%}
+ .co{inset:auto;top:0;left:0;width:100%;height:100vh;height:100dvh;transform:none!important}
  .cw{min-width:0;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
  .cw>*{min-width:0;max-width:100%}
  .sm{padding:8px 4px 12px}
@@ -810,7 +811,7 @@ function open(i){
  const e=E[i];C.i=i;C.t=0;C.pay="card";C.seats=[];C.promo=false;C.ss=0;C.mid=0;C.q=e.seating?0:2;
  $("pr").value="";$("pn").textContent="";build();sum();
  $("co").style.display="block";document.body.style.overflow="hidden";
- gsap.fromTo("#co",{opacity:0,y:50},{opacity:1,y:0,duration:.7,ease:"expo.out"});go(0);
+ gsap.fromTo("#co",{opacity:0,y:50},{opacity:1,y:0,duration:.7,ease:"expo.out",clearProps:"transform,opacity"});go(0);
 }
 function closeCo(){gsap.to("#co",{opacity:0,y:30,duration:.35,onComplete:()=>{$("co").style.display="none";document.body.style.overflow=""}})}
 document.addEventListener("click",e=>{const b=e.target.closest(".cta [data-buy]");if(b)open(+b.dataset.buy)});
