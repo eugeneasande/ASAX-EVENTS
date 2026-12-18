@@ -307,6 +307,15 @@ footer h2{font-size:clamp(46px,11.5vw,190px)}
  .sum.exp::after{content:"Hide details"}
  .opt{padding:18px;font-size:17px}
  .mt{margin:10px 0;min-height:160px}
+ html,body,.co{overflow-x:hidden;max-width:100%}
+ .cw{min-width:0;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+ .cw>*{min-width:0;max-width:100%}
+ .sm{padding:8px 4px 12px}
+ .smi,.sr{gap:4px}
+ .smi{gap:6px}
+ .rl{width:14px}
+ .act{background:#000000f7;padding-top:14px}
+ .f input{scroll-margin-bottom:130px;font-size:16px}
 }
 @media(hover:none){.li:active::before{transform:scaleY(1)}.li:active{color:var(--fg)}.cta button:active,.nx:active,.pill:active{transform:scale(.96)}}
 
@@ -932,7 +941,7 @@ let dockT;addEventListener("scroll",()=>{const d=$("dock");d.classList.toggle("s
 document.querySelector(".sum").addEventListener("click",e=>{if(!isM||e.target.closest(".promo"))return;e.currentTarget.classList.toggle("exp")});
 function fitSeats(e){
  const sm=document.querySelector("#s0 .sm");if(!sm)return;
- if(!C.ss){const fit=Math.floor((sm.clientWidth-20-36-18-(e.cols+1)*6)/e.cols);C.ss=Math.max(isM?30:26,Math.min(isM?38:34,fit))}
+ if(!C.ss){const fit=Math.floor((sm.clientWidth-20-36-18-(e.cols+1)*6)/e.cols);C.ss=Math.max(isM?12:26,Math.min(isM?38:34,fit))}
  applySeats();
 }
 function applySeats(){
@@ -942,7 +951,9 @@ function applySeats(){
  if(!C.mid){sm.scrollLeft=(sm.scrollWidth-sm.clientWidth)/2;C.mid=1}
  selText();
 }
-const zoom=d=>{C.ss=Math.max(18,Math.min(44,(C.ss||30)+d));applySeats()};
+const zoom=d=>{C.ss=Math.max(12,Math.min(44,(C.ss||30)+d));applySeats()};
+$("co").addEventListener("focusin",e=>{if(isM&&e.target.matches("input"))setTimeout(()=>e.target.scrollIntoView({block:"center",behavior:"smooth"}),300)});
+addEventListener("resize",()=>{if(isM&&$("co").style.display==="block"&&$("s0")&&$("s0").querySelector(".sm")){C.ss=0;fitSeats(E[C.i])}});
 /* ---------- init ---------- */
 mytb();
 rvBind(".evh h2,#vseg,#nearb,footer .pb,footer h2,footer p"+(isM?",#mfb":",.fb"));
