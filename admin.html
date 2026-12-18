@@ -169,7 +169,7 @@ video{width:100%;border-radius:18px;margin-top:14px;display:none;background:#000
 
 <script>
 /* ===== paste your Apps Script web app URL here (ends with /exec) ===== */
-const API_URL="PASTE_YOUR_APPS_SCRIPT_URL_HERE";
+const API_URL="https://script.google.com/macros/s/AKfycbx9g_ne06cvDzZnQHgtlamR2xmm553MlD_F-MEclhEO_MZ2vluWIzU7rXW7E0bALrVkWg/exec";
 /* ===================================================================== */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -398,14 +398,18 @@ async function chk(code,admit){
   if($("ad"))$("ad").onclick=()=>chk(t.code,true);
  }catch(e){toast(e.message,1)}
 }
+const loadJsQR=()=>window.jsQR?Promise.resolve():new Promise((ok,no)=>{const t=document.createElement("script");t.src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js";t.onload=ok;t.onerror=()=>no(new Error("Could not load the scanner"));document.head.appendChild(t)});
 async function scan(){
  const v=$("vid");
  if(cam){stopCam();return}
- if(!("BarcodeDetector" in window)){toast("Camera scanning is not supported here. Type the code instead.",1);return}
- try{cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});v.srcObject=cam;v.style.display="block";await v.play();
-  const bd=new BarcodeDetector({formats:["qr_code"]});$("cs").textContent="Stop camera";
-  const tick=async()=>{if(!cam)return;try{const c=await bd.detect(v);if(c[0]&&Date.now()-camT>2500){camT=Date.now();$("cc").value=c[0].rawValue;navigator.vibrate&&navigator.vibrate(30);chk(c[0].rawValue,false)}}catch(e){}requestAnimationFrame(tick)};tick();
- }catch(e){toast("Could not open the camera",1)}
+ try{
+  let read;
+  if("BarcodeDetector" in window){const bd=new BarcodeDetector({formats:["qr_code"]});read=async x=>{const c=await bd.detect(x);return c[0]&&c[0].rawValue}}
+  else{await loadJsQR();const cv=document.createElement("canvas"),cx=cv.getContext("2d",{willReadFrequently:true});
+   read=async x=>{if(!x.videoWidth)return;const w=Math.min(720,x.videoWidth),h=Math.round(w*x.videoHeight/x.videoWidth);cv.width=w;cv.height=h;cx.drawImage(x,0,0,w,h);const r=jsQR(cx.getImageData(0,0,w,h).data,w,h);return r&&r.data}}
+  cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});v.srcObject=cam;v.style.display="block";await v.play();$("cs").textContent="Stop camera";
+  const tick=async()=>{if(!cam)return;try{const raw=await read(v);if(raw&&Date.now()-camT>2500){camT=Date.now();$("cc").value=raw;navigator.vibrate&&navigator.vibrate(30);chk(raw,false)}}catch(e){}requestAnimationFrame(tick)};tick();
+ }catch(e){stopCam();toast(e.message&&/scanner/.test(e.message)?e.message:"Could not open the camera",1)}
 }
 function stopCam(){if(cam)cam.getTracks().forEach(t=>t.stop());cam=null;const v=$("vid");if(v)v.style.display="none";if($("cs"))$("cs").textContent="Scan with camera"}
 
