@@ -142,6 +142,15 @@ video{width:100%;border-radius:18px;margin-top:14px;display:none;background:#000
  .tb tr{border-top:1px solid rgba(255,255,255,.1);padding:10px 0}.tb td{border:0;padding:3px 4px}
  .tb td[data-l]::before{content:attr(data-l) ": ";color:var(--mut);font-size:12px}
 }
+.nv{position:relative}
+.bdg{display:none;margin-left:auto;min-width:20px;height:20px;border-radius:99px;background:var(--or);color:#fff;font-size:11px;font-weight:800;place-items:center;padding:0 6px}
+.sh2{display:none}
+.apg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0}
+.apg small{display:block;color:var(--mut);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.apg div{font-size:14.5px;word-break:break-word;line-height:1.4}
+.apg a{text-decoration:underline}
+.ap .ac{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+@media(max-width:900px){.bdg{position:absolute;top:0;right:12%;margin:0;min-width:17px;height:17px;font-size:10px}.fu{display:none}.sh2{display:inline}}
 </style>
 </head>
 <body>
@@ -156,6 +165,7 @@ video{width:100%;border-radius:18px;margin-top:14px;display:none;background:#000
  <button class="nv on" data-t="dash"><svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8M5 10v10h14V10"/></svg>Dashboard</button>
  <button class="nv" data-t="events"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Events</button>
  <button class="nv" data-t="orders"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 012-2h14a2 2 0 012 2v2a2 2 0 000 4v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2a2 2 0 000-4z"/></svg>Orders</button>
+ <button class="nv" data-t="apps"><svg viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM3 13h5l1 3h6l1-3h5"/></svg><span class="fu">Applications</span><span class="sh2">Apps</span><b class="bdg" id="abdg"></b></button>
  <button class="nv" data-t="check"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M8 12l3 3 5-6"/></svg>Check-in</button>
  <button class="nv" data-t="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.2l2-1.5-2-3.5-2.3 1a7 7 0 00-2-1.2L14 3h-4l-.6 2.6a7 7 0 00-2 1.2l-2.3-1-2 3.5 2 1.5A7 7 0 005 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.5 2.3-1a7 7 0 002 1.2L10 21h4l.6-2.6a7 7 0 002-1.2l2.3 1 2-3.5-2-1.5c.1-.4.1-.8.1-1.2z"/></svg>Settings</button>
  <div class="sp"></div>
@@ -194,7 +204,7 @@ async function boot(){
  if(!/^https:/.test(API_URL)){$("lurl").style.display="flex";$("lu").value=localStorage.getItem("asxapi")||""}
  if(KEY()&&API()){try{await enter();return}catch(e){}}
 }
-async function enter(){const r=await api("login");S.settings=r.settings;S.links={db:r.db,folder:r.folder};S.quota=r.quota;$("login").style.display="none";$("app").style.display="block";show("dash")}
+async function enter(){const r=await api("login");S.settings=r.settings;S.links={db:r.db,folder:r.folder};S.quota=r.quota;$("login").style.display="none";$("app").style.display="block";show("dash");pollApps();clearInterval(pt);pt=setInterval(pollApps,60000)}
 $("lgo").onclick=async()=>{
  const k=$("lk").value.trim(),u=$("lu").value.trim();$("lerr").textContent="";
  if(u)localStorage.setItem("asxapi",u);
@@ -208,7 +218,7 @@ $("lk").addEventListener("keydown",e=>{if(e.key==="Enter")$("lgo").click()});
 function signOut(silent){sessionStorage.removeItem("asxkey");localStorage.removeItem("asxkey");$("app").style.display="none";$("login").style.display="grid";if(!silent)toast("Signed out")}
 $("out").onclick=()=>signOut();
 document.querySelectorAll(".nv[data-t]").forEach(b=>b.onclick=()=>show(b.dataset.t));
-function show(t){tab=t;document.querySelectorAll(".nv[data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===t));({dash:vDash,events:vEvents,orders:vOrders,check:vCheck,set:vSet})[t]();scrollTo(0,0)}
+function show(t){tab=t;document.querySelectorAll(".nv[data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===t));({dash:vDash,events:vEvents,orders:vOrders,apps:vApps,check:vCheck,set:vSet})[t]();scrollTo(0,0)}
 
 /* ---------- dashboard ---------- */
 async function vDash(){
@@ -216,7 +226,8 @@ async function vDash(){
  $("rf").onclick=vDash;
  try{const[st,ev,od]=await Promise.all([api("stats"),api("events"),api("orders",{limit:6})]);S.stats=st.stats;S.events=ev.events;
   const s=S.stats,mx=Math.max(1,...s.daily.map(d=>d.tickets)),hot=S.events.filter(e=>e.hot&&e.status==="published");
-  $("dc").className="";$("dc").innerHTML=`<div class="grid stats">
+  setBadge(s.newApps||0);
+  $("dc").className="";$("dc").innerHTML=`${s.newApps?`<div class="card glass" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px"><b>${s.newApps} new event application${s.newApps>1?"s":""} waiting</b><button class="btn sm" onclick="show('apps')">Review</button></div>`:""}<div class="grid stats">
   <div class="st glass"><small>Revenue</small><b>${money(s.revenue)}</b></div>
   <div class="st glass"><small>Tickets sold</small><b>${s.tickets.toLocaleString()}</b></div>
   <div class="st glass"><small>Orders</small><b>${s.orders.toLocaleString()}</b></div>
@@ -355,6 +366,48 @@ async function save(){
  b.disabled=false;b.textContent=edit.id?"Save changes":"Create event";
 }
 
+/* ---------- applications ---------- */
+let pt,lastN=null;
+function setBadge(n){const b=$("abdg");b.textContent=n>99?"99+":(n||"");b.style.display=n?"grid":"none"}
+async function pollApps(){
+ if($("app").style.display!=="block")return;
+ try{const r=await api("appCount");setBadge(r.n);if(lastN!=null&&r.n>lastN){toast("New event application: "+r.latest);if(tab==="apps")vApps()}lastN=r.n}catch(e){}
+}
+async function vApps(){
+ $("main").innerHTML='<div class="hd"><div><h1>Applications</h1><p class="sub">People asking to list an event on your page. You get an email for each one.</p></div><button class="btn g" id="arf">Refresh</button></div><div class="filters"><select class="in" id="as"><option value="new">New</option><option value="">All</option><option value="approved">Approved</option><option value="rejected">Declined</option></select><input class="in" id="aq" placeholder="Search name, event, email"></div><div id="al" class="empty">Loading…</div>';
+ $("as").onchange=drawApps;$("aq").oninput=drawApps;$("arf").onclick=vApps;
+ try{S.apps=(await api("applications")).applications;lastN=S.apps.filter(a=>a.status==="new").length;setBadge(lastN);drawApps()}catch(e){$("al").textContent=e.message}
+}
+function drawApps(){
+ const f=$("as").value,q=$("aq").value.toLowerCase(),l=S.apps.filter(a=>(!f||a.status===f)&&(!q||(a.name+" "+a.email+" "+a.title+" "+a.org+" "+a.city).toLowerCase().includes(q)));
+ $("al").className=l.length?"grid":"empty";
+ if(!l.length){$("al").textContent=S.apps.length?"No applications match.":"No applications yet.";return}
+ $("al").innerHTML=l.map(a=>`<article class="card glass ap" data-id="${esc(a.id)}">
+  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h3 style="margin:0 0 8px;font-size:21px">${esc(a.title)}</h3><span class="tag ${a.status==="approved"?"ok":a.status==="rejected"?"bad":"warn"}">${a.status==="rejected"?"declined":esc(a.status)}</span> <span class="sub" style="font-size:13px">${esc(a.category)}${a.subtitle?" · "+esc(a.subtitle):""}</span></div><span class="sub" style="margin:0;font-size:13px">${esc(String(a.created).replace("T"," ").slice(0,16))}</span></div>
+  <div class="apg">
+   <div><small>Organizer</small>${esc(a.name)}${a.org?"<br>"+esc(a.org):""}</div>
+   <div><small>Contact</small><a href="mailto:${esc(a.email)}">${esc(a.email)}</a><br><a href="tel:${esc(a.phone)}">${esc(a.phone)}</a></div>
+   <div><small>When</small>${esc(fdate(a.date,a.time))}</div>
+   <div><small>Where</small>${esc(a.venue)}, ${esc(a.city)}${a.address?"<br>"+esc(a.address):""}</div>
+   <div><small>Tickets</small>${money(a.price)} · ${a.seating==="seated"?esc(a.rows)+" rows x "+esc(a.cols)+" seats":esc(a.cap)+" general admission"}</div>
+   ${/^https?:\/\//.test(a.link)?`<div><small>Link</small><a href="${esc(a.link)}" target="_blank" rel="noopener noreferrer">${esc(a.link)}</a></div>`:""}
+  </div>
+  <p class="sub" style="white-space:pre-wrap;color:#d2d2d7;margin:0">${esc(a.desc)}</p>
+  ${a.note?`<p class="sub" style="margin-top:10px">Note sent: ${esc(a.note)}</p>`:""}
+  <div class="ac">${a.status!=="approved"?'<button class="btn sm" data-ap="ok">Approve</button>':""}${a.status!=="rejected"?'<button class="btn sm g red" data-ap="no">Decline</button>':""}<a class="btn sm g" href="mailto:${esc(a.email)}?subject=${encodeURIComponent("Your event: "+a.title)}">Reply</a>${a.eventId?'<button class="btn sm g" data-ap="ev">Open events</button>':""}<button class="btn sm g red" data-ap="del">Delete</button></div></article>`).join("");
+}
+document.addEventListener("click",async ev=>{
+ const b=ev.target.closest("[data-ap]");if(!b)return;
+ const id=b.closest(".ap").dataset.id,a=S.apps.find(x=>x.id===id),k=b.dataset.ap;
+ try{
+  if(k==="ev"){show("events");return}
+  if(k==="ok"){if(!confirm('Approve "'+a.title+'"?\n\nA draft event is created for you to edit and publish, and '+a.name+" gets an approval email."))return;b.disabled=true;await api("appStatus",{id,status:"approved"});S.events=[];toast("Approved. Draft event created")}
+  else if(k==="no"){const n=prompt("Reason for declining (optional, included in the email to "+a.name+"):");if(n===null)return;b.disabled=true;await api("appStatus",{id,status:"rejected",note:n});toast("Declined and applicant emailed")}
+  else if(k==="del"){if(!confirm("Delete this application?"))return;b.disabled=true;await api("deleteApp",{id});toast("Deleted")}
+  vApps();
+ }catch(e){toast(e.message,1);b.disabled=false}
+});
+
 /* ---------- orders ---------- */
 async function vOrders(){
  $("main").innerHTML='<div class="hd"><div><h1>Orders</h1><p class="sub">Every booking, with its tickets.</p></div><button class="btn g" id="csv">Export CSV</button></div><div class="filters"><input class="in" id="oq" placeholder="Search name, email, ref"><select class="in" id="oe"><option value="">All events</option></select></div><div id="ol" class="empty">Loading…</div>';
@@ -418,7 +471,7 @@ function stopCam(){if(cam)cam.getTracks().forEach(t=>t.stop());cam=null;const v=
 async function vSet(){
  stopCam();const s=S.settings,f=(k,l,t,h)=>`<div class="fl"><label>${l}</label><input class="in" id="s_${k}" type="${t||"text"}" value="${esc(s[k])}" ${h?`placeholder="${h}"`:""}></div>`;
  $("main").innerHTML=`<div class="hd"><div><h1>Settings</h1><p class="sub">Emails send from your Google account. Remaining today: ${S.quota!=null?S.quota:"?"}.</p></div></div>
- <div class="grid two"><div class="card glass"><h3>Brand and email</h3><div class="fs">${f("brand","Brand name")}${f("senderName","Email sender name")}${f("replyTo","Reply-to email","email")}${f("supportEmail","Support email shown in tickets","email")}<div class="w">${f("siteUrl","Website link used in emails","url","https://events.example.com")}</div></div></div>
+ <div class="grid two"><div class="card glass"><h3>Brand and email</h3><div class="fs">${f("brand","Brand name")}${f("senderName","Email sender name")}${f("replyTo","Reply-to email","email")}${f("supportEmail","Support email shown in tickets","email")}${f("notifyEmail","Email me new event applications at","email")}<div class="w">${f("siteUrl","Website link used in emails","url","https://events.example.com")}</div></div></div>
  <div class="card glass"><h3>Pricing and hot rules</h3><div class="fs">${f("feePercent","Service fee %","number")}${f("promoCode","Promo code")}${f("promoPercent","Promo discount %","number")}${f("frontMultiplier","Front row price multiplier","number")}${f("hotPercent","Auto hot when sold %","number")}${f("hotTickets","Auto hot: tickets in 48h","number")}</div></div></div>
  <div class="fx" style="justify-content:flex-start;margin-top:16px"><button class="btn" id="ss">Save settings</button><button class="btn g" id="te">Send test email</button>${S.links?`<a class="btn g" href="${esc(S.links.db)}" target="_blank" rel="noopener">Open spreadsheet</a><a class="btn g" href="${esc(S.links.folder)}" target="_blank" rel="noopener">Open image folder</a>`:""}</div>`;
  $("ss").onclick=async()=>{const o={};Object.keys(s).forEach(k=>{const el=$("s_"+k);if(el)o[k]=el.value});try{S.settings=(await api("saveSettings",{settings:o})).settings;toast("Settings saved")}catch(e){toast(e.message,1)}};
