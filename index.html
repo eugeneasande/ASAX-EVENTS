@@ -449,6 +449,8 @@ button.seat::after{content:"";position:absolute;inset:-3px}
  .fb{background:linear-gradient(160deg,rgba(60,60,66,.72),rgba(28,28,30,.8));-webkit-backdrop-filter:blur(34px) saturate(190%);backdrop-filter:blur(34px) saturate(190%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 -30px 80px #000a}
  .fb input,.fb select,.fchip{background-color:rgba(255,255,255,.1)}
 }
+.panel.hi{background-image:linear-gradient(180deg,color-mix(in srgb,var(--bg) 78%,transparent),color-mix(in srgb,var(--bg) 62%,transparent)),var(--img);background-size:cover;background-position:center}
+.meta .hotb{display:table;opacity:1;margin-bottom:8px;padding:3px 10px;border-radius:99px;background:linear-gradient(135deg,#ff5a1f,#ff2d55);color:#fff;font-size:11px!important;font-weight:800;letter-spacing:.08em}
 </style>
 </head>
 <body>
@@ -518,17 +520,8 @@ gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ignoreMobileResize:true});
 const mq=matchMedia("(max-width:820px)"),isM=mq.matches;
 mq.addEventListener("change",()=>location.reload());
-const E=[
-{n:["MAISON","LUMIÈRE"],bn:"Maison Lumière",sub:"Exclusive preview and gala",cat:"Fashion",loc:"Paris",lat:48.8566,lng:2.3522,venue:"The Glasshouse",d:"Feb 24",t:"21:00",p:120,bg:"#e9e4d9",fg:"#1d1d1f",ac:"#1d1d1f",tier:"VIP access",seating:"runway",rows:7,cols:12,fill:.88},
-{n:["NEON","HARVEST"],bn:"Neon Harvest",sub:"Three-day open-air festival",cat:"Music",loc:"Berlin",lat:52.52,lng:13.405,venue:"Harvest Fields",d:"Mar 12",t:"16:00",p:85,bg:"#c8f031",fg:"#0a0a0a",ac:"#0a0a0a",tier:"Weekend pass",seating:0,cap:6000,left:4100},
-{n:["NIGHT","SHIFT"],bn:"Night Shift",sub:"Warehouse techno until sunrise",cat:"Nightlife",loc:"London",lat:51.5074,lng:-0.1278,venue:"Warehouse 9",d:"Mar 27",t:"23:30",p:35,bg:"#0e0e0e",fg:"#f5f5f7",ac:"#ff5a1f",tier:"All night",seating:0,cap:1200,left:140},
-{n:["COLD","START"],bn:"Cold Start",sub:"48-hour hackathon and demo night",cat:"Tech",loc:"Lagos",lat:6.5244,lng:3.3792,venue:"The Foundry",d:"Apr 9",t:"09:00",p:20,bg:"#0c3b38",fg:"#e4fffb",ac:"#0c3b38",tier:"Builder pass",seating:0,cap:300,left:180},
-{n:["BLUE","ROOM"],bn:"Blue Room",sub:"Live jazz with the Okoro Quartet",cat:"Music",loc:"New York",lat:40.7128,lng:-74.006,venue:"Blue Room Club",d:"Apr 18",t:"20:00",p:45,bg:"#12306b",fg:"#eaf1ff",ac:"#12306b",tier:"Front row",seating:"stage",rows:5,cols:10,fill:.55},
-{n:["FOUNDERS","DAY"],bn:"Founders Day",sub:"Summit, pitches and a long dinner",cat:"Tech",loc:"Cape Town",lat:-33.9249,lng:18.4241,venue:"Meridian Centre",d:"May 6",t:"10:00",p:150,bg:"#f4b73a",fg:"#1d1d1f",ac:"#1d1d1f",tier:"Summit pass",seating:"stage",rows:9,cols:14,fill:.35},
-{n:["SUNSET","SESSIONS"],bn:"Sunset Sessions",sub:"Afrobeats and amapiano on the rooftop",cat:"Nightlife",loc:"Nairobi",lat:-1.2921,lng:36.8219,venue:"Skyline Terrace",d:"Jan 16",t:"18:00",p:25,bg:"#ff7a3d",fg:"#1a0a00",ac:"#1a0a00",tier:"Rooftop entry",seating:0,cap:800,left:310},
-{n:["LAUGH","TRACK"],bn:"Laugh Track",sub:"Stand-up night with the city's sharpest",cat:"Comedy",loc:"Nairobi",lat:-1.2921,lng:36.8219,venue:"Kenya National Theatre",d:"Feb 6",t:"19:30",p:18,bg:"#7a2cff",fg:"#ffffff",ac:"#7a2cff",tier:"Best seats",seating:"stage",rows:6,cols:11,fill:.4},
-{n:["LAKE","LIGHTS"],bn:"Lake Lights",sub:"Sunset concert on the shores of Victoria",cat:"Music",loc:"Kisumu",lat:-0.0917,lng:34.768,venue:"Dunga Beach",d:"Feb 20",t:"17:30",p:15,bg:"#ffd34e",fg:"#2a1d00",ac:"#2a1d00",tier:"Lakeside pass",seating:0,cap:1500,left:620},
-{n:["COAST","TIDES"],bn:"Coast Tides",sub:"Beach festival with live taarab and DJs",cat:"Music",loc:"Mombasa",lat:-4.0435,lng:39.6682,venue:"Nyali Beach",d:"Mar 5",t:"15:00",p:30,bg:"#00a6a6",fg:"#00201f",ac:"#00201f",tier:"Beach pass",seating:0,cap:2500,left:1700}];
+const API_URL="https://script.google.com/macros/s/AKfycbx9g_ne06cvDzZnQHgtlamR2xmm553MlD_F-MEclhEO_MZ2vluWIzU7rXW7E0bALrVkWg/exec";
+let E=[],META={fee:6,promo:"",promoPercent:10,front:1.5};
 const W=["","One","Two","Three","Four","Five","Six"];
 const $=id=>document.getElementById(id);
 const tk=(e,q,lab="Admit")=>`<div class="tk" style="--ac:${e.ac}"><div class="m nR"><i class="st"></i><b>${e.n.join("<br>")}</b><span>${e.sub}</span><div class="mf"><span><small>Date</small>${e.d}</span><span><small>Time</small>${e.t}</span><span><small>${lab}</small>${q}</span></div></div><div class="s nL"><em></em><u>${e.tier}</u></div></div>`;
@@ -587,14 +580,22 @@ const mv=seg=>{const b=seg.querySelector("button.on"),i=seg.querySelector("i");i
 
 /* ---------- data helpers ---------- */
 const MON={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
-const when=e=>{const [m,d]=e.d.split(" "),[h,mi]=e.t.split(":");return new Date(2027,MON[m],+d,+h,+mi)};
+const when=e=>{const[a,b,c]=String(e.date).split("-"),[h,mi]=e.t.split(":");return new Date(+a,+b-1,+c,+h,+mi)};
 const hsh=(a,b,c)=>{let x=(Math.imul(a,374761393)+Math.imul(b,668265263)+Math.imul(c,2147483647))>>>0;x=Math.imul(x^(x>>>13),1274126177)>>>0;return((x^(x>>>16))>>>0)%1000/1000};
-E.forEach((e,i)=>{if(e.seating){e.tkn=new Set();for(let r=0;r<e.rows;r++)for(let c=0;c<e.cols;c++)if(hsh(i+1,r,c)<e.fill)e.tkn.add(r+"-"+c)}});
+const hid=s=>{let x=7;for(let i=0;i<s.length;i++)x=(Math.imul(x,31)+s.charCodeAt(i))|0;return x>>>0};
+const X=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function norm(r){
+ const w=String(r.bn||"").trim().split(/\s+/),h=Math.ceil(w.length/2),e=Object.assign({},r);
+ e.rbn=r.bn;e.rvenue=r.venue;e.rloc=r.loc;e.rcat=r.cat;
+ ["bn","sub","cat","loc","venue","tier","d","address","desc"].forEach(k=>e[k]=X(r[k]));
+ e.n=(w.length>1?[w.slice(0,h).join(" "),w.slice(h).join(" ")]:[w[0]||""]).map(x=>X(x.toUpperCase()));
+ if(e.seating){e.tkn=new Set(r.taken||[]);const k0=hid(String(r.id));for(let a=0;a<e.rows;a++)for(let b=0;b<e.cols;b++)if(hsh(k0,a,b)<(e.fill||0))e.tkn.add(a+"-"+b)}
+ return e}
 const cap=e=>e.seating?e.rows*e.cols:e.cap,left=e=>e.seating?cap(e)-e.tkn.size:e.left,low=e=>left(e)/cap(e)<.2;
 const L=i=>String.fromCharCode(65+i),days=e=>Math.max(0,Math.ceil((when(e)-Date.now())/864e5));
 const slh=e=>`<div class="sl">${G.on?`<span class="dst">${dtxt(e)}</span>`:""}<div class="slb"><i style="width:${Math.round((1-left(e)/cap(e))*100)}%"></i></div><span>${left(e).toLocaleString()} seats left${low(e)?". Almost gone":""}</span></div>`;
 let favs=new Set();try{favs=new Set(JSON.parse(localStorage.getItem("asxfav")||"[]"))}catch(_){}
-const heart=i=>`<button class="hrt${favs.has(i)?" on":""}" data-h="${i}" aria-label="Save event" aria-pressed="${favs.has(i)}"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3 5 6.5 5c2 0 3.4 1 5.5 3 2.1-2 3.5-3 5.5-3C21 5 22.8 8.6 21.5 11.8 19.5 16.4 12 21 12 21z"/></svg></button>`;
+const heart=i=>`<button class="hrt${favs.has(E[i].id)?" on":""}" data-h="${i}" aria-label="Save event" aria-pressed="${favs.has(E[i].id)}"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3 5 6.5 5c2 0 3.4 1 5.5 3 2.1-2 3.5-3 5.5-3C21 5 22.8 8.6 21.5 11.8 19.5 16.4 12 21 12 21z"/></svg></button>`;
 const kind=e=>e.seating?"Assigned seats":"General admission";
 
 /* ---------- near me (live location) ---------- */
@@ -648,13 +649,15 @@ function stopNear(){
 
 /* ---------- filters + rendering ---------- */
 const F={q:"",loc:"",cat:"",seat:"",av:"",sort:"date",saved:false,rad:0};
-$("floc").innerHTML='<option value="">All locations</option>'+[...new Set(E.map(e=>e.loc))].sort().map(x=>`<option>${x}</option>`).join("");
-$("fcat").innerHTML='<option value="">All categories</option>'+[...new Set(E.map(e=>e.cat))].sort().map(x=>`<option>${x}</option>`).join("");
-const match=i=>{const e=E[i];return(!F.q||(e.bn+" "+e.sub+" "+e.loc+" "+e.cat+" "+e.venue).toLowerCase().includes(F.q))&&(!F.loc||e.loc===F.loc)&&(!F.cat||e.cat===F.cat)&&(!F.seat||(F.seat==="seated")===!!e.seating)&&(!F.av||(F.av==="low")===low(E[i]))&&(!F.saved||favs.has(i))&&(!F.rad||!G.on||dk(e)<=F.rad)};
+function buildOpts(){
+ const l=F.loc,c=F.cat,u=k=>[...new Set(E.map(e=>e[k]))].sort().map(x=>`<option value="${X(x)}">${X(x)}</option>`).join("");
+ $("floc").innerHTML='<option value="">All locations</option>'+u("rloc");$("fcat").innerHTML='<option value="">All categories</option>'+u("rcat");
+ $("floc").value=l;$("fcat").value=c;F.loc=$("floc").value;F.cat=$("fcat").value}
+const match=i=>{const e=E[i];return(!F.q||(e.bn+" "+e.sub+" "+e.loc+" "+e.cat+" "+e.venue).toLowerCase().includes(F.q))&&(!F.loc||e.rloc===F.loc)&&(!F.cat||e.rcat===F.cat)&&(!F.seat||(F.seat==="seated")===!!e.seating)&&(!F.av||(F.av==="low")===low(E[i]))&&(!F.saved||favs.has(E[i].id))&&(!F.rad||!G.on||dk(e)<=F.rad)};
 const sorter=(a,b)=>{const x=E[a],y=E[b];return F.sort==="nr"&&G.on?dk(x)-dk(y):F.sort==="pl"?x.p-y.p:F.sort==="ph"?y.p-x.p:F.sort==="sl"?left(x)-left(y):when(x)-when(y)};
 let view="scroll",shown=0,pst=[];
-const panelHTML=i=>{const e=E[i],dd=days(e);return `<article class="panel" style="--bg:${e.bg};--fg:${e.fg}" data-i="${i}">
- <div class="meta">${e.d}, ${e.t}<span>${e.loc}, ${e.cat}</span><span>${kind(e)}</span><span>${dd>0?"In "+dd+" days":"Today"}</span></div>${heart(i)}
+const panelHTML=i=>{const e=E[i],dd=days(e);return `<article class="panel${e.img?" hi":""}" style="--bg:${e.bg};--fg:${e.fg}${e.img?`;--img:url('${e.img}')`:""}" data-i="${i}">
+ <div class="meta">${e.hot?`<span class="hotb">HOT</span>`:""}${e.d}, ${e.t}<span>${e.loc}, ${e.cat}</span><span>${kind(e)}</span><span>${dd>0?"In "+dd+" days":"Today"}</span></div>${heart(i)}
  <div class="cta"><button data-buy="${i}">Get tickets</button><span>From $${e.p}</span>${slh(e)}</div>
  <div class="big">${e.n.join(" ")}</div><div class="tkw">${tk(e,"Two")}</div></article>`};
 const rowHTML=i=>{const e=E[i];return `<article class="li" tabindex="0" style="--bg:${e.bg};--fg:${e.fg}" data-i="${i}"><div class="ln">${e.bn}</div><div class="lm">${e.d}, ${e.t}<span>${e.loc}, ${e.cat}</span><span>${kind(e)}</span></div><div class="ls">${e.sub}${slh(e)}</div><div class="lr">${heart(i)}<span class="lb">From $${e.p}</span></div></article>`};
@@ -739,14 +742,14 @@ $("loc").addEventListener("click",()=>{G.on?toEv():startNear(true)});
 $("nearH").addEventListener("click",()=>{G.on?toEv():startNear(true)});
 $("fsave").onclick=()=>{F.saved=!F.saved;$("fsave").classList.toggle("on",F.saved);$("fsave").setAttribute("aria-pressed",F.saved);renderEvents()};
 function clearF(){const so=G.on?"nr":"date";Object.assign(F,{q:"",loc:"",cat:"",seat:"",av:"",sort:so,saved:false,rad:0});["fq","floc","fcat","fseat","fAv"].forEach(id=>$(id).value="");$("frad").value="0";$("fSort").value=so;$("fsave").classList.remove("on");renderEvents();nearMsg()}
-$("fclr").onclick=clearF;$("fclr2").onclick=clearF;
+$("fclr").onclick=clearF;$("fclr2").onclick=()=>loadErr?init():clearF();
 
 /* save / heart */
 document.addEventListener("click",e=>{
  const h=e.target.closest("[data-h]");if(!h)return;e.stopPropagation();
- const i=+h.dataset.h;favs.has(i)?favs.delete(i):favs.add(i);
+ const i=+h.dataset.h,id=E[i].id;favs.has(id)?favs.delete(id):favs.add(id);
  try{localStorage.setItem("asxfav",JSON.stringify([...favs]))}catch(_){}
- document.querySelectorAll(`[data-h="${i}"]`).forEach(b=>{b.classList.toggle("on",favs.has(i));b.setAttribute("aria-pressed",favs.has(i))});
+ document.querySelectorAll(`[data-h="${i}"]`).forEach(b=>{b.classList.toggle("on",favs.has(id));b.setAttribute("aria-pressed",favs.has(id))});
  hap(10);gsap.fromTo(h,{scale:.7},{scale:1,duration:.6,ease:"elastic.out(1,.4)"});
  if(F.saved)renderEvents();
 },true);
@@ -779,12 +782,12 @@ document.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",e=>
 /* ---------- checkout ---------- */
 const C={i:0,q:2,t:0,s:0,pay:"card",ref:"",seats:[],promo:false};
 const TI=[{n:null,m:1,d:"Standard entry"},{n:"Priority entry and lounge",m:1.6,d:"Skip the line, lounge access, one free drink"}];
-const sp=(e,k)=>parseInt(k)<2?Math.round(e.p*1.5):e.p;
+const sp=(e,k)=>parseInt(k)<2?Math.round(e.p*META.front):e.p;
 const sortSeats=()=>[...C.seats].sort((a,b)=>{const[x,y]=a.split("-").map(Number),[u,v]=b.split("-").map(Number);return x-u||y-v});
 const seatLabels=()=>sortSeats().map(k=>{const[r,c]=k.split("-").map(Number);return L(r)+(c+1)});
-const unit=()=>Math.round(E[C.i].p*TI[C.t].m);
-const sub=()=>{const e=E[C.i];return e.seating?C.seats.reduce((a,k)=>a+sp(e,k),0):unit()*C.q};
-const disc=()=>C.promo?Math.round(sub()*.1):0,fee=()=>Math.round((sub()-disc())*.06),tot=()=>sub()-disc()+fee();
+const unit=()=>Math.round(C.ev.p*TI[C.t].m);
+const sub=()=>{const e=C.ev;return e.seating?C.seats.reduce((a,k)=>a+sp(e,k),0):unit()*C.q};
+const disc=()=>C.promo?Math.round(sub()*META.promoPercent/100):0,fee=()=>Math.round((sub()-disc())*META.fee/100),tot=()=>sub()-disc()+fee();
 const AC={fn:"given-name",ln:"family-name",em:"email",ph:"tel",cname:"cc-name",cnum:"cc-number",exp:"cc-exp",cvc:"cc-csc",mp:"tel"};
 const fld=(id,l,type="text",cls="",msg="Check this field.")=>`<div class="f ${cls}"><input id="${id}" type="${type}" placeholder=" " autocomplete="${AC[id]||"off"}" ${["cnum","exp","cvc"].includes(id)?'inputmode="numeric"':""} data-msg="${msg}"><label for="${id}">${l}</label><em></em></div>`;
 function build(){
@@ -796,7 +799,7 @@ function build(){
   <div class="seg" id="payseg"><i></i><button class="on" data-p="card">Card</button><button data-p="mm">Mobile money</button></div>
   <div id="pc" class="fg">${fld("cname","Name on card","text","w","Add the name as it appears on your card.")}${fld("cnum","Card number","text","w","That card number looks off. Give it another look.")}${fld("exp","MM/YY","text","","Check the expiry date. It should look like 08/28.")}${fld("cvc","CVC","text","","The security code is the 3 or 4 digits on your card.")}</div>
   <div id="pm" class="fg" style="display:none">${fld("mp","Mobile money number","tel","w","Add the number your mobile money is on.")}<p class="note" style="grid-column:1/-1;margin:0">You'll get a prompt on your phone to approve the payment.</p></div>
-  <p class="note">This is a demo checkout. No payment is taken.</p></div>
+  <p class="note">This is a demo checkout. No payment is taken.</p><p class="note" id="perr" style="color:#ff453a;display:none"></p></div>
  <div class="stp" id="s3"><h2 id="dH"></h2><p class="lead" id="dP"></p><div class="tws" id="dT"></div><div class="acts3"><button class="ghost" id="ics">Add to calendar</button><button class="ghost" id="prt">Print or save as PDF</button><a class="ghost" id="dir" target="_blank" rel="noopener">Get directions</a></div><p class="note">Tip: arrive a little early so the gate never feels like a rush. Your tickets are saved on this device under My tickets.</p></div>`;
 }
 function seatMap(e){
@@ -809,11 +812,11 @@ function seatMap(e){
 }
 const selMsg=t=>{const n=$("selt");if(n)n.textContent=t};
 const together=()=>{const s=sortSeats().map(k=>k.split("-").map(Number));return s.length>1&&s.every((x,i)=>x[0]===s[0][0]&&(!i||x[1]===s[i-1][1]+1))};
-function trayUp(){const e=E[C.i],t=$("tray");if(!t)return;
+function trayUp(){const e=C.ev,t=$("tray");if(!t)return;
  t.classList.toggle("has",C.seats.length>0);
  t.innerHTML=C.seats.length?sortSeats().map(k=>{const[r,c]=k.split("-").map(Number);return `<button class="chip" data-x="${k}" aria-label="Remove seat ${L(r)}${c+1}"><b>${L(r)}${c+1}</b><span>$${sp(e,k)}</span><i>&times;</i></button>`}).join(""):`<span class="ph">Your seats will appear here</span>`}
-const selText=()=>{const e=E[C.i],n=C.seats.length,sm=document.querySelector("#s0 .sm");let m;
- if(!n)m=(sm&&sm.classList.contains("scr")?"Swipe sideways to see the whole room. ":"")+"Standard seats are $"+e.p+". Front rows are $"+Math.round(e.p*1.5)+" and closest to the action.";
+const selText=()=>{const e=C.ev,n=C.seats.length,sm=document.querySelector("#s0 .sm");let m;
+ if(!n)m=(sm&&sm.classList.contains("scr")?"Swipe sideways to see the whole room. ":"")+"Standard seats are $"+e.p+". Front rows are $"+Math.round(e.p*META.front)+" and closest to the action.";
  else if(n===1)m="Good pick. Add up to 5 more, or continue when you're ready.";
  else m=(together()?"You're sitting together. ":"Heads up: these seats aren't all side by side. ")+(n<6?"Add more or continue when you're ready.":"That's the full 6.");
  selMsg(m)};
@@ -825,7 +828,7 @@ function toggleSeat(k){
  hap(8);C.q=C.seats.length;trayUp();selText();sum();
 }
 function bestPair(){
- const e=E[C.i],c0=(e.cols-1)/2;let best=null;
+ const e=C.ev,c0=(e.cols-1)/2;let best=null;
  for(let r=0;r<e.rows;r++)for(let c=0;c<e.cols-1;c++){
   if(e.tkn.has(r+"-"+c)||e.tkn.has(r+"-"+(c+1)))continue;
   const sc=(r<2?6:0)+r*1.5+Math.abs(c+.5-c0);
@@ -834,16 +837,16 @@ function bestPair(){
  C.seats=[best.r+"-"+best.c,best.r+"-"+(best.c+1)];C.q=2;r0();sum();hap(10);
  selMsg("Done. "+L(best.r)+(best.c+1)+" and "+L(best.r)+(best.c+2)+" are side by side"+(best.r<2?", in the front rows.":"."));
 }
-function cta(){if(C.s!==0)return;const e=E[C.i],n=C.seats.length;
+function cta(){if(C.s!==0)return;const e=C.ev,n=C.seats.length;
  $("cn").textContent=e.seating?(n?"Continue · "+n+(n===1?" seat":" seats")+" · $"+tot():"Pick a seat to continue"):"Continue · $"+tot()}
 function r0(){
- const e=E[C.i];
+ const e=C.ev;
  if(e.seating){
   $("s0").innerHTML=`<h2>Choose your seats</h2><p class="lead">${e.venue}, ${e.loc}. ${left(e)} seats left. Tap a seat to choose it, up to 6 per order.</p>
   <div class="tray" id="tray"></div>
   <div class="mh"><button class="best" id="best">Find 2 seats together</button><div class="zm"><button id="zo" aria-label="Smaller seats">&minus;</button><button id="zi" aria-label="Bigger seats">+</button></div></div>
   <div class="smw">${seatMap(e)}</div>
-  <div class="lg"><span><i class="seat"></i>Open</span><span><i class="seat pm"></i>Front rows $${Math.round(e.p*1.5)}</span><span><i class="seat on"></i>Yours</span><span><i class="seat tn"></i>Taken</span></div><p class="note" id="selt"></p>`;
+  <div class="lg"><span><i class="seat"></i>Open</span><span><i class="seat pm"></i>Front rows $${Math.round(e.p*META.front)}</span><span><i class="seat on"></i>Yours</span><span><i class="seat tn"></i>Taken</span></div><p class="note" id="selt"></p>`;
   C.mid=0;trayUp();fitSeats(e);return;
  }
  $("s0").innerHTML=`<h2>Choose your tickets</h2><p class="lead">${e.bn}, ${e.d} at ${e.t}. General admission, ${left(e).toLocaleString()} left.</p>
@@ -851,14 +854,14 @@ function r0(){
  <div class="qrw"><span>Tickets</span><div class="row"><button id="cm" aria-label="Fewer">&minus;</button><span>${C.q}</span><button id="cp" aria-label="More">+</button></div></div>`;
 }
 function sum(){
- const e=E[C.i];let ln;
+ const e=C.ev;let ln;
  if(e.seating){const pm=C.seats.filter(k=>parseInt(k)<2).length,st=C.seats.length-pm;ln=[];
-  if(pm)ln.push([pm+" &times; Front row",pm*Math.round(e.p*1.5)]);if(st)ln.push([st+" &times; Standard",st*e.p]);
+  if(pm)ln.push([pm+" &times; Front row",pm*Math.round(e.p*META.front)]);if(st)ln.push([st+" &times; Standard",st*e.p]);
   if(!ln.length)ln=[["Select your seats","&mdash;"]]}
  else ln=[[C.q+" &times; "+(TI[C.t].n||e.tier),sub()]];
  $("sum").innerHTML=`<div class="sb2" style="background:${e.bg};color:${e.fg}"><b>${e.bn}</b><span>${e.d}, ${e.t}</span><span>${e.venue}, ${e.loc}</span>${e.seating&&C.seats.length?`<span>Seats ${seatLabels().join(", ")}</span>`:""}</div>
  ${ln.map(l=>`<div class="ln2"><span>${l[0]}</span><span>${typeof l[1]==="number"?"$"+l[1]:l[1]}</span></div>`).join("")}
- ${C.promo?`<div class="ln2"><span>Promo ASAX10</span><span>&minus;$${disc()}</span></div>`:""}
+ ${C.promo?`<div class="ln2"><span>Promo ${C.pc}</span><span>&minus;$${disc()}</span></div>`:""}
  <div class="ln2"><span>Service fee</span><span>$${fee()}</span></div><div class="ln2 tl"><span>Total</span><span>$${tot()}</span></div>`;
  cta();
 }
@@ -871,7 +874,7 @@ function go(n){
  C.s=n;
  document.querySelectorAll("#cSteps .stp").forEach((s,k)=>s.style.display=k===n?"block":"none");
  document.querySelectorAll(".steps span").forEach((s,k)=>{s.classList.toggle("on",k===n);s.classList.toggle("dn",k<n)});
- if(n===0)r0();if(n===1){syncGuests();prefill()}if(n===2)mv($("payseg"));
+ if(n===0)r0();if(n===1){syncGuests();prefill()}if(n===2){mv($("payseg"));setPerr("")}
  $("cb").style.visibility=n===0||n===3?"hidden":"visible";
  $("cn").textContent=["Continue","Continue to payment","Confirm and pay $"+tot(),"Back to events"][n];
  $("pgl").textContent=n<3?"Step "+(n+1)+" of 3 · "+["Choose","Your details","Payment"][n]:"All set";
@@ -881,7 +884,7 @@ function go(n){
  if(n===3)finish();
 }
 function open(i){
- const e=E[i];C.i=i;C.t=0;C.pay="card";C.seats=[];C.promo=false;C.ss=0;C.mid=0;C.q=e.seating?0:2;
+ const e=E[i];C.i=i;C.ev=e;C.pc="";C.res=null;C.cid="c"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);C.t=0;C.pay="card";C.seats=[];C.promo=false;C.ss=0;C.mid=0;C.q=e.seating?0:2;
  $("pr").value="";$("pn").textContent="";build();sum();
  $("co").style.display="block";document.body.style.overflow="hidden";
  gsap.fromTo("#co",{opacity:0,y:50},{opacity:1,y:0,duration:.7,ease:"expo.out",clearProps:"transform,opacity"});go(0);
@@ -899,7 +902,7 @@ $("cSteps").addEventListener("click",e=>{
  if(e.target.closest("#zo")){zoom(-4);return}
  const t=e.target.closest("[data-t]");if(t){C.t=+t.dataset.t;r0();sum();return}
  if(e.target.closest("#cm")){C.q=Math.max(1,C.q-1);r0();sum()}
- if(e.target.closest("#cp")){C.q=Math.min(6,C.q+1);r0();sum()}
+ if(e.target.closest("#cp")){C.q=Math.min(6,Math.max(1,left(C.ev)),C.q+1);r0();sum()}
  if(e.target.closest("#ics"))ics();
  if(e.target.closest("#prt"))printTix($("co"));
  const p=e.target.closest("[data-p]");
@@ -913,7 +916,8 @@ $("cSteps").addEventListener("input",e=>{
 });
 $("pa").onclick=()=>{
  const v=$("pr").value.trim().toUpperCase();
- if(v==="ASAX10"){C.promo=true;$("pn").textContent="ASAX10 applied. 10% off your tickets."}
+ const pc=String(META.promo||"").toUpperCase();
+ if(pc&&v===pc){C.promo=true;C.pc=pc;$("pn").textContent=pc+" applied. "+META.promoPercent+"% off your tickets."}
  else{C.promo=false;$("pn").textContent=v?"That code isn't valid.":"Enter a code first."}
  sum();if(C.s===2)$("cn").textContent="Confirm and pay $"+tot();
 };
@@ -934,34 +938,33 @@ function v2(){
 $("cb").onclick=()=>go(C.s-1);
 $("cn").onclick=()=>{
  if(C.s===3){closeCo();return}
- if(C.s===0&&E[C.i].seating&&!C.seats.length){selMsg("Pick at least one seat first. Tap any open seat on the map.");shake();return}
+ if(C.s===0&&C.ev.seating&&!C.seats.length){selMsg("Pick at least one seat first. Tap any open seat on the map.");shake();return}
  if(C.s===1&&!v1()){shake();return}
  if(C.s===2){
   if(!v2()){shake();return}
-  $("cn").disabled=true;$("cn").textContent="Securing your tickets…";
-  setTimeout(()=>{$("cn").disabled=false;go(3)},1400);return;
+  placeOrder();return;
  }
  go(C.s+1);
 };
 function ics(){
- const e=E[C.i],s=when(e),en=new Date(s.getTime()+3*36e5),p2=n=>String(n).padStart(2,"0");
+ const e=C.ev,s=when(e),en=new Date(s.getTime()+3*36e5),p2=n=>String(n).padStart(2,"0");
  const f=d=>d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+"T"+p2(d.getHours())+p2(d.getMinutes())+"00";
- const t=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//ASAX EVENTS//EN","BEGIN:VEVENT","UID:"+C.ref+"@asax.events","DTSTAMP:"+f(new Date()),"DTSTART:"+f(s),"DTEND:"+f(en),"SUMMARY:"+e.bn,"LOCATION:"+e.venue+", "+e.loc,"DESCRIPTION:Order "+C.ref,"END:VEVENT","END:VCALENDAR"].join("\r\n");
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/calendar"}));a.download=e.bn.replace(/\W+/g,"-")+".ics";a.click();
+ const t=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//ASAX EVENTS//EN","BEGIN:VEVENT","UID:"+C.ref+"@asax.events","DTSTAMP:"+f(new Date()),"DTSTART:"+f(s),"DTEND:"+f(en),"SUMMARY:"+e.rbn,"LOCATION:"+e.rvenue+", "+e.rloc,"DESCRIPTION:Order "+C.ref,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/calendar"}));a.download=e.rbn.replace(/\W+/g,"-")+".ics";a.click();
 }
 const me=(()=>{try{return JSON.parse(localStorage.getItem("asxme")||"{}")}catch(_){return{}}})();
 const prefill=()=>["fn","ln","em","ph"].forEach(k=>{const el=$(k);if(me[k]&&!el.value)el.value=me[k]});
-let orders=[];try{orders=JSON.parse(localStorage.getItem("asxorders")||"[]").filter(o=>o&&E[o.i]&&Array.isArray(o.t))}catch(_){}
+let orders=[];try{orders=JSON.parse(localStorage.getItem("asxorders")||"[]").filter(o=>o&&o.ev&&o.eid&&Array.isArray(o.t))}catch(_){}
 const mytb=()=>{const b=$("mytn"),v=String(orders.reduce((a,o)=>a+o.t.length,0)||"");if(b.textContent!==v){b.textContent=v;b.classList.remove("pop");void b.offsetWidth;if(v)b.classList.add("pop")}};
 const saveOrders=()=>{try{localStorage.setItem("asxorders",JSON.stringify(orders.slice(0,30)))}catch(_){}mytb()};
 const qr=t=>{const q=qrcode(0,"M");q.addData(t);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="Ticket QR code"><path d="${d}"/></svg>`};
 function tixHTML(o){
- const e=E[o.i],S=x=>esc(String(x));
+ const e=o.ev,S=x=>esc(String(x));
  return o.t.map((t,k)=>`<article class="tx" style="--bg:${e.bg};--fg:${e.fg}">
-  <div class="tx-h"><span>${S(e.cat)} · ${S(t.tr)}</span><b>${S(e.bn)}</b><em>${S(e.sub)}</em></div>
-  <div class="tx-g"><div><small>Date</small>${e.d}, 2027</div><div><small>Time</small>${e.t}</div><div class="w"><small>Venue</small>${S(e.venue)}, ${S(e.loc)}</div><div class="w"><small>${t.s?"Seat":"Entry"}</small>${t.s?S(t.s):"General admission"}</div><div class="w"><small>Ticket holder</small>${S(t.n)}</div></div>
+  <div class="tx-h"><span>${e.cat} · ${S(t.tr)}</span><b>${e.bn}</b><em>${e.sub}</em></div>
+  <div class="tx-g"><div><small>Date</small>${e.d}, ${e.yr}</div><div><small>Time</small>${e.t}</div><div class="w"><small>Venue</small>${e.venue}, ${e.loc}</div><div class="w"><small>${t.s?"Seat":"Entry"}</small>${t.s?S(t.s):"General admission"}</div><div class="w"><small>Ticket holder</small>${S(t.n)}</div></div>
   <div class="tx-c"></div>
-  <div class="tx-q"><div class="qr">${qr("ASAX:"+o.ref+"-"+(k+1)+":"+o.i+":"+(t.s||"GA"))}</div><p>${S(o.ref)}-${k+1}</p><span>Show this code at the gate. If it's dark, turn your screen brightness up.</span></div>
+  <div class="tx-q"><div class="qr">${qr("ASAX:"+t.c+":"+o.eid+":"+(t.s||"GA"))}</div><p>${S(t.c)}</p><span>Show this code at the gate. If it's dark, turn your screen brightness up.</span></div>
   <div class="tx-f">Ticket ${k+1} of ${o.t.length} · Order ${S(o.ref)}<br>Powered by ASAX CLOUD</div></article>`).join("");
 }
 function tixFx(w){
@@ -977,18 +980,42 @@ function tixFx(w){
  nav.addEventListener("click",e=>{const u=e.target.closest("u");if(!u)return;const el=cards[+u.dataset.k];w.scrollTo({left:el.offsetLeft+el.offsetWidth/2-w.clientWidth/2,behavior:"smooth"})});
  upd();
 }
-function finish(){
- const e=E[C.i],fn=$("fn").value.trim(),ln=$("ln").value.trim(),names=[fn+" "+ln];
+const setPerr=t=>{const p=$("perr");if(p){p.textContent=t;p.style.display=t?"block":"none"}};
+const newCid=()=>"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+async function placeOrder(){
+ const e=C.ev,fn=$("fn").value.trim(),ln=$("ln").value.trim(),names=[fn+" "+ln],ks=e.seating?sortSeats():[];
  for(let k=2;k<=C.q;k++)names.push($("g"+k).value.trim());
- const sl=e.seating?seatLabels():[],ks=e.seating?sortSeats():[];
- C.ref="ASX-"+Math.random().toString(36).slice(2,8).toUpperCase();
- const o={ref:C.ref,i:C.i,em:$("em").value.trim(),total:tot(),t:names.map((n,k)=>({n,s:sl[k]||"",tr:e.seating?(parseInt(ks[k])<2?"Front row":"Standard seat"):(TI[C.t].n||e.tier)}))};
- orders.unshift(o);saveOrders();
- Object.assign(me,{fn,ln,em:o.em,ph:$("ph").value.trim()});try{localStorage.setItem("asxme",JSON.stringify(me))}catch(_){}
+ const body={action:"order",eventId:e.id,tier:C.t,promo:C.promo?C.pc:"",cid:C.cid,buyer:{name:fn+" "+ln,email:$("em").value.trim(),phone:$("ph").value.trim()},
+  tickets:names.map((n,k)=>e.seating?{name:n,seat:ks[k]}:{name:n})};
+ const b=$("cn");b.disabled=true;b.textContent="Securing your tickets…";setPerr("");
+ try{
+  const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}),j=await r.json();
+  if(!j.ok)throw new Error(j.error||"Something went wrong. Please try again.");
+  C.res=j;b.disabled=false;go(3);
+ }catch(er){
+  b.disabled=false;b.textContent="Confirm and pay $"+tot();shake();
+  if(er instanceof TypeError||er instanceof SyntaxError){setPerr("We couldn't reach the box office. Check your connection and try again. You won't be charged twice.");return}
+  setPerr(er.message);C.cid=newCid();
+  if(/taken|sold out|left|available|exist/i.test(er.message))recover();
+ }
+}
+async function recover(){
+ try{const id=C.ev.id;await loadEvents();renderEvents();const ne=E.find(x=>x.id===id);
+  if(!ne){setPerr("This event is no longer available.");return}
+  C.ev=ne;if(ne.seating){C.seats=C.seats.filter(k=>!ne.tkn.has(k));C.q=C.seats.length}else C.q=Math.max(1,Math.min(C.q,ne.left));
+  C.mid=0;const m=$("perr").textContent;go(0);sum();selMsg(ne.seating?"Some seats were just taken. The map is updated, please pick again.":m)}catch(_){}
+}
+function finish(){
+ const e=C.ev,res=C.res,fn=$("fn").value.trim(),ln=$("ln").value.trim(),em=$("em").value.trim();
+ C.ref=res.ref;
+ const o={ref:res.ref,eid:e.id,em,total:res.total,ev:{bn:e.bn,rbn:e.rbn,sub:e.sub,cat:e.cat,venue:e.venue,rvenue:e.rvenue,loc:e.loc,rloc:e.rloc,d:e.d,t:e.t,yr:e.yr,bg:e.bg,fg:e.fg},
+  t:res.tickets.map(t=>({n:t.holder,s:t.seat,tr:t.tier,c:t.code}))};
+ orders=orders.filter(x=>x.ref!==o.ref);orders.unshift(o);saveOrders();
+ Object.assign(me,{fn,ln,em,ph:$("ph").value.trim()});try{localStorage.setItem("asxme",JSON.stringify(me))}catch(_){}
  $("dH").textContent="You're in, "+fn+".";
- $("dP").textContent=(names.length>1?"Your "+names.length+" tickets are":"Your ticket is")+" ready below, and a copy is on its way to "+o.em+". See you on "+e.d+".";
+ $("dP").textContent=(o.t.length>1?"Your "+o.t.length+" tickets are":"Your ticket is")+" ready below"+(res.emailSent==="yes"?", and a copy is on its way to "+em:". We couldn't email them just now, so they're saved here under My tickets")+". See you on "+e.d+".";
  $("dT").innerHTML=tixHTML(o);
- $("dir").href="https://www.google.com/maps/search/?api=1&query="+e.lat+","+e.lng;
+ $("dir").href="https://www.google.com/maps/search/?api=1&query="+(e.lat!=null&&e.lng!=null?e.lat+","+e.lng:encodeURIComponent(e.rvenue+" "+e.rloc));
  $("cn").textContent="Back to events";
  setTimeout(()=>hap([18,40,26]),500);
  tixFx($("dT"));
@@ -1002,7 +1029,7 @@ function printTix(el){
 }
 function walletHTML(){
  if(!orders.length)return `<div class="wl0"><h3>No tickets yet.</h3><p>When you book a night, your tickets will wait for you here, QR code and all.</p><button class="nx" id="wgo">Find a night</button></div>`;
- return `<button class="ghost" id="wpr" style="margin-top:0">Print or save as PDF</button>`+orders.map(o=>{const e=E[o.i];return `<section class="wo"><div class="wh"><b>${esc(e.bn)}</b><span>${e.d}, ${e.t} · ${esc(e.venue)}, ${esc(e.loc)}</span><span>Order ${esc(String(o.ref))} · ${o.t.length} ${o.t.length>1?"tickets":"ticket"}</span></div><div class="tws">${tixHTML(o)}</div></section>`}).join("");
+ return `<button class="ghost" id="wpr" style="margin-top:0">Print or save as PDF</button>`+orders.map(o=>{const e=o.ev;return `<section class="wo"><div class="wh"><b>${e.bn}</b><span>${e.d}, ${e.t} · ${e.venue}, ${e.loc}</span><span>Order ${esc(String(o.ref))} · ${o.t.length} ${o.t.length>1?"tickets":"ticket"}</span></div><div class="tws">${tixHTML(o)}</div></section>`}).join("");
 }
 function openWallet(){
  $("wlb").innerHTML=walletHTML();document.querySelectorAll("#wlb .tws").forEach(tixFx);$("wl").style.display="block";document.body.style.overflow="hidden";$("wl").scrollTop=0;
@@ -1042,12 +1069,28 @@ function applySeats(){
 }
 const zoom=d=>{C.ss=Math.max(12,Math.min(44,(C.ss||30)+d));applySeats()};
 $("co").addEventListener("focusin",e=>{if(isM&&e.target.matches("input"))setTimeout(()=>e.target.scrollIntoView({block:"center",behavior:"smooth"}),300)});
-addEventListener("resize",()=>{if(isM&&$("co").style.display==="block"&&$("s0")&&$("s0").querySelector(".sm")){C.ss=0;fitSeats(E[C.i])}});
+addEventListener("resize",()=>{if(isM&&$("co").style.display==="block"&&$("s0")&&$("s0").querySelector(".sm")){C.ss=0;fitSeats(C.ev)}});
 /* ---------- init ---------- */
 mytb();
 rvBind(".evh h2,#vseg,#nearb,footer .pb,footer h2,footer p"+(isM?",#mfb":",.fb"));
 try{if(localStorage.getItem("asxnear")==="1"&&navigator.permissions)navigator.permissions.query({name:"geolocation"}).then(r=>{if(r.state==="granted")startNear()}).catch(()=>{})}catch(_){}
-renderEvents();
+let loadErr=false;
+async function loadEvents(){
+ const r=await fetch(API_URL+"?action=events"),j=await r.json();
+ if(!j.ok)throw new Error(j.error||"Could not load events");
+ if(j.meta)Object.assign(META,j.meta);
+ E=(j.events||[]).map(norm);buildOpts();
+}
+async function init(){
+ const n=$("none"),h=n.querySelector("h3"),p=n.querySelector("p"),b=$("fclr2");loadErr=false;
+ h.textContent="Loading events…";p.textContent="Fetching what's on.";b.style.display="none";vis();
+ try{await loadEvents();
+  if(E.length){h.textContent="Nothing here yet.";p.textContent="Try a wider distance or another city, or clear your filters to see everything.";b.textContent="Clear filters";b.style.display=""}
+  else{h.textContent="No events yet.";p.textContent="New nights are added all the time. Check back soon."}}
+ catch(e){loadErr=true;h.textContent="Can't load events.";p.textContent="Check your connection and try again.";b.textContent="Try again";b.style.display=""}
+ renderEvents();
+}
+init();
 addEventListener("load",()=>{mv($("vseg"));ScrollTrigger.refresh()});
 </script>
 </body>
