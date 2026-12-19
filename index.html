@@ -848,7 +848,7 @@ async function axPanel(){
  const card="border:1px solid rgba(128,128,128,.35);border-radius:18px;padding:18px;margin:6px 0 14px";
  if(!AX){
   box.innerHTML=`<div style="${card}"><p class="note" style="margin:0 0 6px"><b>Total <span id="axk">KES ${axFmt(axKes())}</span></b> ($${tot()} at $1 = KES ${Number(META.rate)||129})</p><p class="note" style="margin:0 0 14px">Pay in one tap from your Kian account. Sign in with your ASAX ACCOUNT first, we'll bring you straight back here with your tickets and details saved.</p><button type="button" id="axsi" style="display:inline-flex;align-items:center;gap:12px;padding:11px 20px 11px 12px;border-radius:14px;background:#14161b;border:1px solid rgba(255,255,255,.18);color:#fff;font:600 14.5px -apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer"><img src="${ACC_URL}/asax-account.jpeg" alt="" style="width:28px;height:28px;border-radius:9px;object-fit:cover;display:block">Sign in with ASAX ACCOUNT</button></div>`;
-  $("axsi").onclick=()=>{axStash();location.href=ACC_URL+"/?service=finance&return="+encodeURIComponent(location.origin+location.pathname)};return}
+  $("axsi").onclick=()=>{axStash();location.href=ACC_URL+"/?service=asax-events&return="+encodeURIComponent(location.origin+location.pathname)};return}
  box.innerHTML='<p class="note">Loading your ASAX PAY account…</p>';
  let h;try{h=await axPost("payHome")}catch(_){box.innerHTML='<p class="note">Could not reach ASAX PAY. Check your connection and reopen this step.</p>';return}
  if(!h.ok){if(h.code==="AUTH"){AX=null;axSave();return axPanel()}box.innerHTML='<p class="note" style="color:#ff453a">'+esc(h.error||"ASAX PAY is unavailable.")+'</p>';return}
@@ -867,7 +867,7 @@ function axReady(){
 async function axBoot(){
  const m=/asax_ticket=([a-f0-9]+)/.exec(location.hash),er=/asax_error=(\w+)/.exec(location.hash);let msg="";
  if(m||er)history.replaceState(null,"",location.pathname+location.search);
- if(m){try{const r=await fetch(FIN_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"payAsaxLogin",ticket:m[1]})}).then(r=>r.json());if(r.ok){AX={token:r.token,needsPin:!!r.needsPin};axSave()}else msg=r.error||"ASAX ACCOUNT sign-in failed."}catch(_){msg="Could not reach ASAX ACCOUNT. Try again."}}
+ if(m){try{const r=await fetch(FIN_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"payAsaxLogin",service:"asax-events",ticket:m[1]})}).then(r=>r.json());if(r.ok){AX={token:r.token,needsPin:!!r.needsPin};axSave()}else msg=r.error||"ASAX ACCOUNT sign-in failed."}catch(_){msg="Could not reach ASAX ACCOUNT. Try again."}}
  else if(er)msg="ASAX ACCOUNT sign-in was cancelled.";
  let st=null;try{st=JSON.parse(sessionStorage.getItem("asax_ev_state")||"null");sessionStorage.removeItem("asax_ev_state")}catch(_){}
  if(!st)return;
