@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <title>ASAX EVENTS</title>
+<meta name="description" content="Tickets worth keeping. Find great nights near you and get in with one scan.">
+<meta name="application-name" content="ASAX EVENTS"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ASAX Events">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="icons/icon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
+<script>(function(){try{var h=location.hash,w=Date.now()-Number(localStorage.getItem("asax_wait")||0)<6e5;if(/asax_ticket=|asax_error=/.test(h)||sessionStorage.getItem("asax_ev_state")){document.documentElement.className+=" ret";window.__RET=w?"pop":"back"}}catch(e){}})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
@@ -473,31 +477,103 @@ button.seat::after{content:"";position:absolute;inset:-3px}
 #manf{gap:8px;align-items:center;flex-wrap:wrap}
 #manq{height:44px;border-radius:12px;border:1px solid #333336;background:#1d1d1f;color:#f5f5f7;font:inherit;font-size:15px;padding:0 14px;outline:0;flex:1 1 220px;max-width:420px}
 #manb{height:44px;padding:0 22px;border-radius:99px;background:#f5f5f7;color:#000;font-weight:600}
+
+/* ===== v2: logo, nav, hero stage, one-piece tickets, payments, 3D ===== */
+nav{mix-blend-mode:normal}
+nav::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border-bottom:1px solid #ffffff14;opacity:0;transition:opacity .4s;pointer-events:none}
+nav.sol::before{opacity:1}
+nav>*{position:relative;z-index:1}
+.logo{gap:10px}
+.lm{width:26px;height:26px;display:block;flex:none;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.logo:hover .lm{transform:rotate(-8deg) scale(1.08)}
+.lw{font-weight:800;font-size:16px;letter-spacing:-.02em;line-height:1}
+.le{font-size:9.5px;font-weight:600;letter-spacing:.2em;color:#fff;opacity:.55;padding-left:10px;border-left:1px solid #ffffff40;line-height:1}
+@media(max-width:420px){.le{display:none}}
+.stage{overflow:hidden}
+.spot{position:absolute;left:50%;top:-4%;width:min(96vw,860px);height:calc(60% + 200px);transform:translateX(-50%);background:linear-gradient(#ffffff47,#ffffff17 55%,#ffffff00);clip-path:polygon(43% 0,57% 0,92% 100%,8% 100%);filter:blur(14px);opacity:0;mix-blend-mode:screen;pointer-events:none}
+.spot.s2{width:min(60vw,520px);background:linear-gradient(#ffffff5c,#ffffff1f 60%,#ffffff00);clip-path:polygon(46% 0,54% 0,78% 100%,22% 100%);filter:blur(8px)}
+.dust{position:absolute;inset:0;pointer-events:none;opacity:0}
+.dust i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:0;box-shadow:0 0 6px #fff;animation:dust 7s linear infinite}
+@keyframes dust{0%{transform:translateY(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-34vh);opacity:0}}
+.pedestal{position:absolute;left:-260px;top:140px;width:520px;height:130px;pointer-events:none}
+.pedestal>*{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%)}
+.pd.p1{width:500px;height:100px;border:1px solid #ffffff1f;background:radial-gradient(ellipse,#ffffff12,#0000 70%)}
+.pd.rim{width:360px;height:62px;background:#161618;transform:translate(-50%,calc(-50% + 14px))}
+.pd.p2{width:360px;height:62px;background:radial-gradient(ellipse,#3a3a3f,#222226 70%);border:1px solid #ffffff3d;box-shadow:0 0 50px #ffffff26}
+.pd.p3{width:240px;height:40px;border:1px solid #ffffff59}
+.pd.pool{width:420px;height:74px;background:radial-gradient(ellipse,#ffffff59,#0000 68%);mix-blend-mode:screen}
+.tshadow{position:absolute;left:-130px;top:178px;width:260px;height:30px;border-radius:50%;background:radial-gradient(#000b,#0000 70%);pointer-events:none}
+.tkb{position:absolute;left:-190px;top:-125px;width:380px;height:250px;transform-style:preserve-3d}
+.bobw{position:absolute;inset:0;transform-style:preserve-3d;animation:bob 5.5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.bobw,.dust i{animation:none}}
+.tkt{position:absolute;inset:0;transform-style:preserve-3d}
+.tkt .face{border-radius:22px;box-shadow:0 30px 60px #0008}
+.tkt .front::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--or)}
+.hv{margin-left:auto;align-self:flex-end;padding:5px 10px;border-radius:99px;background:#1d1d1f;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,#0000 32%,#ff5a1f1f 48%,#ffffff99 52%,#0000 66%);background-size:300% 100%;background-position:var(--sh,0%) 0}
+.bk2{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:#6e6e73;font-size:12.5px}
+.bk2 b{color:var(--ink);font-size:18px;letter-spacing:-.03em}
+.qrb{width:116px;height:116px;background:#fff;padding:8px;border-radius:12px;border:1px solid #e5e1d6}
+.qrb svg{width:100%;height:100%;display:block;fill:#000}
+.tk,.panel:hover .tk{gap:0}
+.tk .m{border-radius:16px 0 0 16px}
+.tk .s{border-radius:0 16px 16px 0;border-left:1px solid #1d1d1f1a}
+.tx-c{border-top:1px solid #e5e1d6;margin:0 20px}
+.tx-c::before,.tx-c::after{display:none}
+#ret{position:fixed;inset:0;z-index:500;background:#000;display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;color:#f5f5f7;font:600 16px Inter,system-ui,sans-serif;text-align:center;padding:24px;transition:opacity .4s}
+html.ret #ret{display:flex}
+#ret.off{opacity:0;pointer-events:none}
+.spn{width:34px;height:34px;border-radius:50%;border:3px solid #ffffff2e;border-top-color:#fff;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pms{display:grid;gap:10px;margin:6px 0 16px}
+.pmo{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid #ffffff24;background:#1d1d1f;color:#f5f5f7;width:100%;transition:border-color .25s,background .25s,transform .25s}
+.pmo svg{width:26px;height:26px;flex:none}
+.pmo b{display:block;font-size:15.5px}.pmo small{display:block;color:#86868b;font-size:12.5px;margin-top:2px}
+.pmo.on{border-color:#f5f5f7;background:#2a2a2d}
+.pmo:active{transform:scale(.985)}
+.sp2{display:inline-block;width:12px;height:12px;border:2px solid #ffffff40;border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px}
+.mh{flex-wrap:wrap}
+#v3{position:fixed;inset:0;z-index:400;background:#050506;display:none;touch-action:none;user-select:none;-webkit-user-select:none;color:#f5f5f7}
+#v3.on{display:block}
+#v3c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.v3t{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(env(safe-area-inset-top) + 14px) 16px 28px;background:linear-gradient(#000c,#0000);pointer-events:none}
+.v3t>*{pointer-events:auto}
+.v3i b{display:block;font-size:17px;letter-spacing:-.02em}.v3i span{display:block;color:#a1a1a6;font-size:13px;margin-top:2px}
+.v3b{position:absolute;left:0;right:0;bottom:0;padding:34px 16px calc(env(safe-area-inset-bottom) + 16px);background:linear-gradient(#0000,#000d);display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none}
+.v3b>*{pointer-events:auto}
+.v3r{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.v3r button,.v3t button{padding:11px 18px;border-radius:99px;background:#ffffff26;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);font-weight:600;font-size:14px;color:#fff}
+.v3r button.pri,.v3t #v3d{background:#f5f5f7;color:#000}
+.v3r button.sel{background:#ff5a1f;color:#fff}
+#v3ar{display:none}#v3ar button{width:46px;padding:11px 0}
+#v3n{color:#a1a1a6;font-size:12.5px;min-height:16px;text-align:center}
+.v3ld{position:absolute;inset:0;display:grid;place-items:center;color:#a1a1a6;font-size:15px;background:#050506;z-index:2}
 </style>
 </head>
 <body>
-<nav><a class="logo" href="#" aria-label="ASAX Events, back to top"><i>A</i>ASAX<em>EVENTS</em></a><div class="nl"><i class="nh"></i><a href="#events" data-go="events">Events</a><a href="#" id="hostl">Host<span class="hx"> an event</span></a><a href="#" id="myt">My tickets<b id="mytn"></b></a></div><div class="na"><a class="go" href="#" data-go="first">Get tickets</a></div></nav>
+<div id="ret"><div class="spn"></div><p id="retx">Taking you back to your payment…</p></div>
+<nav><a class="logo" href="#" aria-label="ASAX Events, back to top"><svg class="lm" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#fff"/><path d="M17 47 32 15l15 32" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 37h16" stroke="#ff5a1f" stroke-width="6" stroke-linecap="round"/></svg><span class="lw">ASAX</span><span class="le">EVENTS</span></a><div class="nl"><i class="nh"></i><a href="#events" data-go="events">Events</a><a href="#" id="hostl">Host<span class="hx"> an event</span></a><a href="#" id="myt">My tickets<b id="mytn"></b></a></div><div class="na"><a class="go" href="#" data-go="first">Get tickets</a></div></nav>
 
 <section class="hero" id="hero">
  <div class="glow"></div>
  <div class="h-top"><h1>Tickets worth<br>keeping.</h1><p>Great nights, close to you. One tap to get in.</p><a class="pill" href="#events" data-go="events">See what's on</a><button class="pill alt" id="nearH">Near me</button></div>
- <div class="h-end">Tear. Walk in.</div>
- <div class="stage" id="stage"><div class="float" id="float">
-  <div class="rig" id="rig">
-   <div style="position:absolute;inset:0;transform-style:preserve-3d">
-    <div class="face front nR"><div class="tc"><div class="th"><span id="hC">ASAX EVENTS</span><b id="hH">HOT</b></div><div><h2 class="tt" id="hT">ASAX<br>EVENTS</h2><p class="ts" id="hS">Finding what's hot…</p></div><div class="tf"><span><small>Date</small><i id="hD" style="font-style:normal">—</i></span><span><small>Time</small><i id="hTm" style="font-style:normal">—</i></span><span><small>From</small><i id="hP" style="font-style:normal">—</i></span></div></div></div>
-    <div class="face back nL"><div class="bk"><h4>ASAX EVENTS</h4><span>Keep this ticket flat and unfolded at the gate. One scan per ticket.</span><span>The stub is yours to keep.</span><div class="bar" style="margin:12px 0 0 0;width:120px;height:46px"></div></div></div>
-   </div>
-  </div>
-  <div class="wrap" id="wrap"><div class="stubi" id="stubi">
-   <div class="face front nL"><div class="sc"><div class="seal"></div><div class="bar" style="margin:0"></div><p class="vt" id="hV">HOT NOW</p></div></div>
-   <div class="face back nR"><div class="sb">ASAX</div></div>
-  </div></div>
- </div></div>
+ <div class="h-end">Scan. Walk in.</div>
+ <div class="stage" id="stage">
+ <div class="spot" aria-hidden="true"></div><div class="spot s2" aria-hidden="true"></div><div class="dust" id="dust" aria-hidden="true"></div>
+ <div class="float" id="float">
+  <div class="pedestal" aria-hidden="true"><div class="pd p1"></div><div class="pd rim"></div><div class="pd p2"></div><div class="pd p3"></div><div class="pd pool"></div></div>
+  <div class="tshadow" id="tsh" aria-hidden="true"></div>
+  <div class="tkb"><div class="bobw"><div class="tkt" id="tkt">
+   <div class="face front"><i class="shine"></i><div class="tc"><div class="th"><span id="hC">ASAX EVENTS</span><b id="hH">HOT</b></div><div><h2 class="tt" id="hT">ASAX<br>EVENTS</h2><p class="ts" id="hS">Finding what's hot…</p></div><div class="tf"><span><small>Date</small><i id="hD" style="font-style:normal">—</i></span><span><small>Time</small><i id="hTm" style="font-style:normal">—</i></span><span><small>From</small><i id="hP" style="font-style:normal">—</i></span><span class="hv" id="hV">Hot now</span></div></div></div>
+   <div class="face back"><i class="shine"></i><div class="bk2"><div class="qrb" id="hQ"></div><b>ASAX EVENTS</b><span>Scan at the gate. One scan per ticket.</span></div></div>
+  </div></div></div>
+ </div>
+</div>
  <div class="scroll">Scroll</div>
 </section>
 
-<section class="state"><p id="stmt">Every ticket here is made to be held, flipped over, and torn at the door. Pick a night and walk in.</p></section>
+<section class="state"><p id="stmt">Every ticket here is made to be held, flipped over, and scanned at the door. Pick a night and walk in.</p></section>
 
 <div class="evh" id="evh"><h2>Pick your night.</h2><div class="seg" id="vseg"><i></i><button class="on" data-v="scroll">Scroll</button><button data-v="list">List</button></div><button class="nearb" id="nearb">Near me</button><button class="loc" id="loc" type="button" aria-live="polite"><i class="lp"></i><span id="loct">Show my location</span></button><button class="mf" id="mfb">Search and filter</button></div>
 <div class="nn" id="nnote" role="status" aria-live="polite"></div>
@@ -549,31 +625,26 @@ const API_URL="https://script.google.com/macros/s/AKfycbx9g_ne06cvDzZnQHgtlamR2x
 let E=[],META={fee:6,promo:"",promoPercent:10,front:1.5};
 const W=["","One","Two","Three","Four","Five","Six"];
 const $=id=>document.getElementById(id);
-const tk=(e,q,lab="Admit")=>`<div class="tk" style="--ac:${e.ac}"><div class="m nR"><i class="st"></i><b>${e.n.join("<br>")}</b><span>${e.sub}</span><div class="mf"><span><small>Date</small>${e.d}</span><span><small>Time</small>${e.t}</span><span><small>${lab}</small>${q}</span></div></div><div class="s nL"><em></em><u>${e.tier}</u></div></div>`;
+const tk=(e,q,lab="Admit")=>`<div class="tk" style="--ac:${e.ac}"><div class="m"><i class="st"></i><b>${e.n.join("<br>")}</b><span>${e.sub}</span><div class="mf"><span><small>Date</small>${e.d}</span><span><small>Time</small>${e.t}</span><span><small>${lab}</small>${q}</span></div></div><div class="s"><em></em><u>${e.tier}</u></div></div>`;
 
 /* ---------- hero 3D ticket driven by scroll ---------- */
-const R={rx:0,ry:0},D={rx:0,ry:0},S={x:0,y:0,rot:0,f:1};
-const sc=()=>Math.min(1.2,(innerWidth-28)/540);
+const R={rx:0,ry:0},D={rx:0,ry:0};
+const sc=()=>Math.min(1.2,(innerWidth-28)/440);
 gsap.set("#float",{scale:()=>sc()});
-gsap.ticker.add(()=>{
- const rx=R.rx+D.rx,ry=R.ry+D.ry;
- $("rig").style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
- $("wrap").style.transform=`translate(${S.x}px,${S.y}px) rotate(${S.rot}deg)`;
- $("stubi").style.transform=`rotateX(${rx*S.f}deg) rotateY(${ry*S.f}deg)`;
-});
+(()=>{const d=$("dust");if(d)d.innerHTML=Array.from({length:18},()=>`<i style="left:${(8+Math.random()*84).toFixed(1)}%;top:${(30+Math.random()*55).toFixed(1)}%;animation-delay:${(Math.random()*7).toFixed(2)}s;animation-duration:${(5+Math.random()*5).toFixed(2)}s"></i>`).join("")})();
+const tktEl=$("tkt");
+gsap.ticker.add(()=>{const rx=R.rx+D.rx,ry=R.ry+D.ry;tktEl.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;tktEl.style.setProperty("--sh",((((ry%360)+360)%360)/360*300-100).toFixed(1)+"%")});
 const tl=gsap.timeline({scrollTrigger:{trigger:"#hero",start:"top top",end:"+=330%",scrub:.8,pin:true,anticipatePin:1,invalidateOnRefresh:true}});
-tl.to(".h-top",{y:-90,opacity:0,duration:1.6,ease:"power2.in"},0)
+tl.to(".h-top",{y:-90,opacity:0,duration:1.4,ease:"power2.in"},0)
   .to(".scroll",{opacity:0,duration:.4},0)
-  .fromTo("#float",{y:()=>innerHeight*.42,scale:()=>sc()*.72},{y:0,scale:()=>sc()*1.08,duration:3,ease:"power2.out"},0)
-  .fromTo(R,{rx:24,ry:-40},{rx:0,ry:360,duration:4,ease:"power1.inOut"},.4)
-  .to("#float",{y:()=>-innerHeight*.12,duration:1.2},4.2)
-  .set(S,{f:0},4.7)
-  .to(S,{x:70,y:-20,rot:6,duration:.5,ease:"power2.out"},4.7)
-  .to(S,{x:330,y:()=>innerHeight*.9,rot:64,duration:1.7,ease:"power2.in"},5.2)
-  .to(R,{ry:352,duration:.35,ease:"power2.out",yoyo:true,repeat:1},4.9)
-  .to("#float",{y:()=>-innerHeight*.5,opacity:0,duration:1.6,ease:"power2.in"},6.2)
-  .fromTo(".h-end",{opacity:0,y:50},{opacity:1,y:0,duration:1.2},5.9)
-  .to(".h-end",{opacity:0,duration:.6},7.6);
+  .to(".spot,.dust",{opacity:1,duration:1.8,ease:"power2.out"},.2)
+  .fromTo(".pedestal,#tsh",{opacity:0,y:40},{opacity:1,y:0,duration:1.6,ease:"power2.out"},.2)
+  .fromTo("#float",{y:()=>innerHeight*.5,scale:()=>sc()*.8},{y:0,scale:()=>sc()*1.04,duration:2.6,ease:"power3.out"},.2)
+  .fromTo(R,{rx:16,ry:-90},{rx:0,ry:720,duration:5.2,ease:"power2.inOut"},.6)
+  .to("#float",{y:()=>-innerHeight*.12,duration:1.4,ease:"power2.inOut"},6)
+  .fromTo(".h-end",{opacity:0,y:50},{opacity:1,y:0,duration:1.2},6.4)
+  .fromTo("#float,.spot,.dust",{opacity:1},{opacity:0,duration:1.2,ease:"power2.in",immediateRender:false},7.6)
+  .to(".h-end",{opacity:0,duration:.6},8.8);
 
 /* drag to spin, spring back */
 let dr=false,px=0,py=0;
@@ -815,8 +886,8 @@ $("list").addEventListener("pointermove",e=>{
  fx(e.clientX-190);fy(e.clientY-90);fr(Math.max(-14,Math.min(14,(e.clientX-lx)*.5)));lx=e.clientX;
 });
 $("list").addEventListener("pointerleave",hideFly);
-$("list").addEventListener("click",e=>{if(e.target.closest(".hrt"))return;const li=e.target.closest(".li");if(li)open(+li.dataset.i)});
-$("list").addEventListener("keydown",e=>{if(e.key==="Enter"){const li=e.target.closest(".li");if(li)open(+li.dataset.i)}});
+$("list").addEventListener("click",e=>{if(e.target.closest(".hrt"))return;const li=e.target.closest(".li");if(li)openCo(+li.dataset.i)});
+$("list").addEventListener("keydown",e=>{if(e.key==="Enter"){const li=e.target.closest(".li");if(li)openCo(+li.dataset.i)}});
 function setView(v){
  view=v;document.querySelectorAll("#vseg button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));mv($("vseg"));
  vis();ScrollTrigger.refresh();
@@ -837,18 +908,17 @@ const axSave=()=>{try{AX?sessionStorage.setItem("asax_ev_sess",JSON.stringify(AX
 const axPost=(a,b)=>fetch(FIN_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({action:a,token:AX&&AX.token},b||{}))}).then(r=>r.json());
 const axKes=()=>Math.ceil(tot()*(Number(META.rate)||129));
 const axFmt=n=>Number(n).toLocaleString("en-US",{maximumFractionDigits:2});
-function payTxt(){return META.till?"Pay KES "+axFmt(axKes())+" with ASAX PAY":payTxt()}
+const payMethods=()=>{const a=[];if(META.pay&&META.pay.mpesa)a.push("mp");if(META.till)a.push("ax");if(META.pay&&META.pay.card)a.push("cd");return a};
+function payTxt(){const m=payMethods();if(!m.length)return"Place order · $"+tot();const k="KES "+axFmt(axKes());return C.pay==="mp"?"Pay "+k+" with M-Pesa":C.pay==="cd"?"Pay "+k+" by card or bank":"Pay "+k+" with ASAX PAY"}
 function axAmt(){const a=$("axk");if(a)a.textContent="KES "+axFmt(axKes())}
 function axStash(){const v={};["fn","ln","em","ph"].forEach(k=>{const el=$(k);if(el)v[k]=el.value});for(let k=2;k<=C.q;k++){const el=$("g"+k);if(el)v["g"+k]=el.value}
  try{sessionStorage.setItem("asax_ev_state",JSON.stringify({id:C.ev.id,seats:C.seats,q:C.q,t:C.t,pc:C.promo?C.pc:"",v:v}))}catch(_){}}
 async function axPanel(){
- const box=$("axp2"),old=$("oldpay");if(!box)return;
- if(!META.till){box.style.display="none";old.style.display="";return}
- box.style.display="";old.style.display="none";
+ const box=$("axp2");if(!box)return;
  const card="border:1px solid rgba(128,128,128,.35);border-radius:18px;padding:18px;margin:6px 0 14px";
  if(!AX){
   box.innerHTML=`<div style="${card}"><p class="note" style="margin:0 0 6px"><b>Total <span id="axk">KES ${axFmt(axKes())}</span></b> ($${tot()} at $1 = KES ${Number(META.rate)||129})</p><p class="note" style="margin:0 0 14px">Pay in one tap from your Kian account. Sign in with your ASAX ACCOUNT first, we'll bring you straight back here with your tickets and details saved.</p><button type="button" id="axsi" style="display:inline-flex;align-items:center;gap:12px;padding:11px 20px 11px 12px;border-radius:14px;background:#14161b;border:1px solid rgba(255,255,255,.18);color:#fff;font:600 14.5px -apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer"><img src="${ACC_URL}/asax-account.jpeg" alt="" style="width:28px;height:28px;border-radius:9px;object-fit:cover;display:block">Sign in with ASAX ACCOUNT</button></div>`;
-  $("axsi").onclick=()=>{axStash();location.href=ACC_URL+"/?service=asax-events&return="+encodeURIComponent(location.origin+location.pathname)};return}
+  $("axsi").onclick=axSignIn;return}
  box.innerHTML='<p class="note">Loading your ASAX PAY account…</p>';
  let h;try{h=await axPost("payHome")}catch(_){box.innerHTML='<p class="note">Could not reach ASAX PAY. Check your connection and reopen this step.</p>';return}
  if(!h.ok){if(h.code==="AUTH"){AX=null;axSave();return axPanel()}box.innerHTML='<p class="note" style="color:#ff453a">'+esc(h.error||"ASAX PAY is unavailable.")+'</p>';return}
@@ -864,20 +934,72 @@ function axReady(){
  if((AX.bal||0)<axKes()){setPerr("Your ASAX PAY balance is too low for this order. Top up in ASAX PAY and try again.");return false}
  return true;
 }
-async function axBoot(){
- const m=/asax_ticket=([a-f0-9]+)/.exec(location.hash),er=/asax_error=(\w+)/.exec(location.hash);let msg="";
- if(m||er)history.replaceState(null,"",location.pathname+location.search);
- if(m){try{const r=await fetch(FIN_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"payAsaxLogin",service:"asax-events",ticket:m[1]})}).then(r=>r.json());if(r.ok){AX={token:r.token,needsPin:!!r.needsPin};axSave()}else msg=r.error||"ASAX ACCOUNT sign-in failed."}catch(_){msg="Could not reach ASAX ACCOUNT. Try again."}}
- else if(er)msg="ASAX ACCOUNT sign-in was cancelled.";
+let AXPOP=false;
+const AXC="BroadcastChannel" in window?new BroadcastChannel("asax_ev"):null;
+const axWait=()=>{try{return Date.now()-Number(localStorage.getItem("asax_wait")||0)<6e5}catch(_){return false}};
+const redirUrl=()=>ACC_URL+"/?service=asax-events&return="+encodeURIComponent(location.origin+location.pathname);
+const hideRet=()=>{const r=$("ret");if(!r)return;r.classList.add("off");setTimeout(()=>document.documentElement.classList.remove("ret"),450)};
+setTimeout(()=>{if(!(window.__RET==="pop"&&axWait()))hideRet()},12000);
+if(window.__RET==="pop")$("retx").textContent="Signing you in…";
+function axSignIn(){
+ const w=480,h=700,l=Math.max(0,Math.round((screen.width-w)/2)),t=Math.max(0,Math.round((screen.height-h)/2));let pop=null;
+ if(AXC){try{localStorage.setItem("asax_wait",String(Date.now()));pop=window.open(redirUrl(),"asax_acc","popup=yes,width="+w+",height="+h+",left="+l+",top="+t)}catch(_){pop=null}}
+ if(!pop){try{localStorage.removeItem("asax_wait")}catch(_){}axStash();location.href=redirUrl();return}
+ AXPOP=true;const b=$("axsi");if(b){b.disabled=true;b.lastChild.textContent="Waiting for ASAX ACCOUNT…"}
+ const iv=setInterval(()=>{if(!AXPOP){clearInterval(iv);return}if(pop.closed){clearInterval(iv);setTimeout(()=>{if(AXPOP){AXPOP=false;try{localStorage.removeItem("asax_wait")}catch(_){}payPanel()}},1500)}},700);
+}
+if(AXC)AXC.onmessage=ev=>{const m=ev.data||{};if(m.t!=="res"||!AXPOP)return;AXPOP=false;try{localStorage.removeItem("asax_wait")}catch(_){}
+ if(m.tok){AX=m.tok;axSave();payPanel()}else{payPanel();if(m.msg)setPerr(m.msg)}};
+async function axExchange(){
+ try{
+  const m=/asax_ticket=([a-f0-9]+)/.exec(location.hash),er=/asax_error=(\w+)/.exec(location.hash);
+  if(!m&&!er)return null;
+  history.replaceState(null,"",location.pathname+location.search);
+  const pop=axWait();let tok=null,msg="";
+  if(m){try{const r=await fetch(FIN_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"payAsaxLogin",service:"asax-events",ticket:m[1]})}).then(r=>r.json());if(r.ok)tok={token:r.token,needsPin:!!r.needsPin};else msg=r.error||"ASAX ACCOUNT sign-in failed."}catch(_){msg="Could not reach ASAX ACCOUNT. Try again."}}
+  else msg="ASAX ACCOUNT sign-in was cancelled.";
+  if(pop){
+   if(AXC)AXC.postMessage({t:"res",tok:tok,msg:msg});
+   $("retx").textContent=tok?"You're signed in. You can close this tab.":(msg||"Sign-in did not finish. You can close this tab.");
+   const sp=document.querySelector("#ret .spn");if(sp)sp.style.display="none";
+   setTimeout(()=>{try{window.close()}catch(_){}},400);return{pop:true}
+  }
+  if(tok){AX=tok;axSave()}
+  return{msg:msg};
+ }catch(_){return{msg:"Sign-in failed. Try again."}}
+}
+async function axResume(out){
+ const msg=(out&&out.msg)||"";
  let st=null;try{st=JSON.parse(sessionStorage.getItem("asax_ev_state")||"null");sessionStorage.removeItem("asax_ev_state")}catch(_){}
  if(!st)return;
  const i=E.findIndex(x=>x.id===st.id);if(i<0)return;
- open(i);const e=E[i];C.t=st.t||0;
+ openCo(i);const e=E[i];C.t=st.t||0;
  if(e.seating){C.seats=(st.seats||[]).filter(k=>!e.tkn.has(k));C.q=C.seats.length;if(!C.q){return}}else C.q=Math.max(1,Math.min(st.q||1,left(e)));
  if(st.pc){$("pr").value=st.pc;$("pa").click()}
  r0();sum();go(1);Object.keys(st.v||{}).forEach(k=>{const el=$(k);if(el)el.value=st.v[k]});
  go(2);if(msg)setPerr(msg);
 }
+const PMN={mp:"M-Pesa",ax:"ASAX PAY",cd:"Card or bank"},PMD={mp:"Approve a prompt on your phone",ax:"Pay from your Kian account",cd:"Visa, Mastercard or bank transfer"};
+const PMI={mp:'<svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="#3ddc84" stroke-width="2"/><circle cx="12" cy="18" r="1.2" fill="#3ddc84"/></svg>',ax:'<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#fff"/><path d="M6.5 18 12 5.5 17.5 18" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 14.2h6" stroke="#ff5a1f" stroke-width="2.2" stroke-linecap="round"/></svg>',cd:'<svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="#8ab4ff" stroke-width="2"/><path d="M2.5 10h19" stroke="#8ab4ff" stroke-width="2"/></svg>'};
+const mpAmt=()=>{const n=$("mpt");if(n)n.innerHTML="You'll get a prompt on your phone for <b>KES "+axFmt(axKes())+"</b>. Enter your M-Pesa PIN to approve it."};
+function payPanel(){
+ const M=payMethods(),old=$("oldpay"),box=$("axp2"),mp=$("mpp"),cd=$("cdp"),pms=$("pms");if(!pms)return;
+ if(!M.length){pms.innerHTML="";box.style.display="none";mp.style.display="none";cd.style.display="none";old.style.display="";mv($("payseg"));$("cn").textContent=payTxt();return}
+ old.style.display="none";if(M.indexOf(C.pay)<0)C.pay=M[0];
+ pms.innerHTML=M.map(m=>`<button type="button" class="pmo${C.pay===m?" on":""}" data-pm="${m}">${PMI[m]}<span><b>${PMN[m]}</b><small>${PMD[m]}</small></span></button>`).join("");
+ box.style.display=C.pay==="ax"?"":"none";mp.style.display=C.pay==="mp"?"block":"none";cd.style.display=C.pay==="cd"?"block":"none";
+ if(C.pay==="ax")axPanel();
+ if(C.pay==="mp"){mpAmt();const el=$("mpn"),ph=$("ph");if(el&&!el.value&&ph)el.value=ph.value}
+ $("cn").textContent=payTxt();setPerr("");
+}
+function payReady(){
+ if(!payMethods().length)return v2();
+ if(C.pay==="ax")return axReady();
+ if(C.pay==="mp")return chk("mpn",v=>/^(254|0)?[17]\d{8}$/.test(digits(v)));
+ return true;
+}
+const postJ=(u,b)=>fetch(u,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(b)}).then(r=>r.json());
+const clearPend=()=>{try{localStorage.removeItem("asxpend")}catch(_){}};
 /* ---------- checkout ---------- */
 const C={i:0,q:2,t:0,s:0,pay:"card",ref:"",seats:[],promo:false};
 const TI=[{n:null,m:1,d:"Standard entry"},{n:"Priority entry and lounge",m:1.6,d:"Skip the line, lounge access, one free drink"}];
@@ -887,14 +1009,17 @@ const seatLabels=()=>sortSeats().map(k=>{const[r,c]=k.split("-").map(Number);ret
 const unit=()=>Math.round(C.ev.p*TI[C.t].m);
 const sub=()=>{const e=C.ev;return e.seating?C.seats.reduce((a,k)=>a+sp(e,k),0):unit()*C.q};
 const disc=()=>C.promo?Math.round(sub()*META.promoPercent/100):0,fee=()=>Math.round((sub()-disc())*META.fee/100),tot=()=>sub()-disc()+fee();
-const AC={fn:"given-name",ln:"family-name",em:"email",ph:"tel",cname:"cc-name",cnum:"cc-number",exp:"cc-exp",cvc:"cc-csc",mp:"tel"};
+const AC={fn:"given-name",ln:"family-name",em:"email",ph:"tel",cname:"cc-name",cnum:"cc-number",exp:"cc-exp",cvc:"cc-csc",mp:"tel",mpn:"tel"};
 const fld=(id,l,type="text",cls="",msg="Check this field.")=>`<div class="f ${cls}"><input id="${id}" type="${type}" placeholder=" " autocomplete="${AC[id]||"off"}" ${["cnum","exp","cvc"].includes(id)?'inputmode="numeric"':""} data-msg="${msg}"><label for="${id}">${l}</label><em></em></div>`;
 function build(){
  $("cSteps").innerHTML=`<div class="stp" id="s0"></div>
  <div class="stp" id="s1"><h2>Your details</h2><p class="lead">Where should we send your tickets? It takes about 30 seconds.</p>
   <div class="fg">${fld("fn","First name","text","","What should we call you?")}${fld("ln","Last name","text","","Add your last name so the ticket is yours.")}${fld("em","Email","email","w","That email doesn't look quite right.")}${fld("ph","Phone number","tel","w","Add a number we can reach you on.")}</div>
   <h3 class="sh" id="gh">Who's coming?</h3><p class="note" id="gn" style="margin:0 0 4px">Ticket 1 is yours. Add who's joining you so every ticket has a name on it.</p><div class="fg" id="gst"></div></div>
- <div class="stp" id="s2"><h2>Payment</h2><p class="lead">Last step. Pick how you'd like to pay.</p><div id="axp2"></div><div id="oldpay">
+ <div class="stp" id="s2"><h2>Payment</h2><p class="lead">Last step. Pick how you'd like to pay.</p><div class="pms" id="pms"></div><div id="axp2" style="display:none"></div>
+  <div id="mpp" style="display:none"><div class="fg">${fld("mpn","M-Pesa phone number","tel","w","Enter the Safaricom number to charge, like 0712 345 678.")}</div><p class="note" id="mpt"></p><p class="note" id="mpst" style="display:none;color:#f5f5f7"></p></div>
+  <div id="cdp" style="display:none"><p class="note">A secure checkout opens in a pop-up where you can pay with Visa, Mastercard or a bank transfer. Your card details never touch our servers.</p></div>
+  <div id="oldpay" style="display:none">
   <div class="seg" id="payseg"><i></i><button class="on" data-p="card">Card</button><button data-p="mm">Mobile money</button></div>
   <div id="pc" class="fg">${fld("cname","Name on card","text","w","Add the name as it appears on your card.")}${fld("cnum","Card number","text","w","That card number looks off. Give it another look.")}${fld("exp","MM/YY","text","","Check the expiry date. It should look like 08/28.")}${fld("cvc","CVC","text","","The security code is the 3 or 4 digits on your card.")}</div>
   <div id="pm" class="fg" style="display:none">${fld("mp","Mobile money number","tel","w","Add the number your mobile money is on.")}<p class="note" style="grid-column:1/-1;margin:0">You'll get a prompt on your phone to approve the payment.</p></div>
@@ -943,7 +1068,7 @@ function r0(){
  if(e.seating){
   $("s0").innerHTML=`<h2>Choose your seats</h2><p class="lead">${e.venue}, ${e.loc}. ${left(e)} seats left. Tap a seat to choose it, up to 6 per order.</p>
   <div class="tray" id="tray"></div>
-  <div class="mh"><button class="best" id="best">Find 2 seats together</button><div class="zm"><button id="zo" aria-label="Smaller seats">&minus;</button><button id="zi" aria-label="Bigger seats">+</button></div></div>
+  <div class="mh"><button class="best" id="best">Find 2 seats together</button><button class="best" id="v3b">3D view</button><div class="zm"><button id="zo" aria-label="Smaller seats">&minus;</button><button id="zi" aria-label="Bigger seats">+</button></div></div>
   <div class="smw">${seatMap(e)}</div>
   <div class="lg"><span><i class="seat"></i>Open</span><span><i class="seat pm"></i>Front rows $${Math.round(e.p*META.front)}</span><span><i class="seat on"></i>Yours</span><span><i class="seat tn"></i>Taken</span></div><p class="note" id="selt"></p>`;
   C.mid=0;trayUp();fitSeats(e);return;
@@ -973,7 +1098,7 @@ function go(n){
  C.s=n;
  document.querySelectorAll("#cSteps .stp").forEach((s,k)=>s.style.display=k===n?"block":"none");
  document.querySelectorAll(".steps span").forEach((s,k)=>{s.classList.toggle("on",k===n);s.classList.toggle("dn",k<n)});
- if(n===0)r0();if(n===1){syncGuests();prefill()}if(n===2){axPanel();if(!META.till)mv($("payseg"));setPerr("")}
+ if(n===0)r0();if(n===1){syncGuests();prefill()}if(n===2){payPanel();setPerr("")}
  $("cb").style.visibility=n===0||n===3?"hidden":"visible";
  $("cn").textContent=["Continue","Continue to payment",payTxt(),"Back to events"][n];
  $("pgl").textContent=n<3?"Step "+(n+1)+" of 3 · "+["Choose","Your details","Payment"][n]:"All set";
@@ -982,14 +1107,14 @@ function go(n){
  $("co").scrollTo({top:0,behavior:"smooth"});
  if(n===3)finish();
 }
-function open(i){
- const e=E[i];C.i=i;C.ev=e;C.pc="";C.res=null;C.cid="c"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);C.t=0;C.pay="card";C.seats=[];C.promo=false;C.ss=0;C.mid=0;C.q=e.seating?0:2;
+function openCo(i){
+ const e=E[i];C.i=i;C.ev=e;C.pc="";C.res=null;C.cid="c"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);C.t=0;C.pay=payMethods()[0]||"card";C.seats=[];C.promo=false;C.ss=0;C.mid=0;C.q=e.seating?0:2;
  $("pr").value="";$("pn").textContent="";build();sum();
  $("co").style.display="block";document.body.style.overflow="hidden";
  gsap.fromTo("#co",{opacity:0,y:50},{opacity:1,y:0,duration:.7,ease:"expo.out",clearProps:"transform,opacity"});go(0);
 }
 function closeCo(){gsap.to("#co",{opacity:0,y:30,duration:.35,onComplete:()=>{$("co").style.display="none";document.body.style.overflow=""}})}
-document.addEventListener("click",e=>{const b=e.target.closest(".cta [data-buy]");if(b)open(+b.dataset.buy)});
+document.addEventListener("click",e=>{const b=e.target.closest(".cta [data-buy]");if(b)openCo(+b.dataset.buy)});
 $("cx").onclick=closeCo;
 addEventListener("keydown",e=>{if(e.key!=="Escape")return;if($("co").style.display==="block")closeCo();else if($("wl").style.display==="block")closeWallet()});
 $("cSteps").addEventListener("click",e=>{
@@ -997,6 +1122,7 @@ $("cSteps").addEventListener("click",e=>{
  if(sb){toggleSeat(sb.dataset.s);return}
  const cx=e.target.closest("[data-x]");if(cx){toggleSeat(cx.dataset.x);return}
  if(e.target.closest("#best")){bestPair();return}
+ if(e.target.closest("#v3b")){open3D();return}
  if(e.target.closest("#zi")){zoom(4);return}
  if(e.target.closest("#zo")){zoom(-4);return}
  const t=e.target.closest("[data-t]");if(t){C.t=+t.dataset.t;r0();sum();return}
@@ -1004,6 +1130,7 @@ $("cSteps").addEventListener("click",e=>{
  if(e.target.closest("#cp")){C.q=Math.min(6,Math.max(1,left(C.ev)),C.q+1);r0();sum()}
  if(e.target.closest("#ics"))ics();
  if(e.target.closest("#prt"))printTix($("co"));
+ const pm=e.target.closest("[data-pm]");if(pm){C.pay=pm.dataset.pm;payPanel();return}
  const p=e.target.closest("[data-p]");
  if(p){C.pay=p.dataset.p;document.querySelectorAll("#payseg button").forEach(b=>b.classList.toggle("on",b===p));mv($("payseg"));$("pc").style.display=C.pay==="card"?"grid":"none";$("pm").style.display=C.pay==="mm"?"grid":"none"}
 });
@@ -1018,7 +1145,7 @@ $("pa").onclick=()=>{
  const pc=String(META.promo||"").toUpperCase();
  if(pc&&v===pc){C.promo=true;C.pc=pc;$("pn").textContent=pc+" applied. "+META.promoPercent+"% off your tickets."}
  else{C.promo=false;$("pn").textContent=v?"That code isn't valid.":"Enter a code first."}
- sum();if(C.s===2){$("cn").textContent=payTxt();axAmt()}
+ sum();if(C.s===2){$("cn").textContent=payTxt();axAmt();mpAmt()}
 };
 const chk=(id,fn)=>{const el=$(id),ok=fn(el.value.trim());el.parentNode.classList.toggle("er",!ok);el.parentNode.querySelector("em").textContent=el.dataset.msg;return ok};
 const digits=v=>v.replace(/\D/g,""),shake=()=>gsap.fromTo("#cn",{x:-8},{x:0,duration:.5,ease:"elastic.out(1,.3)"});
@@ -1040,7 +1167,7 @@ $("cn").onclick=()=>{
  if(C.s===0&&C.ev.seating&&!C.seats.length){selMsg("Pick at least one seat first. Tap any open seat on the map.");shake();return}
  if(C.s===1&&!v1()){shake();return}
  if(C.s===2){
-  if(META.till?!axReady():!v2()){shake();return}
+  if(!payReady()){shake();return}
   placeOrder();return;
  }
  go(C.s+1);
@@ -1081,6 +1208,61 @@ function tixFx(w){
 }
 const setPerr=t=>{const p=$("perr");if(p){p.textContent=t;p.style.display=t?"block":"none"}};
 const newCid=()=>"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+async function payAx(q,b){
+ if(!AX)throw new Error("Sign in with ASAX ACCOUNT to pay.");
+ const pin=$("axpin").value;b.textContent="Paying with ASAX PAY…";
+ if(AX.needsPin){const pp=await axPost("payPin",{newPin:pin,oldPin:""});if(!pp.ok)throw new Error(pp.error||"Could not save your PIN.");AX.needsPin=false;axSave()}
+ const ref="EV"+C.cid.replace(/[^A-Za-z0-9]/g,"").slice(0,40);
+ const pay=await axPost("merchantPay",{till:q.till,amount:q.kes,pin:pin,ref:ref,note:"Tickets: "+String(q.event).slice(0,50)});
+ if(!pay.ok){if(pay.code==="AUTH"){AX=null;axSave();payPanel()}throw new Error(pay.error||"Payment failed.")}
+ if(AX){AX.bal=Math.max(0,(AX.bal||0)-q.kes);axSave()}
+ return ref;
+}
+async function payMp(body,q,b){
+ b.textContent="Sending M-Pesa prompt…";
+ const s=await postJ(API_URL,Object.assign({},body,{action:"mpesaStart",cid:"",phone:$("mpn").value.trim()}));
+ if(!s.ok)throw new Error(s.error||"Could not start M-Pesa.");
+ const ref="MP"+s.checkoutId;
+ try{localStorage.setItem("asxpend",JSON.stringify({t:Date.now(),ref:ref,body:body}))}catch(_){}
+ const st=$("mpst");st.style.display="block";st.innerHTML='<span class="sp2"></span> Check your phone and enter your M-Pesa PIN to approve KES '+axFmt(s.kes)+'.';
+ b.textContent="Waiting for M-Pesa…";
+ const t0=Date.now();
+ while(Date.now()-t0<150000){
+  await new Promise(r=>setTimeout(r,2500));
+  if($("co").style.display!=="block")throw new Error("Payment pending. If you approved it, your tickets will appear under My tickets shortly.");
+  let r;try{r=await postJ(API_URL,{action:"mpesaStatus",checkoutId:s.checkoutId})}catch(_){continue}
+  if(!r.ok)throw new Error(r.error||"Could not check the payment.");
+  if(r.status==="SUCCESS"){st.style.display="none";return r.ref}
+  if(r.status!=="PENDING"){st.style.display="none";clearPend();throw new Error(r.desc||"The M-Pesa payment was not completed.")}
+ }
+ st.style.display="none";setTimeout(resumePending,20000);
+ throw new Error("We didn't get the M-Pesa confirmation in time. If you were charged, your tickets will appear under My tickets shortly.");
+}
+function loadPS(){return new Promise((ok,no)=>{if(window.PaystackPop)return ok();const s=document.createElement("script");s.src="https://js.paystack.co/v1/inline.js";s.onload=ok;s.onerror=()=>no(new Error("Couldn't load the card checkout. Check your connection."));document.head.appendChild(s)})}
+async function payCard(q,b,email){
+ b.textContent="Opening secure checkout…";await loadPS();
+ const ref="PS"+C.cid.replace(/[^A-Za-z0-9]/g,"").slice(0,40);
+ await new Promise((ok,no)=>{let done=false;const h=PaystackPop.setup({key:META.psKey,email:email,amount:Math.round(q.kes*100),currency:"KES",ref:ref,metadata:{event:String(q.event).slice(0,60)},callback:function(){done=true;ok()},onClose:function(){if(!done)no(new Error("Checkout closed. You were not charged."))}});h.openIframe()});
+ return ref;
+}
+function addOrderFrom(j,e,body){
+ const o={ref:j.ref,eid:e.id,em:body.buyer.email,total:j.total,ev:{bn:e.bn,rbn:e.rbn,sub:e.sub,cat:e.cat,venue:e.venue,rvenue:e.rvenue,loc:e.loc,rloc:e.rloc,d:e.d,t:e.t,yr:e.yr,bg:e.bg,fg:e.fg},t:j.tickets.map(t=>({n:t.holder,s:t.seat,tr:t.tier,c:t.code,q:t.qr}))};
+ orders=orders.filter(x=>x.ref!==o.ref);orders.unshift(o);saveOrders();
+}
+async function resumePending(){
+ if(resumePending.busy||$("co").style.display==="block")return;
+ let p=null;try{p=JSON.parse(localStorage.getItem("asxpend")||"null")}catch(_){}
+ if(!p||Date.now()-p.t>6*36e5){clearPend();return}
+ resumePending.busy=1;
+ try{
+  const r=await postJ(API_URL,{action:"mpesaStatus",checkoutId:p.ref.slice(2)});
+  if(!r.ok||r.status==="PENDING")return;
+  if(r.status!=="SUCCESS"){clearPend();return}
+  const j=await postJ(API_URL,Object.assign({},p.body,{payRef:p.ref})),e=E.find(x=>x.id===p.body.eventId);
+  clearPend();if(!j.ok||!e)return;
+  addOrderFrom(j,e,p.body);openWallet();
+ }catch(_){}finally{resumePending.busy=0}
+}
 async function placeOrder(){
  const e=C.ev,fn=$("fn").value.trim(),ln=$("ln").value.trim(),names=[fn+" "+ln],ks=e.seating?sortSeats():[];
  for(let k=2;k<=C.q;k++)names.push($("g"+k).value.trim());
@@ -1088,20 +1270,17 @@ async function placeOrder(){
   tickets:names.map((n,k)=>e.seating?{name:n,seat:ks[k]}:{name:n})};
  const b=$("cn");b.disabled=true;b.textContent="Securing your tickets…";setPerr("");
  try{
-  if(META.till){
-   if(!AX)throw new Error("Sign in with ASAX ACCOUNT to pay.");
-   const q=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({},body,{action:"quote",cid:""}))}).then(r=>r.json());
+  if(payMethods().length){
+   const q=await postJ(API_URL,Object.assign({},body,{action:"quote",cid:""}));
    if(!q.ok)throw new Error(q.error||"Could not price your order.");
-   const pin=$("axpin").value;b.textContent="Paying with ASAX PAY…";
-   if(AX.needsPin){const pp=await axPost("payPin",{newPin:pin,oldPin:""});if(!pp.ok)throw new Error(pp.error||"Could not save your PIN.");AX.needsPin=false;axSave()}
-   const ref="EV"+C.cid.replace(/[^A-Za-z0-9]/g,"").slice(0,40);
-   const pay=await axPost("merchantPay",{till:q.till,amount:q.kes,pin:pin,ref:ref,note:"Tickets: "+String(q.event).slice(0,50)});
-   if(!pay.ok){if(pay.code==="AUTH"){AX=null;axSave();axPanel()}throw new Error(pay.error||"Payment failed.")}
-   body.payRef=ref;b.textContent="Issuing your tickets…";
+   if(C.pay==="ax")body.payRef=await payAx(q,b);
+   else if(C.pay==="mp")body.payRef=await payMp(body,q,b);
+   else body.payRef=await payCard(q,b,body.buyer.email);
+   b.textContent="Issuing your tickets…";
   }
-  const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}),j=await r.json();
-  if(!j.ok)throw new Error((j.error||"Something went wrong. Please try again.")+(body.payRef?" If KES was taken it is refunded automatically.":""));
-  if(AX){AX.bal=Math.max(0,(AX.bal||0)-(Number(j.total)?axKes():0));axSave()}
+  const j=await postJ(API_URL,body);
+  if(!j.ok)throw new Error((j.error||"Something went wrong. Please try again.")+(body.payRef?" If KES was taken it is refunded automatically, or our team will refund it.":""));
+  clearPend();
   C.res=j;b.disabled=false;go(3);
  }catch(er){
   b.disabled=false;b.textContent=payTxt();shake();
@@ -1257,26 +1436,184 @@ if(manR)useManual(manR[0],manR[1],manR[2],false,false);else try{if(localStorage.
 function heroTicket(){
  const e=E.filter(x=>x.hot).sort((a,b)=>when(a)-when(b))[0]||E[0];if(!e)return;
  $("hC").innerHTML=e.cat;$("hH").style.display=e.hot?"":"none";$("hT").innerHTML=e.n.join("<br>");$("hS").innerHTML=e.sub;
- $("hD").textContent=e.rd||String(e.d).replace(/&amp;/g,"&");$("hTm").textContent=e.t;$("hP").textContent="$"+e.p;$("hV").innerHTML=e.tier;
+ $("hD").textContent=e.rd||String(e.d).replace(/&amp;/g,"&");$("hTm").textContent=e.t;$("hP").textContent="$"+e.p;$("hV").innerHTML=e.tier;try{$("hQ").innerHTML=qr("ASAX EVENTS · "+(e.rbn||""))}catch(_){}
 }
 let loadErr=false;
+const EVC="asax_ev_cache_v1";
+function readEvCache(){try{const c=JSON.parse(localStorage.getItem(EVC)||"null");return c&&Array.isArray(c.ev)&&c.ev.length?c:null}catch(_){return null}}
 async function loadEvents(){
  const r=await fetch(API_URL+"?action=events"),j=await r.json();
  if(!j.ok)throw new Error(j.error||"Could not load events");
  if(j.meta)Object.assign(META,j.meta);
+ let same=false;
+ try{const c=readEvCache();same=!!c&&JSON.stringify(c.ev)===JSON.stringify(j.events||[]);localStorage.setItem(EVC,JSON.stringify({t:Date.now(),ev:j.events||[],meta:j.meta||{}}))}catch(_){}
  E=(j.events||[]).map(norm);buildOpts();heroTicket();
+ if(C.ev){const ne=E.find(x=>x.id===C.ev.id);if(ne)C.ev=ne}
+ return same;
 }
 async function init(){
  const n=$("none"),h=n.querySelector("h3"),p=n.querySelector("p"),b=$("fclr2");loadErr=false;
  h.textContent="Loading events…";p.textContent="Fetching what's on.";b.style.display="none";vis();
+ const cc=readEvCache();
+ if(cc){Object.assign(META,cc.meta||{});E=cc.ev.map(norm);buildOpts();heroTicket();renderEvents();
+  loadEvents().then(same=>{if(!same&&$("co").style.display!=="block")renderEvents()}).catch(()=>{});return}
  try{await loadEvents();
   if(E.length){h.textContent="Nothing here yet.";p.textContent="Try a wider distance or another city, or clear your filters to see everything.";b.textContent="Clear filters";b.style.display=""}
   else{h.textContent="No events yet.";p.textContent="New nights are added all the time. Check back soon."}}
  catch(e){loadErr=true;h.textContent="Can't load events.";p.textContent="Check your connection and try again.";b.textContent="Try again";b.style.display=""}
  renderEvents();
 }
-init().then(axBoot);
+const exP=axExchange();
+init().then(async()=>{const out=await exP;if(out&&out.pop)return;try{await axResume(out)}finally{hideRet()}resumePending()});
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 addEventListener("load",()=>{mv($("vseg"));ScrollTrigger.refresh()});
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const wrap=document.createElement("div");
+wrap.innerHTML=`<div id="v3" role="dialog" aria-modal="true" aria-label="3D seat view"><canvas id="v3c"></canvas><div class="v3ld" id="v3ld">Loading 3D view…</div>
+<div class="v3t"><div class="v3i"><b id="v3h"></b><span id="v3s"></span></div><button id="v3d">Done</button></div>
+<div class="v3b"><div id="v3ar" class="v3r"><button data-m="0,-1" aria-label="Move left">&#9664;</button><button data-m="-1,0" aria-label="Move closer to the stage">&#9650;</button><button data-m="1,0" aria-label="Move back">&#9660;</button><button data-m="0,1" aria-label="Move right">&#9654;</button></div>
+<div class="v3r"><button id="v3m">View from this seat</button><button id="v3p" class="pri">Select this seat</button></div><p id="v3n"></p></div></div>`;
+document.body.appendChild(wrap.firstElementChild);
+let TH,rend,scn,cam,base,back,heads,tors,raf=0,ev=null,focus=null,seat=false,drag=null,tgt,pS,pO,qO,qS,eul,tmp,rc,ndc;
+const cv=$("v3c"),ptr={},O={th:0,ph:.5,rad:20,k:0,wf:72,yaw:0,pitch:0};
+const SX=.95,SZ=1.08,RI=.3,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const key=(r,c)=>r+"-"+c,RL=r=>String.fromCharCode(65+r);
+const pos=(r,c)=>({x:(c-(ev.cols-1)/2)*SX,y:r*RI,z:5+r*SZ});
+const txt=h=>{const d=document.createElement("div");d.innerHTML=h||"";return d.textContent};
+const note=t=>{$("v3n").textContent=t};
+const buzz=n=>{try{if(typeof hap==="function")hap(n)}catch(_){}};
+function loadThree(){return new Promise((ok,no)=>{if(window.THREE)return ok();const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";s.onload=ok;s.onerror=()=>no(new Error("load"));document.head.appendChild(s)})}
+async function ensure(){
+ await loadThree();TH=window.THREE;
+ if(rend)return;
+ rend=new TH.WebGLRenderer({canvas:cv,antialias:true});rend.setPixelRatio(Math.min(devicePixelRatio||1,2));rend.setClearColor(0x050506,1);
+ scn=new TH.Scene();cam=new TH.PerspectiveCamera(52,1,.1,140);
+ tgt=new TH.Vector3();pS=new TH.Vector3();pO=new TH.Vector3();qO=new TH.Quaternion();qS=new TH.Quaternion();eul=new TH.Euler(0,0,0,"YXZ");tmp=new TH.PerspectiveCamera();rc=new TH.Raycaster();ndc=new TH.Vector2();
+}
+function rs(){if(!rend)return;rend.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+addEventListener("resize",rs);
+function banner(e){
+ const c=document.createElement("canvas");c.width=1024;c.height=384;const g=c.getContext("2d");
+ const gr=g.createLinearGradient(0,0,1024,384);gr.addColorStop(0,e.bg||"#222");gr.addColorStop(1,"#08080a");g.fillStyle=gr;g.fillRect(0,0,1024,384);
+ const t=txt(e.rbn||e.bn).replace(/\s+/g," ").trim();let fs=110;g.font="800 "+fs+"px Inter,Arial,sans-serif";
+ while(g.measureText(t).width>920&&fs>34){fs-=4;g.font="800 "+fs+"px Inter,Arial,sans-serif"}
+ g.fillStyle=e.fg||"#fff";g.textAlign="center";g.textBaseline="middle";g.fillText(t,512,160);
+ g.globalAlpha=.7;g.font="500 34px Inter,Arial,sans-serif";g.fillText(txt(e.rsub||e.sub).slice(0,60),512,265);
+ return new TH.CanvasTexture(c);
+}
+function build(){
+ while(scn.children.length)scn.remove(scn.children[0]);
+ const e=ev,cols=e.cols,rows=e.rows,W=cols*SX,ac=new TH.Color(e.ac||"#ff5a1f");
+ scn.background=new TH.Color(0x050506);scn.fog=new TH.Fog(0x050506,16,70);
+ scn.add(new TH.AmbientLight(0x9aa3b8,.6));
+ const dl=new TH.DirectionalLight(0xffffff,.35);dl.position.set(4,12,14);scn.add(dl);
+ [[-W*.28,ac],[0,new TH.Color(0xffffff)],[W*.28,new TH.Color(0x7a6cff)]].forEach(a=>{const sl=new TH.SpotLight(a[1],1.4,60,.55,.5,1);sl.position.set(a[0],9,-1);sl.target.position.set(a[0]*.4,0,1);scn.add(sl);scn.add(sl.target)});
+ const fl=new TH.Mesh(new TH.PlaneGeometry(140,140),new TH.MeshStandardMaterial({color:0x0c0c0e,roughness:.9}));fl.rotation.x=-Math.PI/2;fl.position.y=-.05;scn.add(fl);
+ for(let r=0;r<rows;r++){const h=r*RI+.1,m=new TH.Mesh(new TH.BoxGeometry(W+3,h,SZ),new TH.MeshStandardMaterial({color:0x141416,roughness:.95}));m.position.set(0,h/2-.05,5+r*SZ);scn.add(m)}
+ const run=e.seating==="runway",sw=run?2.6:Math.max(9,W*.75),sd=run?9.5:5.5,sz=run?1.2:0;
+ const st=new TH.Mesh(new TH.BoxGeometry(sw,.5,sd),new TH.MeshStandardMaterial({color:0x2a2a2e,roughness:.4,metalness:.2}));st.position.set(0,.25,sz);scn.add(st);
+ const gl=new TH.Mesh(new TH.BoxGeometry(sw,.06,.1),new TH.MeshBasicMaterial({color:ac}));gl.position.set(0,.53,sz+sd/2);scn.add(gl);
+ const bw=run?10:sw+2,bh=bw/2.667,bn=new TH.Mesh(new TH.PlaneGeometry(bw,bh),new TH.MeshBasicMaterial({map:banner(e)}));bn.position.set(0,bh/2+.6,sz-sd/2-.3);scn.add(bn);
+ const tr=new TH.Mesh(new TH.BoxGeometry(sw+2,.15,.15),new TH.MeshStandardMaterial({color:0x3a3a3f}));tr.position.set(0,8,sz-sd/2+1);scn.add(tr);
+ for(let i=0;i<6;i++){const l=new TH.Mesh(new TH.BoxGeometry(.4,.4,.4),new TH.MeshBasicMaterial({color:0xffffff}));l.position.set((i-2.5)*(sw/6),7.7,sz-sd/2+1);scn.add(l)}
+ const n=rows*cols,mat=()=>new TH.MeshStandardMaterial({color:0xffffff,roughness:.6});
+ base=new TH.InstancedMesh(new TH.BoxGeometry(.7,.34,.7),mat(),n);back=new TH.InstancedMesh(new TH.BoxGeometry(.7,.5,.12),mat(),n);
+ const m=new TH.Matrix4(),taken=[];
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const p=pos(r,c),i=r*cols+c;m.makeTranslation(p.x,p.y+.2,p.z);base.setMatrixAt(i,m);m.makeTranslation(p.x,p.y+.55,p.z+.3);back.setMatrixAt(i,m);if(e.tkn.has(key(r,c)))taken.push(p)}
+ scn.add(base);scn.add(back);
+ const cap=Math.max(1,taken.length);
+ heads=new TH.InstancedMesh(new TH.SphereGeometry(.17,10,8),mat(),cap);tors=new TH.InstancedMesh(new TH.BoxGeometry(.46,.5,.26),mat(),cap);
+ taken.forEach((p,i)=>{m.makeTranslation(p.x,p.y+1.0,p.z+.05);heads.setMatrixAt(i,m);m.makeTranslation(p.x,p.y+.66,p.z+.12);tors.setMatrixAt(i,m);tors.setColorAt(i,new TH.Color().setHSL(Math.random(),.25,.28));heads.setColorAt(i,new TH.Color().setHSL(.07,.3,.3+Math.random()*.2))});
+ heads.count=taken.length;tors.count=taken.length;scn.add(heads);scn.add(tors);
+ tgt.set(0,1.2,5+rows*SZ*.45);O.rad=Math.max(16,rows*SZ*.9+10);
+}
+function paint(){
+ const e=ev,col=new TH.Color();
+ for(let r=0;r<e.rows;r++)for(let c=0;c<e.cols;c++){const k=key(r,c),i=r*e.cols+c;
+  const h=e.tkn.has(k)?0x232326:C.seats.includes(k)?0xff5a1f:k===focus?0xffd2c2:r<2?0x9d9da6:0x5c5c63;
+  col.setHex(h);base.setColorAt(i,col);back.setColorAt(i,col)}
+ base.instanceColor.needsUpdate=true;back.instanceColor.needsUpdate=true;
+}
+function upd(){
+ const f=focus?focus.split("-").map(Number):null,sel=C.seats.length,on=!!focus&&C.seats.includes(focus);
+ $("v3h").textContent=txt(ev.rbn||ev.bn);
+ $("v3s").textContent=f?"Row "+RL(f[0])+" · Seat "+(f[1]+1)+" · $"+sp(ev,focus):"Tap a seat to see where it is";
+ $("v3p").textContent=on?"Selected ✓ Tap to remove":"Select this seat";$("v3p").classList.toggle("sel",on);
+ $("v3m").textContent=seat?"Overview":"View from this seat";
+ $("v3d").textContent=sel?"Done · "+sel+(sel>1?" seats":" seat"):"Done";
+ $("v3ar").style.display=seat?"flex":"none";
+}
+function setFocus(k,tw){
+ focus=k;const a=k.split("-").map(Number),p=pos(a[0],a[1]),ey=p.y+1.05,ez=p.z-.02,p0=Math.atan2(1.4-ey,ez);
+ if(tw&&seat){gsap.to(pS,{x:p.x,y:ey,z:ez,duration:.6,ease:"power2.out"});gsap.to(O,{yaw:0,pitch:p0,duration:.6})}
+ else{pS.set(p.x,ey,ez);O.yaw=0;O.pitch=p0}
+ paint();upd();
+}
+function setMode(on){
+ if(on&&!focus){note("Tap a seat first.");return}
+ seat=on;gsap.to(O,{k:on?1:0,duration:1.1,ease:"power2.inOut"});
+ note(on?"Drag to look around. Use the arrows to move to another seat.":"Drag to look around. Tap a seat to pick it.");upd();
+}
+function move(dr,dc){
+ if(!focus)return;let a=focus.split("-").map(Number),r=a[0],c=a[1];
+ for(let i=0;i<ev.cols+ev.rows;i++){r+=dr;c+=dc;if(r<0||c<0||r>=ev.rows||c>=ev.cols)return;if(!ev.tkn.has(key(r,c))){setFocus(key(r,c),true);return}}
+}
+function pick(x,y){
+ ndc.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);rc.setFromCamera(ndc,cam);
+ const h=rc.intersectObjects([base,back]);if(!h.length||h[0].instanceId==null)return;
+ const id=h[0].instanceId,r=Math.floor(id/ev.cols),c=id%ev.cols,k=key(r,c);
+ if(ev.tkn.has(k)){note("That seat is taken.");return}
+ if(seat){setFocus(k,true);return}
+ if(!C.seats.includes(k)&&C.seats.length>=6){note("That's the most we can do per order: 6.");setFocus(k,false);return}
+ setFocus(k,false);toggleSeat(k);paint();upd();buzz(8);
+}
+const pinchD=()=>{const a=Object.keys(ptr).map(i=>ptr[i]);return a.length<2?0:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)};
+cv.addEventListener("pointerdown",e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}ptr[e.pointerId]={x:e.clientX,y:e.clientY};drag={t:Date.now(),moved:0,pd:pinchD()}});
+cv.addEventListener("pointermove",e=>{
+ const p=ptr[e.pointerId];if(!p||!drag)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+ if(Object.keys(ptr).length>=2){const d=pinchD();if(drag.pd&&d){if(seat)O.wf=clamp(O.wf*(drag.pd/d),40,95);else O.rad=clamp(O.rad*(drag.pd/d),7,60)}drag.pd=d;drag.moved=99;return}
+ drag.moved+=Math.abs(dx)+Math.abs(dy);
+ if(seat){O.yaw=clamp(O.yaw+dx*.005,-1.5,1.5);O.pitch=clamp(O.pitch+dy*.005,-.9,.7)}
+ else{O.th-=dx*.006;O.ph=clamp(O.ph+dy*.005,.1,1.3)}
+});
+const up=e=>{const was=ptr[e.pointerId];delete ptr[e.pointerId];if(!drag||!was)return;
+ const left=Object.keys(ptr).length;
+ if(left){drag.pd=0;return}
+ const tap=drag.moved<8&&Date.now()-drag.t<450;drag=null;if(tap)pick(e.clientX,e.clientY)};
+cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",e=>{delete ptr[e.pointerId];drag=null});
+cv.addEventListener("wheel",e=>{e.preventDefault();const f=1+e.deltaY*.001;if(seat)O.wf=clamp(O.wf*f,40,95);else O.rad=clamp(O.rad*f,7,60)},{passive:false});
+$("v3ar").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;const d=b.dataset.m.split(",").map(Number);move(d[0],d[1])});
+$("v3m").onclick=()=>setMode(!seat);
+$("v3p").onclick=()=>{if(!focus)return;if(!C.seats.includes(focus)&&C.seats.length>=6){note("That's the most we can do per order: 6.");return}toggleSeat(focus);paint();upd();buzz(8)};
+function close3(){cancelAnimationFrame(raf);gsap.killTweensOf(O);if(pS)gsap.killTweensOf(pS);$("v3").classList.remove("on");try{if(typeof cta==="function")cta()}catch(_){}}
+$("v3d").onclick=close3;
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("v3").classList.contains("on")){e.stopImmediatePropagation();close3()}},true);
+function frame(){
+ raf=requestAnimationFrame(frame);
+ const cp=Math.cos(O.ph);
+ pO.set(tgt.x+O.rad*cp*Math.sin(O.th),tgt.y+O.rad*Math.sin(O.ph),tgt.z+O.rad*cp*Math.cos(O.th));
+ tmp.position.copy(pO);tmp.lookAt(tgt);qO.copy(tmp.quaternion);
+ eul.set(O.pitch,O.yaw,0,"YXZ");qS.setFromEuler(eul);
+ cam.position.lerpVectors(pO,pS,O.k);cam.quaternion.copy(qO).slerp(qS,O.k);
+ const f=52+(O.wf-52)*O.k;if(Math.abs(cam.fov-f)>.01){cam.fov=f;cam.updateProjectionMatrix()}
+ rend.render(scn,cam);
+}
+window.open3D=async function(){
+ ev=C.ev;if(!ev||!ev.seating)return;
+ $("v3").classList.add("on");$("v3ld").style.display="grid";$("v3ld").textContent="Loading 3D view…";
+ try{
+  await ensure();build();seat=false;O.k=0;O.wf=72;O.th=0;O.ph=.5;O.yaw=0;O.pitch=0;pS.set(0,2,8);
+  focus=null;if(C.seats.length)setFocus(sortSeats()[0],false);
+  rs();paint();upd();note("Drag to look around. Tap a seat to pick it.");$("v3ld").style.display="none";cancelAnimationFrame(raf);frame();
+ }catch(er){
+  try{console.error(er)}catch(_){}
+  $("v3ld").style.display="grid";$("v3ld").textContent="3D view isn't available here. Use the seat map instead.";setTimeout(close3,2400);
+ }
+};
+})();
 </script>
 </body>
 </html>
