@@ -853,7 +853,7 @@ async function axPanel(){
  let h;try{h=await axPost("payHome")}catch(_){box.innerHTML='<p class="note">Could not reach ASAX PAY. Check your connection and reopen this step.</p>';return}
  if(!h.ok){if(h.code==="AUTH"){AX=null;axSave();return axPanel()}box.innerHTML='<p class="note" style="color:#ff453a">'+esc(h.error||"ASAX PAY is unavailable.")+'</p>';return}
  AX.needsPin=!!h.needsPin;AX.bal=(h.kian&&h.kian.bal)||0;AX.name=(h.user&&h.user.name)||"";axSave();
- box.innerHTML=`<div style="${card}"><p class="note" style="margin:0 0 4px">Signed in as <b>${esc(AX.name)}</b> · <a href="#" id="axso">switch</a></p><p class="note" style="margin:0 0 12px">Kian balance <b>KES ${axFmt(AX.bal)}</b> · This order <b id="axk">KES ${axFmt(axKes())}</b></p>
+ box.innerHTML=`<div style="${card}"><p class="note" style="margin:0 0 4px">Signed in as <b>${esc(AX.name)}</b> · <a href="#" id="axso">switch</a></p><p class="note" style="margin:0 0 12px">This order <b id="axk">KES ${axFmt(axKes())}</b></p>
  <div class="fg"><div class="f w"><input id="axpin" type="password" inputmode="numeric" maxlength="4" placeholder=" " autocomplete="off" data-msg="Enter your 4-digit ASAX PAY PIN."><label for="axpin">${AX.needsPin?"Create a 4-digit ASAX PAY PIN":"ASAX PAY PIN"}</label><em></em></div>${AX.needsPin?'<div class="f w"><input id="axpin2" type="password" inputmode="numeric" maxlength="4" placeholder=" " autocomplete="off" data-msg="The two PINs do not match."><label for="axpin2">Repeat PIN</label><em></em></div>':""}</div></div>`;
  $("axso").onclick=e=>{e.preventDefault();AX=null;axSave();axPanel()};
 }
@@ -861,7 +861,7 @@ function axReady(){
  if(!AX){setPerr("Sign in with ASAX ACCOUNT to pay.");return false}
  const ok=[chk("axpin",v=>/^\d{4}$/.test(v))];if(AX.needsPin)ok.push(chk("axpin2",v=>v===$("axpin").value));
  if(!ok.every(Boolean))return false;
- if((AX.bal||0)<axKes()){setPerr("Your Kian balance (KES "+axFmt(AX.bal||0)+") is less than KES "+axFmt(axKes())+". Top up in ASAX PAY and try again.");return false}
+ if((AX.bal||0)<axKes()){setPerr("Your ASAX PAY balance is too low for this order. Top up in ASAX PAY and try again.");return false}
  return true;
 }
 async function axBoot(){
