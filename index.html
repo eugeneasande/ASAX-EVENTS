@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <style>
 :root{--ink:#1d1d1f;--paper:#f7f5ef;--mut:#86868b;--or:#ff5a1f}
@@ -516,11 +517,6 @@ nav>*{position:relative;z-index:1}
 .bk2 b{color:var(--ink);font-size:18px;letter-spacing:-.03em}
 .qrb{width:116px;height:116px;background:#fff;padding:8px;border-radius:12px;border:1px solid #e5e1d6}
 .qrb svg{width:100%;height:100%;display:block;fill:#000}
-.tk,.panel:hover .tk{gap:0}
-.tk .m{border-radius:16px 0 0 16px}
-.tk .s{border-radius:0 16px 16px 0;border-left:1px solid #1d1d1f1a}
-.tx-c{border-top:1px solid #e5e1d6;margin:0 20px}
-.tx-c::before,.tx-c::after{display:none}
 #ret{position:fixed;inset:0;z-index:500;background:#000;display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;color:#f5f5f7;font:600 16px Inter,system-ui,sans-serif;text-align:center;padding:24px;transition:opacity .4s}
 html.ret #ret{display:flex}
 #ret.off{opacity:0;pointer-events:none}
@@ -549,6 +545,61 @@ html.ret #ret{display:flex}
 #v3ar{display:none}#v3ar button{width:46px;padding:11px 0}
 #v3n{color:#a1a1a6;font-size:12.5px;min-height:16px;text-align:center}
 .v3ld{position:absolute;inset:0;display:grid;place-items:center;color:#a1a1a6;font-size:15px;background:#050506;z-index:2}
+
+/* ===== v3: digital receipt with perforated tear-off stub ===== */
+.gal .tk .s{border-left:2px dashed #1d1d1f33}
+.tk .m.nR,.tk .s.nL{overflow:visible}
+.hcut{-webkit-mask:radial-gradient(circle 13px at calc(100% - 112px) 0,#0000 98%,#000),radial-gradient(circle 13px at calc(100% - 112px) 100%,#0000 98%,#000);-webkit-mask-composite:source-in;mask:radial-gradient(circle 13px at calc(100% - 112px) 0,#0000 98%,#000),radial-gradient(circle 13px at calc(100% - 112px) 100%,#0000 98%,#000);mask-composite:intersect}
+.hcut .tc{padding-right:118px}
+.hcut .perf{position:absolute;right:112px;top:18px;bottom:18px;border-left:2px dashed #1d1d1f33;background:none;transform:none;width:0}
+.hstub{position:absolute;right:0;top:0;bottom:0;width:112px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:20px 0;color:var(--or)}
+.hstub .bar{width:44px;height:74px;margin:0}
+.hstub u{writing-mode:vertical-rl;transform:rotate(180deg);text-decoration:none;font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--or);white-space:nowrap}
+.hcut .tf{flex-wrap:nowrap;gap:22px}.hcut .hv{display:none}
+.tx{overflow:visible;background:none;box-shadow:none;border-radius:0;filter:drop-shadow(0 24px 30px #0006)}
+.tx-a{position:relative;background:var(--paper);border-radius:22px 22px 0 0;overflow:hidden;-webkit-mask:radial-gradient(circle 13px at 0 100%,#0000 98%,#000),radial-gradient(circle 13px at 100% 100%,#0000 98%,#000);-webkit-mask-composite:source-in;mask:radial-gradient(circle 13px at 0 100%,#0000 98%,#000),radial-gradient(circle 13px at 100% 100%,#0000 98%,#000);mask-composite:intersect}
+.tx-a .tx-h{margin:0}
+.scan{position:absolute;left:0;right:0;top:0;height:46px;margin-top:-46px;background:linear-gradient(#0000,#ff5a1f40,#0000);pointer-events:none;opacity:0;z-index:2}
+.tx-c{position:relative;height:0;border:0;margin:0;z-index:3}
+.tx-c::before,.tx-c::after{display:none}
+.tx-c .perf{position:absolute;left:18px;right:18px;top:0;height:0;border-top:2px dashed #b9b4a6;transform-origin:left;transform:scaleX(1)}
+.tx-c .sc{position:absolute;top:-11px;left:16px;font-size:18px;line-height:1;color:#6e6e73;font-weight:400;opacity:0}
+.tx-c .spk{position:absolute;top:0;left:50%;width:5px;height:5px;border-radius:50%;background:var(--or);text-decoration:none;pointer-events:none}
+.tx-b{position:relative;background:var(--paper);color:var(--ink);border-radius:0 0 22px 22px;transform-origin:0 0;cursor:pointer;-webkit-mask:radial-gradient(circle 13px at 0 0,#0000 98%,#000),radial-gradient(circle 13px at 100% 0,#0000 98%,#000);-webkit-mask-composite:source-in;mask:radial-gradient(circle 13px at 0 0,#0000 98%,#000),radial-gradient(circle 13px at 100% 0,#0000 98%,#000);mask-composite:intersect}
+.tws .tx.cur,.tws .tx:not(:only-child){box-shadow:none}
+.tws .tx.cur{filter:drop-shadow(0 30px 40px #000a)}
+body.pr .tx{filter:none;border:0}
+body.pr .tx-a,body.pr .tx-b{border:1px solid #ccc;transform:none!important;margin:0!important;opacity:1!important}
+body.pr .tx-a *,body.pr .tx-b{opacity:1!important}
+
+/* ===== v4: true tear-off stub (hero + gallery) ===== */
+.pc{position:absolute;top:0;height:250px;transform-style:preserve-3d}
+.pm{left:0;width:292px}.ps{left:292px;width:88px;transform-origin:0 100%}
+.pc .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:none}
+.pc .back{transform:rotateY(180deg)}
+.pc .face.hm{border-radius:22px 0 0 22px}.pc .face.hs{border-radius:0 22px 22px 0}
+.pc .face.hb{border-radius:0 22px 22px 0}.pc .face.hsb{border-radius:22px 0 0 22px}
+.pc .face.hs::before{display:none}
+.hm .tc{padding-right:24px}.hm .hv{display:none}
+.hm::after{content:"";position:absolute;right:0;top:24px;bottom:24px;border-right:2px dashed #1d1d1f40}
+.cutl{position:absolute;right:0;top:24px;bottom:24px;width:3px;background:linear-gradient(var(--or),#ffb08a);transform:scaleY(0);transform-origin:top;border-radius:2px;box-shadow:0 0 14px var(--or);z-index:2}
+.scz{position:absolute;right:3px;top:14px;width:22px;height:22px;color:#1d1d1f;opacity:0;transform:rotate(90deg);z-index:3}
+.scz svg,.cz svg{width:100%;height:100%;display:block}
+.hstub2{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 0;color:var(--or)}
+.hstub2 .hsn{font-size:15px;line-height:1.05;letter-spacing:-.03em;font-weight:800;color:var(--ink);text-align:center}
+.hstub2 .bar{width:44px;height:70px;margin:0}
+.hstub2 u{writing-mode:vertical-rl;transform:rotate(180deg);text-decoration:none;font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--or);white-space:nowrap}
+.hsb .hstub2{justify-content:center}.hsb .hstub2 u{font-size:15px;letter-spacing:.3em}
+.sparks{position:absolute;left:292px;top:0;width:0;height:250px;transform:translateZ(3px);pointer-events:none}
+.sparks i{position:absolute;left:0;width:5px;height:5px;margin-left:-2px;border-radius:50%;background:var(--or);box-shadow:0 0 10px var(--or);opacity:0}
+.tk{position:relative}
+.tk .s{transform-origin:0 100%}
+.tk .cz{position:absolute;left:259px;top:4px;width:22px;height:22px;color:#1d1d1f;opacity:0;pointer-events:none;transform:rotate(90deg);z-index:4}
+.tk .spk{position:absolute;left:270px;width:4px;height:4px;border-radius:50%;background:var(--or);pointer-events:none;z-index:4}
+.pmo .pimg{width:26px;height:26px;border-radius:7px;object-fit:cover;flex:none}
+.pimg.lg{width:44px;height:44px;border-radius:11px;display:block;margin-bottom:10px;object-fit:cover}
+.pmo .bdg{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:#2c2c2e;color:#a1a1a6;white-space:nowrap}
+.pmo.dis{opacity:.5;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -558,22 +609,25 @@ html.ret #ret{display:flex}
 <section class="hero" id="hero">
  <div class="glow"></div>
  <div class="h-top"><h1>Tickets worth<br>keeping.</h1><p>Great nights, close to you. One tap to get in.</p><a class="pill" href="#events" data-go="events">See what's on</a><button class="pill alt" id="nearH">Near me</button></div>
- <div class="h-end">Scan. Walk in.</div>
+ <div class="h-end">Tear. Walk in.</div>
  <div class="stage" id="stage">
  <div class="spot" aria-hidden="true"></div><div class="spot s2" aria-hidden="true"></div><div class="dust" id="dust" aria-hidden="true"></div>
  <div class="float" id="float">
   <div class="pedestal" aria-hidden="true"><div class="pd p1"></div><div class="pd rim"></div><div class="pd p2"></div><div class="pd p3"></div><div class="pd pool"></div></div>
   <div class="tshadow" id="tsh" aria-hidden="true"></div>
   <div class="tkb"><div class="bobw"><div class="tkt" id="tkt">
-   <div class="face front"><i class="shine"></i><div class="tc"><div class="th"><span id="hC">ASAX EVENTS</span><b id="hH">HOT</b></div><div><h2 class="tt" id="hT">ASAX<br>EVENTS</h2><p class="ts" id="hS">Finding what's hot…</p></div><div class="tf"><span><small>Date</small><i id="hD" style="font-style:normal">—</i></span><span><small>Time</small><i id="hTm" style="font-style:normal">—</i></span><span><small>From</small><i id="hP" style="font-style:normal">—</i></span><span class="hv" id="hV">Hot now</span></div></div></div>
-   <div class="face back"><i class="shine"></i><div class="bk2"><div class="qrb" id="hQ"></div><b>ASAX EVENTS</b><span>Scan at the gate. One scan per ticket.</span></div></div>
+   <div class="pc pm"><div class="face front nR hm"><i class="shine"></i><i class="cutl" id="cutl"></i><i class="scz" id="scz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></i><div class="tc"><div class="th"><span id="hC">ASAX EVENTS</span><b id="hH">HOT</b></div><div><h2 class="tt" id="hT">ASAX<br>EVENTS</h2><p class="ts" id="hS">Finding what's hot…</p></div><div class="tf"><span><small>Date</small><i id="hD" style="font-style:normal">—</i></span><span><small>Time</small><i id="hTm" style="font-style:normal">—</i></span><span><small>From</small><i id="hP" style="font-style:normal">—</i></span><span class="hv" id="hV">Hot now</span></div></div></div>
+    <div class="face back nL hb"><i class="shine"></i><div class="bk2"><div class="qrb" id="hQ"></div><b>ASAX EVENTS</b><span>Scan at the gate. One scan per ticket.</span></div></div></div>
+   <div class="pc ps" id="stub"><div class="face front nL hs"><div class="hstub2"><b class="hsn">ADMIT<br>ONE</b><div class="bar"></div><u id="hU">ADMIT ONE</u></div></div>
+    <div class="face back nR hsb"><div class="hstub2"><u>ASAX</u></div></div></div>
+   <div class="sparks" id="sparks" aria-hidden="true"></div>
   </div></div></div>
  </div>
 </div>
  <div class="scroll">Scroll</div>
 </section>
 
-<section class="state"><p id="stmt">Every ticket here is made to be held, flipped over, and scanned at the door. Pick a night and walk in.</p></section>
+<section class="state"><p id="stmt">Every ticket here is a digital receipt with its own tear-off stub. Pick a night, pay in seconds, show it at the door, and walk in.</p></section>
 
 <div class="evh" id="evh"><h2>Pick your night.</h2><div class="seg" id="vseg"><i></i><button class="on" data-v="scroll">Scroll</button><button data-v="list">List</button></div><button class="nearb" id="nearb">Near me</button><button class="loc" id="loc" type="button" aria-live="polite"><i class="lp"></i><span id="loct">Show my location</span></button><button class="mf" id="mfb">Search and filter</button></div>
 <div class="nn" id="nnote" role="status" aria-live="polite"></div>
@@ -625,7 +679,8 @@ const API_URL="https://script.google.com/macros/s/AKfycbx9g_ne06cvDzZnQHgtlamR2x
 let E=[],META={fee:6,promo:"",promoPercent:10,front:1.5};
 const W=["","One","Two","Three","Four","Five","Six"];
 const $=id=>document.getElementById(id);
-const tk=(e,q,lab="Admit")=>`<div class="tk" style="--ac:${e.ac}"><div class="m"><i class="st"></i><b>${e.n.join("<br>")}</b><span>${e.sub}</span><div class="mf"><span><small>Date</small>${e.d}</span><span><small>Time</small>${e.t}</span><span><small>${lab}</small>${q}</span></div></div><div class="s"><em></em><u>${e.tier}</u></div></div>`;
+const SCZ='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg>';
+const tk=(e,q,lab="Admit")=>`<div class="tk" style="--ac:${e.ac}"><div class="m nR"><i class="st"></i><b>${e.n.join("<br>")}</b><span>${e.sub}</span><div class="mf"><span><small>Date</small>${e.d}</span><span><small>Time</small>${e.t}</span><span><small>${lab}</small>${q}</span></div></div><div class="s nL"><em></em><u>${e.tier}</u></div><i class="cz">${SCZ}</i></div>`;
 
 /* ---------- hero 3D ticket driven by scroll ---------- */
 const R={rx:0,ry:0},D={rx:0,ry:0};
@@ -634,7 +689,46 @@ gsap.set("#float",{scale:()=>sc()});
 (()=>{const d=$("dust");if(d)d.innerHTML=Array.from({length:18},()=>`<i style="left:${(8+Math.random()*84).toFixed(1)}%;top:${(30+Math.random()*55).toFixed(1)}%;animation-delay:${(Math.random()*7).toFixed(2)}s;animation-duration:${(5+Math.random()*5).toFixed(2)}s"></i>`).join("")})();
 const tktEl=$("tkt");
 gsap.ticker.add(()=>{const rx=R.rx+D.rx,ry=R.ry+D.ry;tktEl.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;tktEl.style.setProperty("--sh",((((ry%360)+360)%360)/360*300-100).toFixed(1)+"%")});
-const tl=gsap.timeline({scrollTrigger:{trigger:"#hero",start:"top top",end:"+=330%",scrub:.8,pin:true,anticipatePin:1,invalidateOnRefresh:true}});
+let _torn=false;
+function heroTear(on){
+ if(on===_torn)return;_torn=on;
+ if(!window.anime||matchMedia("(prefers-reduced-motion:reduce)").matches){const st=$("stub");if(st)st.style.transform=on?"translateX(40px) rotate(8deg)":"";return}
+ anime.remove(["#stub","#scz","#cutl",".sparks i"]);
+ if(on){
+  const sp=$("sparks");sp.innerHTML=Array.from({length:16},()=>"<i></i>").join("");
+  const tl=anime.timeline({easing:"easeInOutSine"});
+  tl.add({targets:"#scz",opacity:[0,1],duration:140},0)
+    .add({targets:"#scz",top:[14,222],duration:760,easing:"linear"},0)
+    .add({targets:"#cutl",scaleY:[0,1],duration:760,easing:"linear"},0)
+    .add({targets:".sparks i",top:(el,i)=>26+i*12+"px",translateX:()=>anime.random(-6,34),translateY:()=>anime.random(-26,26),scale:[1.3,0],opacity:[1,0],duration:()=>anime.random(500,900),delay:(el,i)=>i*46,easing:"easeOutCubic"},0)
+    .add({targets:"#scz",opacity:0,duration:160},700)
+    .add({targets:"#stub",translateX:[0,56],translateY:[0,-20],rotateZ:[0,12],rotateY:[0,-16],duration:1300,easing:"easeOutElastic(1,.55)"},740);
+ }else{
+  anime.timeline({easing:"easeInOutQuad"})
+   .add({targets:"#stub",translateX:0,translateY:0,rotateZ:0,rotateY:0,duration:650},0)
+   .add({targets:"#cutl",scaleY:0,duration:300},0)
+   .add({targets:"#scz",opacity:0,duration:100},0);
+ }
+}
+function tkCut(t){
+ if(!window.anime||t._busy)return;const s=t.querySelector(".s"),z=t.querySelector(".cz");if(!s||!z)return;t._busy=1;
+ const dots=[];for(let k=0;k<8;k++){const d=document.createElement("u");d.className="spk";d.style.top=(14+k*18)+"px";t.appendChild(d);dots.push(d)}
+ anime.remove([s,z]);
+ anime.timeline({easing:"easeInOutSine",complete:()=>{t._busy=0;dots.forEach(d=>d.remove())}})
+  .add({targets:z,opacity:[0,1],duration:120},0)
+  .add({targets:z,top:[4,144],duration:650,easing:"linear"},0)
+  .add({targets:dots,translateX:()=>anime.random(-8,22),translateY:()=>anime.random(-14,14),scale:[1.3,0],opacity:[1,0],duration:700,delay:(el,i)=>i*70,easing:"easeOutCubic"},0)
+  .add({targets:z,opacity:0,duration:140},620)
+  .add({targets:s,translateY:[0,-7],rotate:[0,4],duration:420,easing:"easeOutQuad"},640)
+  .add({targets:s,translateY:0,rotate:0,duration:900,easing:"easeOutElastic(1,.5)"},1060);
+}
+document.addEventListener("pointerover",e=>{const pn=e.target.closest&&e.target.closest(".panel");if(!pn||(e.relatedTarget&&pn.contains(e.relatedTarget)))return;const t=pn.querySelector(".tk");if(t)tkCut(t)});
+if("IntersectionObserver" in window){
+ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&!en.target._cut){en.target._cut=1;setTimeout(()=>tkCut(en.target),250)}}),{threshold:.7});
+ const scan=()=>document.querySelectorAll(".panel .tk:not([data-io])").forEach(t=>{t.dataset.io=1;io.observe(t)});
+ new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan();
+}
+const tl=gsap.timeline({scrollTrigger:{trigger:"#hero",start:"top top",end:"+=330%",scrub:.8,pin:true,anticipatePin:1,invalidateOnRefresh:true,onUpdate:self=>heroTear(self.progress>.64)}});
 tl.to(".h-top",{y:-90,opacity:0,duration:1.4,ease:"power2.in"},0)
   .to(".scroll",{opacity:0,duration:.4},0)
   .to(".spot,.dust",{opacity:1,duration:1.8,ease:"power2.out"},.2)
@@ -908,8 +1002,10 @@ const axSave=()=>{try{AX?sessionStorage.setItem("asax_ev_sess",JSON.stringify(AX
 const axPost=(a,b)=>fetch(FIN_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({action:a,token:AX&&AX.token},b||{}))}).then(r=>r.json());
 const axKes=()=>Math.ceil(tot()*(Number(META.rate)||129));
 const axFmt=n=>Number(n).toLocaleString("en-US",{maximumFractionDigits:2});
-const payMethods=()=>{const a=[];if(META.pay&&META.pay.mpesa)a.push("mp");if(META.till)a.push("ax");if(META.pay&&META.pay.card)a.push("cd");return a};
-function payTxt(){const m=payMethods();if(!m.length)return"Place order · $"+tot();const k="KES "+axFmt(axKes());return C.pay==="mp"?"Pay "+k+" with M-Pesa":C.pay==="cd"?"Pay "+k+" by card or bank":"Pay "+k+" with ASAX PAY"}
+const ALLPM=["mp","ax","cd","bk","am"];
+const payOk=m=>m==="mp"?!!(META.pay&&META.pay.mpesa):m==="ax"?!!META.till:!!(META.pay&&META.pay.card);
+const payMethods=()=>ALLPM.filter(payOk);
+function payTxt(){const m=payMethods();if(!m.length)return"Place order · $"+tot();const k="KES "+axFmt(axKes());return C.pay==="mp"?"Pay "+k+" with M-Pesa":C.pay==="cd"?"Pay "+k+" by card":C.pay==="bk"?"Pay "+k+" by bank transfer":C.pay==="am"?"Pay "+k+" with Airtel Money":"Pay "+k+" with ASAX PAY"}
 function axAmt(){const a=$("axk");if(a)a.textContent="KES "+axFmt(axKes())}
 function axStash(){const v={};["fn","ln","em","ph"].forEach(k=>{const el=$(k);if(el)v[k]=el.value});for(let k=2;k<=C.q;k++){const el=$("g"+k);if(el)v["g"+k]=el.value}
  try{sessionStorage.setItem("asax_ev_state",JSON.stringify({id:C.ev.id,seats:C.seats,q:C.q,t:C.t,pc:C.promo?C.pc:"",v:v}))}catch(_){}}
@@ -917,13 +1013,13 @@ async function axPanel(){
  const box=$("axp2");if(!box)return;
  const card="border:1px solid rgba(128,128,128,.35);border-radius:18px;padding:18px;margin:6px 0 14px";
  if(!AX){
-  box.innerHTML=`<div style="${card}"><p class="note" style="margin:0 0 6px"><b>Total <span id="axk">KES ${axFmt(axKes())}</span></b> ($${tot()} at $1 = KES ${Number(META.rate)||129})</p><p class="note" style="margin:0 0 14px">Pay in one tap from your Kian account. Sign in with your ASAX ACCOUNT first, we'll bring you straight back here with your tickets and details saved.</p><button type="button" id="axsi" style="display:inline-flex;align-items:center;gap:12px;padding:11px 20px 11px 12px;border-radius:14px;background:#14161b;border:1px solid rgba(255,255,255,.18);color:#fff;font:600 14.5px -apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer"><img src="${ACC_URL}/asax-account.jpeg" alt="" style="width:28px;height:28px;border-radius:9px;object-fit:cover;display:block">Sign in with ASAX ACCOUNT</button></div>`;
+  box.innerHTML=`<div style="${card}"><img class="pimg lg" src="asax-pay.png" alt="ASAX PAY" onerror="this.onerror=null;this.src='asax-pay.svg'"><p class="note" style="margin:0 0 6px"><b>Total <span id="axk">KES ${axFmt(axKes())}</span></b> ($${tot()} at $1 = KES ${Number(META.rate)||129})</p><p class="note" style="margin:0 0 14px">Pay in one tap from your Kian account. Sign in with your ASAX ACCOUNT first, we'll bring you straight back here with your tickets and details saved.</p><button type="button" id="axsi" style="display:inline-flex;align-items:center;gap:12px;padding:11px 20px 11px 12px;border-radius:14px;background:#14161b;border:1px solid rgba(255,255,255,.18);color:#fff;font:600 14.5px -apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer"><img src="${ACC_URL}/asax-account.jpeg" alt="ASAX ACCOUNT" style="width:28px;height:28px;border-radius:9px;object-fit:cover;display:block">Sign in with ASAX ACCOUNT</button></div>`;
   $("axsi").onclick=axSignIn;return}
  box.innerHTML='<p class="note">Loading your ASAX PAY account…</p>';
  let h;try{h=await axPost("payHome")}catch(_){box.innerHTML='<p class="note">Could not reach ASAX PAY. Check your connection and reopen this step.</p>';return}
  if(!h.ok){if(h.code==="AUTH"){AX=null;axSave();return axPanel()}box.innerHTML='<p class="note" style="color:#ff453a">'+esc(h.error||"ASAX PAY is unavailable.")+'</p>';return}
  AX.needsPin=!!h.needsPin;AX.bal=(h.kian&&h.kian.bal)||0;AX.name=(h.user&&h.user.name)||"";axSave();
- box.innerHTML=`<div style="${card}"><p class="note" style="margin:0 0 4px">Signed in as <b>${esc(AX.name)}</b> · <a href="#" id="axso">switch</a></p><p class="note" style="margin:0 0 12px">This order <b id="axk">KES ${axFmt(axKes())}</b></p>
+ box.innerHTML=`<div style="${card}"><img class="pimg lg" src="asax-pay.png" alt="ASAX PAY" onerror="this.onerror=null;this.src='asax-pay.svg'"><p class="note" style="margin:0 0 4px">Signed in as <b>${esc(AX.name)}</b> · <a href="#" id="axso">switch</a></p><p class="note" style="margin:0 0 12px">This order <b id="axk">KES ${axFmt(axKes())}</b></p>
  <div class="fg"><div class="f w"><input id="axpin" type="password" inputmode="numeric" maxlength="4" placeholder=" " autocomplete="off" data-msg="Enter your 4-digit ASAX PAY PIN."><label for="axpin">${AX.needsPin?"Create a 4-digit ASAX PAY PIN":"ASAX PAY PIN"}</label><em></em></div>${AX.needsPin?'<div class="f w"><input id="axpin2" type="password" inputmode="numeric" maxlength="4" placeholder=" " autocomplete="off" data-msg="The two PINs do not match."><label for="axpin2">Repeat PIN</label><em></em></div>':""}</div></div>`;
  $("axso").onclick=e=>{e.preventDefault();AX=null;axSave();axPanel()};
 }
@@ -979,15 +1075,19 @@ async function axResume(out){
  r0();sum();go(1);Object.keys(st.v||{}).forEach(k=>{const el=$(k);if(el)el.value=st.v[k]});
  go(2);if(msg)setPerr(msg);
 }
-const PMN={mp:"M-Pesa",ax:"ASAX PAY",cd:"Card or bank"},PMD={mp:"Approve a prompt on your phone",ax:"Pay from your Kian account",cd:"Visa, Mastercard or bank transfer"};
-const PMI={mp:'<svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="#3ddc84" stroke-width="2"/><circle cx="12" cy="18" r="1.2" fill="#3ddc84"/></svg>',ax:'<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#fff"/><path d="M6.5 18 12 5.5 17.5 18" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 14.2h6" stroke="#ff5a1f" stroke-width="2.2" stroke-linecap="round"/></svg>',cd:'<svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="#8ab4ff" stroke-width="2"/><path d="M2.5 10h19" stroke="#8ab4ff" stroke-width="2"/></svg>'};
+const PMN={mp:"M-Pesa",ax:"ASAX PAY",cd:"Card",bk:"Bank transfer",am:"Airtel Money"},PMD={mp:"Approve a prompt on your phone",ax:"Pay from your Kian account",cd:"Visa, Mastercard, Apple Pay, Google Pay",bk:"Pay straight from your bank",am:"Approve a prompt on your Airtel line"};
+const PMI={mp:'<svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="#3ddc84" stroke-width="2"/><circle cx="12" cy="18" r="1.2" fill="#3ddc84"/></svg>',
+ax:'<img class="pimg" src="asax-pay.png" alt="" onerror="this.onerror=null;this.src=\'asax-pay.svg\'">',
+cd:'<svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="#8ab4ff" stroke-width="2"/><path d="M2.5 10h19" stroke="#8ab4ff" stroke-width="2"/></svg>',
+bk:'<svg viewBox="0 0 24 24" fill="none" stroke="#ffd166" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>',
+am:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e4002b"/><path d="M8 16.5c1.2-6.6 5.6-8.4 8-6.2M9.2 14.2c1.8-1.8 4.6-1.9 6.2-.2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>'};
 const mpAmt=()=>{const n=$("mpt");if(n)n.innerHTML="You'll get a prompt on your phone for <b>KES "+axFmt(axKes())+"</b>. Enter your M-Pesa PIN to approve it."};
 function payPanel(){
  const M=payMethods(),old=$("oldpay"),box=$("axp2"),mp=$("mpp"),cd=$("cdp"),pms=$("pms");if(!pms)return;
  if(!M.length){pms.innerHTML="";box.style.display="none";mp.style.display="none";cd.style.display="none";old.style.display="";mv($("payseg"));$("cn").textContent=payTxt();return}
  old.style.display="none";if(M.indexOf(C.pay)<0)C.pay=M[0];
- pms.innerHTML=M.map(m=>`<button type="button" class="pmo${C.pay===m?" on":""}" data-pm="${m}">${PMI[m]}<span><b>${PMN[m]}</b><small>${PMD[m]}</small></span></button>`).join("");
- box.style.display=C.pay==="ax"?"":"none";mp.style.display=C.pay==="mp"?"block":"none";cd.style.display=C.pay==="cd"?"block":"none";
+ pms.innerHTML=ALLPM.map(m=>{const ok=M.indexOf(m)>=0;return `<button type="button" class="pmo${C.pay===m?" on":""}${ok?"":" dis"}" data-pm="${m}"${ok?"":" disabled"}>${PMI[m]}<span><b>${PMN[m]}</b><small>${PMD[m]}</small></span>${ok?"":'<em class="bdg">Soon</em>'}</button>`}).join("");
+ box.style.display=C.pay==="ax"?"":"none";mp.style.display=C.pay==="mp"?"block":"none";cd.style.display=(C.pay==="cd"||C.pay==="bk"||C.pay==="am")?"block":"none";if(C.pay==="cd"||C.pay==="bk"||C.pay==="am")cd.innerHTML='<p class="note">'+(C.pay==="bk"?"A secure checkout opens in a pop-up where you pick your bank and approve the transfer.":C.pay==="am"?"A secure checkout opens in a pop-up where you enter your Airtel Money number and approve the prompt.":"A secure checkout opens in a pop-up where you can pay with Visa, Mastercard, Apple Pay or Google Pay.")+" Your payment details never touch our servers.</p>";
  if(C.pay==="ax")axPanel();
  if(C.pay==="mp"){mpAmt();const el=$("mpn"),ph=$("ph");if(el&&!el.value&&ph)el.value=ph.value}
  $("cn").textContent=payTxt();setPerr("");
@@ -1187,12 +1287,44 @@ const qr=t=>{const q=qrcode(0,"L");q.addData(t);q.make();const n=q.getModuleCoun
 function tixHTML(o){
  const e=o.ev,S=x=>esc(String(x));
  return o.t.map((t,k)=>`<article class="tx" style="--bg:${e.bg};--fg:${e.fg}">
-  <div class="tx-h"><span>${e.cat} · ${S(t.tr)}</span><b>${e.bn}</b><em>${e.sub}</em></div>
-  <div class="tx-g"><div><small>Date</small>${e.d}, ${e.yr}</div><div><small>Time</small>${e.t}</div><div class="w"><small>Venue</small>${e.venue}, ${e.loc}</div><div class="w"><small>${t.s?"Seat":"Entry"}</small>${t.s?S(t.s):"General admission"}</div><div class="w"><small>Ticket holder</small>${S(t.n)}</div></div>
-  <div class="tx-c"></div>
-  <div class="tx-q"><div class="qr">${qr(t.q||("ASAX:"+t.c))}</div><p>${S(t.c)}</p><span>Scan to verify. Show this code at the gate and turn your screen brightness up if it's dark.</span></div>
-  <div class="tx-f">Ticket ${k+1} of ${o.t.length} · Order ${S(o.ref)}<br>Powered by ASAX CLOUD</div></article>`).join("");
+  <div class="tx-a"><i class="scan"></i>
+   <div class="tx-h"><span>${e.cat} · ${S(t.tr)}</span><b>${e.bn}</b><em>${e.sub}</em></div>
+   <div class="tx-g"><div><small>Date</small>${e.d}, ${e.yr}</div><div><small>Time</small>${e.t}</div><div class="w"><small>Venue</small>${e.venue}, ${e.loc}</div><div class="w"><small>${t.s?"Seat":"Entry"}</small>${t.s?S(t.s):"General admission"}</div><div class="w"><small>Ticket holder</small>${S(t.n)}</div></div>
+  </div>
+  <div class="tx-c" aria-hidden="true"><i class="perf"></i><b class="sc">&#9986;</b></div>
+  <div class="tx-b"><div class="tx-q"><div class="qr">${qr(t.q||("ASAX:"+t.c))}</div><p>${S(t.c)}</p><span>Digital receipt. Scan the code at the gate and turn your screen brightness up if it's dark.</span></div>
+  <div class="tx-f">Ticket ${k+1} of ${o.t.length} · Order ${S(o.ref)}<br>Powered by ASAX CLOUD</div></div></article>`).join("");
 }
+/* receipt print + tear animation (anime.js) */
+function tearFx(root){
+ if(!window.anime)return;
+ root.querySelectorAll(".tx:not([data-fx])").forEach((c,i)=>{
+  c.dataset.fx="1";
+  const a=c.querySelector(".tx-a"),b=c.querySelector(".tx-b"),p=c.querySelector(".perf"),sc=c.querySelector(".sc"),L=c.querySelector(".scan"),rows=c.querySelectorAll(".tx-g>div,.tx-h>*");
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){b.style.marginTop="8px";return}
+  anime.set(a,{opacity:0,translateY:-40});anime.set(b,{opacity:0,translateY:-20});anime.set(rows,{opacity:0,translateX:-14});anime.set(p,{scaleX:0});anime.set(sc,{opacity:0,translateX:0});
+  const tl=anime.timeline({delay:i*220,easing:"easeOutExpo"});
+  tl.add({targets:a,opacity:1,translateY:0,duration:900})
+    .add({targets:rows,opacity:1,translateX:0,duration:600,delay:anime.stagger(55)},"-=600")
+    .add({targets:L,top:["0%","100%"],opacity:[.9,0],duration:900,easing:"easeInOutSine"},"-=500")
+    .add({targets:b,opacity:1,translateY:0,duration:500},"-=200")
+    .add({targets:sc,opacity:1,duration:120},"+=60")
+    .add({targets:p,scaleX:1,duration:700,easing:"linear"},"-=60")
+    .add({targets:sc,translateX:[0,Math.max(40,c.offsetWidth-70)],rotate:[0,8],duration:700,easing:"linear"},"-=700")
+    .add({targets:sc,opacity:0,duration:150},"-=20")
+    .add({targets:b,translateY:[0,12],rotate:[0,-2.2],duration:260,easing:"easeOutQuad",begin:()=>burst(c)})
+    .add({targets:b,rotate:-.8,translateY:8,duration:900,easing:"easeOutElastic(1,.55)"});
+  c._tl=tl;
+  b.addEventListener("click",()=>{if(b._busy)return;b._busy=1;anime({targets:b,translateY:[8,26,8],rotate:[-.8,-4,-.8],duration:900,easing:"easeOutElastic(1,.5)",complete:()=>b._busy=0});burst(c)});
+ });
+}
+function burst(c){
+ const p=c.querySelector(".tx-c");if(!p||!window.anime)return;
+ const n=16,dots=[];
+ for(let k=0;k<n;k++){const d=document.createElement("u");d.className="spk";p.appendChild(d);dots.push(d)}
+ anime({targets:dots,left:()=>anime.random(8,92)+"%",translateX:()=>anime.random(-30,30),translateY:()=>anime.random(-40,40),scale:[1,0],opacity:[1,0],duration:()=>anime.random(600,1000),easing:"easeOutCubic",complete:()=>dots.forEach(d=>d.remove())});
+}
+new MutationObserver(m=>m.forEach(x=>x.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches&&n.matches(".tx"))tearFx(n.parentNode);else if(n.querySelector&&n.querySelector(".tx"))tearFx(n)}}))).observe(document.body,{childList:true,subtree:true});
 function tixFx(w){
  const cards=[...w.querySelectorAll(".tx")];if(cards.length<2||w.nextElementSibling&&w.nextElementSibling.classList.contains("tnav"))return;
  const nav=document.createElement("div");nav.className="tnav";
@@ -1239,10 +1371,10 @@ async function payMp(body,q,b){
  throw new Error("We didn't get the M-Pesa confirmation in time. If you were charged, your tickets will appear under My tickets shortly.");
 }
 function loadPS(){return new Promise((ok,no)=>{if(window.PaystackPop)return ok();const s=document.createElement("script");s.src="https://js.paystack.co/v1/inline.js";s.onload=ok;s.onerror=()=>no(new Error("Couldn't load the card checkout. Check your connection."));document.head.appendChild(s)})}
-async function payCard(q,b,email){
+async function payCard(q,b,email,method){
  b.textContent="Opening secure checkout…";await loadPS();
  const ref="PS"+C.cid.replace(/[^A-Za-z0-9]/g,"").slice(0,40);
- await new Promise((ok,no)=>{let done=false;const h=PaystackPop.setup({key:META.psKey,email:email,amount:Math.round(q.kes*100),currency:"KES",ref:ref,metadata:{event:String(q.event).slice(0,60)},callback:function(){done=true;ok()},onClose:function(){if(!done)no(new Error("Checkout closed. You were not charged."))}});h.openIframe()});
+ await new Promise((ok,no)=>{let done=false;const h=PaystackPop.setup({key:META.psKey,email:email,amount:Math.round(q.kes*100),currency:"KES",channels:method==="bk"?["bank","bank_transfer"]:method==="am"?["mobile_money"]:["card"],ref:ref,metadata:{event:String(q.event).slice(0,60)},callback:function(){done=true;ok()},onClose:function(){if(!done)no(new Error("Checkout closed. You were not charged."))}});h.openIframe()});
  return ref;
 }
 function addOrderFrom(j,e,body){
@@ -1275,7 +1407,7 @@ async function placeOrder(){
    if(!q.ok)throw new Error(q.error||"Could not price your order.");
    if(C.pay==="ax")body.payRef=await payAx(q,b);
    else if(C.pay==="mp")body.payRef=await payMp(body,q,b);
-   else body.payRef=await payCard(q,b,body.buyer.email);
+   else body.payRef=await payCard(q,b,body.buyer.email,C.pay);
    b.textContent="Issuing your tickets…";
   }
   const j=await postJ(API_URL,body);
@@ -1436,7 +1568,7 @@ if(manR)useManual(manR[0],manR[1],manR[2],false,false);else try{if(localStorage.
 function heroTicket(){
  const e=E.filter(x=>x.hot).sort((a,b)=>when(a)-when(b))[0]||E[0];if(!e)return;
  $("hC").innerHTML=e.cat;$("hH").style.display=e.hot?"":"none";$("hT").innerHTML=e.n.join("<br>");$("hS").innerHTML=e.sub;
- $("hD").textContent=e.rd||String(e.d).replace(/&amp;/g,"&");$("hTm").textContent=e.t;$("hP").textContent="$"+e.p;$("hV").innerHTML=e.tier;try{$("hQ").innerHTML=qr("ASAX EVENTS · "+(e.rbn||""))}catch(_){}
+ $("hD").textContent=e.rd||String(e.d).replace(/&amp;/g,"&");$("hTm").textContent=e.t;$("hP").textContent="$"+e.p;$("hV").innerHTML=e.tier;$("hU").textContent=String(e.tier||"Admit one").toUpperCase();try{$("hQ").innerHTML=qr("ASAX EVENTS · "+(e.rbn||""))}catch(_){}
 }
 let loadErr=false;
 const EVC="asax_ev_cache_v1";
