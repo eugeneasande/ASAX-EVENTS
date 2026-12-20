@@ -1848,7 +1848,7 @@ function applyLights(){
  if(!rend)return;const S=LT.stage;
  LG.room.forEach(o=>{o.intensity=LT.room?o.userData.i:o.userData.i*.05});
  LG.stage.forEach(o=>{if("intensity" in o)o.intensity=S?o.userData.i:0;else o.visible=!!S});
- LG.beams.forEach(o=>o.visible=!!(S&&LT.beams));
+ LG.beams.forEach(o=>o.visible=!!LT.beams);
  LG.led.forEach(o=>o.visible=!!LT.led);
  LG.deco.forEach(o=>o.visible=!!LT.deco);
  LG.haze.forEach(o=>o.visible=!!LT.haze);
@@ -1932,7 +1932,7 @@ function frame(){
  raf=requestAnimationFrame(frame);
  const T=performance.now()/1000;
  for(let i=0;i<beams.length;i++){const b=beams[i];b.g.rotation.x=b.ax+Math.sin(T*b.sp+b.ph)*.13;b.g.rotation.z=b.az+Math.cos(T*b.sp*.8+b.ph)*.15}
- if(LT.party&&LT.stage){beams.forEach((b,i)=>b.mat.uniforms.c.value.setHSL((T*.12+i/beams.length)%1,1,.55));let j=0;LG.stage.forEach(o=>{if(o.isSpotLight)o.color.setHSL((T*.12+(j++)/3)%1,.9,.6)})}
+ if(LT.party){beams.forEach((b,i)=>b.mat.uniforms.c.value.setHSL((T*.12+i/beams.length)%1,1,.55));if(LT.stage){let j=0;LG.stage.forEach(o=>{if(o.isSpotLight)o.color.setHSL((T*.12+(j++)/3)%1,.9,.6)})}}
  if(haze)haze.rotation.y=Math.sin(T*.05)*.03;
  if(mark){mark.visible=!!focus&&O.k<.5;mark.position.y=markY+Math.sin(T*3)*.07;mark.rotation.y=T*1.5}
  const cp=Math.cos(O.ph);
