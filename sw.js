@@ -1,5 +1,5 @@
 /* ASAX EVENTS service worker: offline shell, fast repeat visits, never touches payments or the API. */
-const V = "asax-events-v2";
+const V = "asax-events-v3";
 const SHELL = ["./", "offline.html", "manifest.webmanifest", "favicon.svg", "logo-mark.svg", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", e => {
