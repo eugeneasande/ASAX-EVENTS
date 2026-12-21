@@ -748,7 +748,7 @@ html{color-scheme:dark}
 <p class="axp">Events from other organisers. ASAX Events doesn’t sell these tickets, so each link opens the source. Checked 21 December 2026; confirm details before you go.</p>
 <div class="axbar"><input id="axq" type="search" placeholder="Search artist, venue, city or country" aria-label="Search events"><select id="axl" aria-label="Area"><option value="">All areas</option></select><select id="axk" aria-label="Type"><option value="">All types</option></select></div>
 <div class="axchips" id="axr"><button data-g="" aria-pressed="true">Everywhere</button><button data-g="Kenya" aria-pressed="false">Kenya</button><button data-g="Africa" aria-pressed="false">Rest of Africa</button><button data-g="World" aria-pressed="false">International</button></div>
-<div class="axchips" id="axw"><button data-w="up" aria-pressed="true">Upcoming</button><button data-w="wk" aria-pressed="false">This weekend</button><button data-w="nye" aria-pressed="false">New Year’s</button><button data-w="past" aria-pressed="false">Just happened</button></div>
+<div class="axchips" id="axw"><button data-w="up" aria-pressed="true">Upcoming</button><button data-w="tour" aria-pressed="false">Concerts and tours</button><button data-w="wk" aria-pressed="false">This weekend</button><button data-w="nye" aria-pressed="false">New Year’s</button><button data-w="past" aria-pressed="false">Just happened</button></div>
 <div class="axg" id="axg"></div><p class="axp" id="axn" role="status"></p><div class="axchips"><button id="axm" type="button">Show more events</button></div>
 <script>
 (function(){
@@ -790,10 +790,21 @@ M("2027-04-16","2027-04-18","Coachella, weekend 2","Indio, California","USA","Mu
 M("2027-06-23","2027-06-27","Glastonbury","Worthy Farm","UK","Festival","https://tripprof.com/en/blog/2027-travel-events-calendar/","TripProf","World"),
 M("2027-06-24","2027-07-25","FIFA Women’s World Cup","Brazil","Brazil","Sport",EL,"Elysium","World"),
 M("2027-11-08","2027-11-11","Web Summit Lisbon","Lisbon","Portugal","Expo",EL,"Elysium","World"));
+const TY="https://www.rttnews.com/amp/3674032/tyla-announces-2026-2027-a-pop-world-tour.aspx",RK="https://www.tickpick.com/blog/rock-concerts-best-upcoming-rock-concert-tours/";
+D.push(
+M("2026-12-22","","Tyla, A*POP World Tour","Lagos, venue to be announced","Nigeria","Tour",TY,"RTTNews","Africa"),
+M("2027-01-04","","Tyla, A*POP World Tour","Green Point Track, Cape Town","South Africa","Tour",TY,"RTTNews","Africa"),
+M("2027-01-09","","Tyla, A*POP World Tour","Expo Centre, Nasrec, Johannesburg","South Africa","Tour",TY,"RTTNews","Africa"),
+M("2027-04-02","","Shakira, tour finale","Giza","Egypt","Tour","https://en.wikipedia.org/wiki/Las_Mujeres_Ya_No_Lloran_World_Tour","Wikipedia","Africa"),
+M("2026-04-09","2027-04-28","BTS, Arirang World Tour","Stadiums in several countries","Several countries","Tour","https://en.wikipedia.org/wiki/Arirang_World_Tour","Wikipedia","World"),
+M("2027-01-15","2027-04-10","Rush, Fifty Something Tour","South America, UK and Europe","Several countries","Tour",RK,"TickPick","World"),
+M("2027-01-19","","Foo Fighters, Take Cover Tour begins","Australia and New Zealand leg","Several countries","Tour",RK,"TickPick","World"),
+M("2027-05-08","2027-06-19","Metallica, M72 stadium dates","Canada and USA","Several countries","Tour",RK,"TickPick","World"),
+M("2027-06-09","","Foo Fighters, European run begins","Reykjavík","Iceland","Tour",RK,"TickPick","World"));
 D.forEach(e=>e[9]=e[9]||"Kenya");
 const rank={Kenya:0,Africa:1,World:2};let g="",n=12;
 const $=i=>document.getElementById(i),day=d=>new Date(d+"T00:00:00+03:00"),f=(d,o)=>day(d).toLocaleDateString("en-KE",Object.assign({timeZone:"Africa/Nairobi"},o));
-const col={Music:"#ff5a1f",Festival:"#ffc83d",Party:"#c58bff",Expo:"#4fd1a5",Sport:"#5ab4ff",Travel:"#ff8fab"};
+const col={Music:"#ff5a1f",Festival:"#ffc83d",Party:"#c58bff",Expo:"#4fd1a5",Sport:"#5ab4ff",Travel:"#ff8fab",Tour:"#ff6b8a"};
 let w="up";
 [["axl",4],["axk",5]].forEach(([id,k])=>[...new Set(D.map(e=>e[k]))].sort().forEach(v=>$(id).add(new Option(v,v))));
 function draw(){
@@ -801,10 +812,11 @@ function draw(){
  const sun=new Date(+t+((7-dow)%7)*864e5),fri=new Date(Math.max(t,sun-2*864e5)),q=$("axq").value.trim().toLowerCase();
  const L=D.filter(e=>{const a=day(e[0]),b=day(e[1]||e[0]),past=b<t;
   if(w==="past"?!past:past)return false;
+  if(w==="tour"&&e[5]!=="Tour"&&e[5]!=="Music")return false;
   if(w==="wk"&&(a>sun||b<fri))return false;
   if(w==="nye"&&(a>day("2027-01-01")||b<day("2026-12-31")))return false;
   return(!g||e[9]===g)&&(!$("axl").value||e[4]===$("axl").value)&&(!$("axk").value||e[5]===$("axk").value)&&(!q||[...e.slice(2,6),e[9]].join(" ").toLowerCase().includes(q))})
-  .sort((a,b)=>rank[a[9]]-rank[b[9]]||(w==="past"?-1:1)*a[0].localeCompare(b[0]));
+  .sort((a,b)=>rank[a[9]]-rank[b[9]]||(w==="past"?-1:1)*(a[0]<today?today:a[0]).localeCompare(b[0]<today?today:b[0]));
  $("axg").innerHTML=L.slice(0,n).map(e=>`<article class="axc${w==="past"?" past":""}" style="--c:${col[e[5]]}"><div class="axd"><b>${f(e[0],{day:"numeric"})}</b><span>${f(e[0],{month:"short"})}</span><span>${e[0].slice(0,4)}</span></div><div class="axb"><h3>${e[2]}</h3><p>${e[9]}: ${e[3]}${e[1]?", until "+f(e[1],{day:"numeric",month:"short",year:"numeric"}):""}</p>${e[6]?`<p>${e[6]}</p>`:""}<a href="${e[8]}" target="_blank" rel="noopener noreferrer">View on ${e[7]}</a></div></article>`).join("");
  $("axn").textContent=L.length?"":"No events match. Clear the search or pick another date or area.";
  $("axm").parentNode.style.display=L.length>n?"flex":"none";
