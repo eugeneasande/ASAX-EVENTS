@@ -723,6 +723,71 @@ html{color-scheme:dark}
 <section class="list" id="list"></section>
 
 <div class="none" id="none"><h3>Nothing here yet.</h3><p>Try a wider distance or another city, or clear your filters to see everything.</p><button class="nx" id="fclr2">Clear filters</button></div>
+<section class="ax" id="around" aria-labelledby="axh">
+<style>
+.ax{background:#0a0a0c;color:#f5f5f7;padding:88px max(18px,calc((100vw - 1080px)/2))}
+.ax h2{font-size:clamp(40px,8vw,88px);line-height:.95;letter-spacing:-.045em;max-width:11ch}
+.ax .axp{color:#a1a1a6;margin:14px 0 26px;max-width:56ch;line-height:1.55}
+.axbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.axbar input,.axbar select{font:inherit;font-size:16px;color:#fff;background:#18181c;border:1px solid #2c2c32;border-radius:12px;padding:12px 14px}
+.axbar input{flex:1 1 240px}
+.axchips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 18px}
+.axchips button{flex:none;padding:9px 16px;border-radius:99px;border:1px solid #2c2c32}
+.axchips button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#000;font-weight:700}
+.axg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.axc{display:grid;grid-template-columns:84px 1fr;border-radius:20px;overflow:hidden;background:#151518}
+.axd{background:var(--c);color:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:3px dashed #0a0a0c}
+.axd b{font-size:36px;letter-spacing:-.04em;line-height:1}.axd span{font-weight:700;font-size:13px}
+.axb{padding:18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.axb h3{font-size:19px;line-height:1.2}.axb p{color:#a1a1a6;font-size:13px}
+.axb a{margin-top:auto;align-self:start;color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:99px;background:#29292f;text-decoration:none}
+.axb a:hover{background:#fff;color:#000}
+.axc.past{opacity:.6}
+</style>
+<h2 id="axh">What’s on around Kenya</h2>
+<p class="axp">Events from other organisers. ASAX Events doesn’t sell these tickets, so each link opens the source. Checked 21 December 2026; confirm details before you go.</p>
+<div class="axbar"><input id="axq" type="search" placeholder="Search artist, venue or town" aria-label="Search Kenyan events"><select id="axl" aria-label="Area"><option value="">All of Kenya</option></select><select id="axk" aria-label="Type"><option value="">All types</option></select></div>
+<div class="axchips" id="axw"><button data-w="up" aria-pressed="true">Upcoming</button><button data-w="wk" aria-pressed="false">This weekend</button><button data-w="nye" aria-pressed="false">New Year’s</button><button data-w="past" aria-pressed="false">Just happened</button></div>
+<div class="axg" id="axg"></div><p class="axp" id="axn" role="status"></p>
+<script>
+(function(){
+const NE="https://nairobievents.com/concerts-and-live-music-in-nairobi/",RIO="https://www.riotimesonline.com/what-to-do-in-nairobi-in-december-2026/",NG="https://nairobieventsguide.com/upcoming-events/",KX="https://www.riotimesonline.com/komplex-nye-watamu-kenya-2026/";
+/* [start,end,name,venue,area,type,price,source name,link] */
+const D=[
+["2026-12-24","","Zawadi Band, Christmas Eve","Sarova Stanley","Nairobi","Music","","Nairobi Events",NE],
+["2026-12-27","","One Night in Nairobi with Maleek Berry","Masshouse, Ngong Racecourse","Nairobi","Music","From KES 2,000 on Mookh","Nairobi Events",NE],
+["2026-12-30","2027-01-01","Beneath the Baobabs","Near Kilifi","Coast","Festival","","Rio Times",KX],
+["2026-12-31","","AFREQA NYE Music Festival","Nairobi Railway Museum","Nairobi","Festival","From KES 2,000 on HustleSasa","Nairobi Events",NE],
+["2026-12-31","2027-01-02","Komplex NYE","Sun Palm Beach Hotel, Watamu","Coast","Party","From about US$39 on Quicket, 21+","Rio Times",KX],
+["2027-01-22","2027-01-23","Nairobi Beauty Week","Sarit Expo Centre, Westlands","Nairobi","Expo","","Nairobi Events Guide",NG],
+["2026-12-17","2026-12-19","SolFest by Sauti Sol","Uhuru Gardens","Nairobi","Festival","","Nairobi Events","https://nairobievents.com/event/solfest-2026-dec-17/"],
+["2026-12-18","","Jack White Live","Masshouse, Ngong Racecourse","Nairobi","Music","","Nairobi Events",NE],
+["2026-12-19","","The Soulcial: Odeal Live","Nairobi","Nairobi","Music","","Nairobi Events",NE],
+["2026-12-12","","Ferre Gola, Dala Festival","Nairobi","Nairobi","Festival","","Rio Times",RIO],
+["2026-12-11","","Fatboy Slim","Nairobi","Nairobi","Music","","Rio Times",RIO]];
+const $=i=>document.getElementById(i),day=d=>new Date(d+"T00:00:00+03:00"),f=(d,o)=>day(d).toLocaleDateString("en-KE",Object.assign({timeZone:"Africa/Nairobi"},o));
+const col={Music:"#ff5a1f",Festival:"#ffc83d",Party:"#c58bff",Expo:"#4fd1a5"};
+let w="up";
+[["axl",4],["axk",5]].forEach(([id,k])=>[...new Set(D.map(e=>e[k]))].sort().forEach(v=>$(id).add(new Option(v,v))));
+function draw(){
+ const today=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Nairobi"}),t=day(today),dow=new Date(today+"T12:00:00Z").getUTCDay();
+ const sun=new Date(+t+((7-dow)%7)*864e5),fri=new Date(Math.max(t,sun-2*864e5)),q=$("axq").value.trim().toLowerCase();
+ const L=D.filter(e=>{const a=day(e[0]),b=day(e[1]||e[0]),past=b<t;
+  if(w==="past"?!past:past)return false;
+  if(w==="wk"&&(a>sun||b<fri))return false;
+  if(w==="nye"&&(a>day("2027-01-01")||b<day("2026-12-31")))return false;
+  return(!$("axl").value||e[4]===$("axl").value)&&(!$("axk").value||e[5]===$("axk").value)&&(!q||e.slice(2,6).join(" ").toLowerCase().includes(q))})
+  .sort((a,b)=>(w==="past"?-1:1)*a[0].localeCompare(b[0]));
+ $("axg").innerHTML=L.map(e=>`<article class="axc${w==="past"?" past":""}" style="--c:${col[e[5]]}"><div class="axd"><b>${f(e[0],{day:"numeric"})}</b><span>${f(e[0],{month:"short"})}</span></div><div class="axb"><h3>${e[2]}</h3><p>${e[3]}${e[1]?", until "+f(e[1],{day:"numeric",month:"short"}):""}</p>${e[6]?`<p>${e[6]}</p>`:""}<a href="${e[8]}" target="_blank" rel="noopener noreferrer">View on ${e[7]}</a></div></article>`).join("");
+ $("axn").textContent=L.length?"":"No events match. Clear the search or pick another date or area.";
+ if(window.ScrollTrigger)ScrollTrigger.refresh();
+}
+["axq","axl","axk"].forEach(i=>$(i).addEventListener("input",draw));
+$("axw").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;w=b.dataset.w;[...$("axw").children].forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
+draw();
+})();
+</script>
+</section>
 <section class="hostcta"><h3>Hosting something?</h3><p>Apply to list your event here. Tell us about it, our team reviews it, and we reply by email.</p><button class="nx" id="hostb">Apply to list your event</button></section>
 <footer><span class="pb">Powered by</span><h2>ASAX CLOUD</h2><p>ASAX EVENTS · Make a night out feel like an event again.</p></footer>
 
