@@ -744,11 +744,12 @@ html{color-scheme:dark}
 .axb a:hover{background:#fff;color:#000}
 .axc.past{opacity:.6}
 </style>
-<h2 id="axh">What’s on around Kenya</h2>
+<h2 id="axh">What’s on, from Kenya out</h2>
 <p class="axp">Events from other organisers. ASAX Events doesn’t sell these tickets, so each link opens the source. Checked 21 December 2026; confirm details before you go.</p>
-<div class="axbar"><input id="axq" type="search" placeholder="Search artist, venue or town" aria-label="Search Kenyan events"><select id="axl" aria-label="Area"><option value="">All of Kenya</option></select><select id="axk" aria-label="Type"><option value="">All types</option></select></div>
+<div class="axbar"><input id="axq" type="search" placeholder="Search artist, venue, city or country" aria-label="Search events"><select id="axl" aria-label="Area"><option value="">All areas</option></select><select id="axk" aria-label="Type"><option value="">All types</option></select></div>
+<div class="axchips" id="axr"><button data-g="" aria-pressed="true">Everywhere</button><button data-g="Kenya" aria-pressed="false">Kenya</button><button data-g="Africa" aria-pressed="false">Rest of Africa</button><button data-g="World" aria-pressed="false">International</button></div>
 <div class="axchips" id="axw"><button data-w="up" aria-pressed="true">Upcoming</button><button data-w="wk" aria-pressed="false">This weekend</button><button data-w="nye" aria-pressed="false">New Year’s</button><button data-w="past" aria-pressed="false">Just happened</button></div>
-<div class="axg" id="axg"></div><p class="axp" id="axn" role="status"></p>
+<div class="axg" id="axg"></div><p class="axp" id="axn" role="status"></p><div class="axchips"><button id="axm" type="button">Show more events</button></div>
 <script>
 (function(){
 const NE="https://nairobievents.com/concerts-and-live-music-in-nairobi/",RIO="https://www.riotimesonline.com/what-to-do-in-nairobi-in-december-2026/",NG="https://nairobieventsguide.com/upcoming-events/",KX="https://www.riotimesonline.com/komplex-nye-watamu-kenya-2026/";
@@ -765,8 +766,34 @@ const D=[
 ["2026-12-19","","The Soulcial: Odeal Live","Nairobi","Nairobi","Music","","Nairobi Events",NE],
 ["2026-12-12","","Ferre Gola, Dala Festival","Nairobi","Nairobi","Festival","","Rio Times",RIO],
 ["2026-12-11","","Fatboy Slim","Nairobi","Nairobi","Music","","Rio Times",RIO]];
+const EL="https://elysiumjet.com/events-calendar-2027/",AG="https://www.africanguides.com/events",FP="https://festiplannr.com/festivals/2027";
+const M=(a,b,n,v,c,t,u,src,g)=>[a,b,n,v,c,t,"",src,u,g];
+D.push(
+M("2026-12-27","","Vuka Mwaka Rwanda, New Year trip","Departs Nairobi","Nairobi","Travel","https://valorafrica.co.ke/january-events-in-kenya/","Valor Africa"),
+M("2026-12-31","","Midnight East, New Year’s Eve","Emara Ole-Sereni SkyBar","Nairobi","Party",NG,"Nairobi Events Guide"),
+M("2027-01-01","","Ignite New Year’s Run","Karen","Nairobi","Sport","https://allevents.in/nairobi/new-year","AllEvents"),
+M("2027-01-24","","CavyFest","Check the listing for venue","Nairobi","Festival",NG,"Nairobi Events Guide"),
+M("2027-03-18","2027-03-21","WRC Safari Rally Kenya","Naivasha","Naivasha","Sport","https://www.sjak.co.ke/2026/10/08/fia-confirms-kenyas-safari-rally-in-2027-calendar/","SJAK"),
+M("2027-06-19","2027-07-17","AFCON 2027","Kenya, Uganda and Tanzania","Nationwide","Sport","https://en.wikipedia.org/wiki/2027_Africa_Cup_of_Nations","Wikipedia"),
+M("2027-01-15","2027-01-17","Jazzathon","V&A Waterfront, Cape Town","South Africa","Music","https://bwproductions.co.za/events","BW Productions","Africa"),
+M("2027-03-19","2027-03-21","Sauti za Busara","Zanzibar","Tanzania","Festival",AG,"African Guides","Africa"),
+M("2027-05-18","2027-05-23","AFRIMA 2027","Nigeria","Nigeria","Music",AG,"African Guides","Africa"),
+M("2027-05-28","2027-05-30","MTN Bushfire","Malkerns Valley","Eswatini","Festival",AG,"African Guides","Africa"),
+M("2027-06-13","","Comrades Marathon","South Africa","South Africa","Sport",AG,"African Guides","Africa"),
+M("2027-10-02","2027-11-21","Cricket World Cup","South Africa, Zimbabwe and Namibia","South Africa","Sport","https://datescal.com/events-calendar/","DatesCal","Africa"),
+M("2026-12-04","2027-01-17","Dubai Shopping Festival","Dubai","UAE","Festival",EL,"Elysium","World"),
+M("2027-01-06","2027-01-09","CES 2027","Las Vegas","USA","Expo",EL,"Elysium","World"),
+M("2027-01-31","2027-02-03","Web Summit Qatar","Doha","Qatar","Expo",EL,"Elysium","World"),
+M("2027-03-19","2027-03-21","Lollapalooza Brasil","São Paulo","Brazil","Music",FP,"Festiplannr","World"),
+M("2027-04-09","2027-04-11","Coachella, weekend 1","Indio, California","USA","Music",FP,"Festiplannr","World"),
+M("2027-04-16","2027-04-18","Coachella, weekend 2","Indio, California","USA","Music",FP,"Festiplannr","World"),
+M("2027-06-23","2027-06-27","Glastonbury","Worthy Farm","UK","Festival","https://tripprof.com/en/blog/2027-travel-events-calendar/","TripProf","World"),
+M("2027-06-24","2027-07-25","FIFA Women’s World Cup","Brazil","Brazil","Sport",EL,"Elysium","World"),
+M("2027-11-08","2027-11-11","Web Summit Lisbon","Lisbon","Portugal","Expo",EL,"Elysium","World"));
+D.forEach(e=>e[9]=e[9]||"Kenya");
+const rank={Kenya:0,Africa:1,World:2};let g="",n=12;
 const $=i=>document.getElementById(i),day=d=>new Date(d+"T00:00:00+03:00"),f=(d,o)=>day(d).toLocaleDateString("en-KE",Object.assign({timeZone:"Africa/Nairobi"},o));
-const col={Music:"#ff5a1f",Festival:"#ffc83d",Party:"#c58bff",Expo:"#4fd1a5"};
+const col={Music:"#ff5a1f",Festival:"#ffc83d",Party:"#c58bff",Expo:"#4fd1a5",Sport:"#5ab4ff",Travel:"#ff8fab"};
 let w="up";
 [["axl",4],["axk",5]].forEach(([id,k])=>[...new Set(D.map(e=>e[k]))].sort().forEach(v=>$(id).add(new Option(v,v))));
 function draw(){
@@ -776,14 +803,17 @@ function draw(){
   if(w==="past"?!past:past)return false;
   if(w==="wk"&&(a>sun||b<fri))return false;
   if(w==="nye"&&(a>day("2027-01-01")||b<day("2026-12-31")))return false;
-  return(!$("axl").value||e[4]===$("axl").value)&&(!$("axk").value||e[5]===$("axk").value)&&(!q||e.slice(2,6).join(" ").toLowerCase().includes(q))})
-  .sort((a,b)=>(w==="past"?-1:1)*a[0].localeCompare(b[0]));
- $("axg").innerHTML=L.map(e=>`<article class="axc${w==="past"?" past":""}" style="--c:${col[e[5]]}"><div class="axd"><b>${f(e[0],{day:"numeric"})}</b><span>${f(e[0],{month:"short"})}</span></div><div class="axb"><h3>${e[2]}</h3><p>${e[3]}${e[1]?", until "+f(e[1],{day:"numeric",month:"short"}):""}</p>${e[6]?`<p>${e[6]}</p>`:""}<a href="${e[8]}" target="_blank" rel="noopener noreferrer">View on ${e[7]}</a></div></article>`).join("");
+  return(!g||e[9]===g)&&(!$("axl").value||e[4]===$("axl").value)&&(!$("axk").value||e[5]===$("axk").value)&&(!q||[...e.slice(2,6),e[9]].join(" ").toLowerCase().includes(q))})
+  .sort((a,b)=>rank[a[9]]-rank[b[9]]||(w==="past"?-1:1)*a[0].localeCompare(b[0]));
+ $("axg").innerHTML=L.slice(0,n).map(e=>`<article class="axc${w==="past"?" past":""}" style="--c:${col[e[5]]}"><div class="axd"><b>${f(e[0],{day:"numeric"})}</b><span>${f(e[0],{month:"short"})}</span><span>${e[0].slice(0,4)}</span></div><div class="axb"><h3>${e[2]}</h3><p>${e[9]}: ${e[3]}${e[1]?", until "+f(e[1],{day:"numeric",month:"short",year:"numeric"}):""}</p>${e[6]?`<p>${e[6]}</p>`:""}<a href="${e[8]}" target="_blank" rel="noopener noreferrer">View on ${e[7]}</a></div></article>`).join("");
  $("axn").textContent=L.length?"":"No events match. Clear the search or pick another date or area.";
+ $("axm").parentNode.style.display=L.length>n?"flex":"none";
  if(window.ScrollTrigger)ScrollTrigger.refresh();
 }
-["axq","axl","axk"].forEach(i=>$(i).addEventListener("input",draw));
-$("axw").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;w=b.dataset.w;[...$("axw").children].forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
+["axq","axl","axk"].forEach(i=>$(i).addEventListener("input",()=>{n=12;draw()}));
+$("axm").addEventListener("click",()=>{n+=12;draw()});
+$("axr").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;g=b.dataset.g;n=12;$("axl").value="";[...$("axr").children].forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
+$("axw").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;w=b.dataset.w;n=12;[...$("axw").children].forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
 draw();
 })();
 </script>
